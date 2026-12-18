@@ -150,6 +150,18 @@ export class SupabaseRepository implements Repository {
     const data = check(await this.db().from('inventory_items').select('*').eq('user_id', userId));
     return (data ?? []).map(itemFromRow);
   }
+  async findItemsByBarcode(userId: string, barcode: string) {
+    const data = check(
+      await this.db()
+        .from('inventory_items')
+        .select('*')
+        .eq('user_id', userId)
+        .eq('barcode', barcode)
+        .order('updated_at', { ascending: false })
+        .limit(1),
+    );
+    return (data ?? []).map(itemFromRow);
+  }
   async getItem(userId: string, id: string) {
     if (!UUID.test(id)) return null;
     const data = check(await this.db().from('inventory_items').select('*').eq('user_id', userId).eq('id', id).maybeSingle());

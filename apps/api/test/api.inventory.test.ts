@@ -134,5 +134,24 @@ describe('inventory CRUD + dashboard (F2, F3)', () => {
     const none = await request(app).get('/api/v1/references/shelf-life?category=dairy&zone=pantry&from=2026-12-01').set(AUTH);
     expect(none.body.suggestedExpiryDate).toBeNull();
     expect((await request(app).get('/api/v1/references/shelf-life?category=x&zone=fridge').set(AUTH)).status).toBe(400);
+    expect(r.body).toMatchObject({ basis: 'category', source: { verified: false } });
+  });
+
+  it('storage reference uses the FoodKeeper product when the item name matches (ADR-030)', async () => {
+    const { app } = makeApp();
+    const r = await request(app).get('/api/v1/references/shelf-life?category=dairy&zone=fridge&name=Greek%20yogurt').set(AUTH);
+    expect(r.status).toBe(200);
+    expect(r.body).toMatchObject({
+      basis: 'product',
+      status: 'days',
+      days: 7,
+      maxDays: 14,
+      suggestedExpiryDate: '2026-12-25',
+      product: { name: 'Yogurt' },
+      source: { name: 'USDA FSIS FoodKeeper', version: 128, verified: true },
+    });
+    const milk = await request(app).get('/api/v1/references/shelf-life?category=dairy&zone=fridge&name=Milk').set(AUTH);
+    expect(milk.body).toMatchObject({ status: 'use_by', days: null, suggestedExpiryDate: null });
+    expect((await request(app).get(`/api/v1/references/shelf-life?category=dairy&zone=fridge&name=${'x'.repeat(81)}`).set(AUTH)).status).toBe(400);
   });
 });

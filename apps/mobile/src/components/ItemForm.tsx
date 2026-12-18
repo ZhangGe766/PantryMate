@@ -33,14 +33,13 @@ export function ItemForm({
     setRefLoading(true);
     setRefNote(null);
     try {
-      const ref = await api.shelfLife(category, zone);
+      // The name lets the server match a USDA FoodKeeper product; otherwise it uses a category estimate.
+      const ref = await api.shelfLife(category, zone, name);
       if (ref.suggestedExpiryDate) {
         setExpiryDate(ref.suggestedExpiryDate);
         setSource('reference');
-        setRefNote(`Reference: about ${ref.days} day(s) for ${CATEGORY_LABEL[category].toLowerCase()} in the ${ZONE_LABEL[zone].toLowerCase()}. ${ref.note}`);
-      } else {
-        setRefNote(`No storage reference for ${CATEGORY_LABEL[category].toLowerCase()} in the ${ZONE_LABEL[zone].toLowerCase()}. Please enter the date yourself.`);
       }
+      setRefNote(ref.note);
     } catch (e) {
       setRefNote((e as Error).message);
     } finally {

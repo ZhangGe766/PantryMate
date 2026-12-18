@@ -116,10 +116,21 @@ export interface BarcodeProduct {
   name: string;
   brand?: string;
   category: Category;
+  /** Present when the product came from the user's own earlier item with this barcode. */
+  zone?: Zone;
+  unit?: string;
 }
 
+export type BarcodeSource = 'my_items' | 'cache' | 'openfoodfacts';
+
 export interface ShelfLifeReference {
+  /** product = matched a USDA FoodKeeper product; category = general estimate; none = no reference. */
+  basis: 'product' | 'category' | 'none';
+  status: 'days' | 'use_by' | 'ripe' | 'indef' | 'not_recommended' | 'none';
   days: number | null;
+  maxDays: number | null;
   suggestedExpiryDate: string | null;
+  product: { id: number; name: string; subtitle: string | null } | null;
   note: string;
+  source: { name: string; verified: boolean; version?: number };
 }

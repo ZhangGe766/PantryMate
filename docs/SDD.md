@@ -72,6 +72,9 @@
 | ADR-026 | Android 通知频道创建失败时回退到默认频道，不阻塞提醒调度 | Expo Go（SDK 58，HONOR Android 15）中 `setNotificationChannelAsync` 抛出原生空指针；专用频道待 EAS dev build 复核 | Accepted（2026-12-18） |
 | ADR-027 | 账号安全由本项目自行实现：App 用 Supabase Auth（邮箱+密码，supabase-js + AsyncStorage 持久化、自动刷新）；API 用 `jose` 按项目 JWKS 验证 ES256/RS256 令牌，校验 `iss`=`<URL>/auth/v1`、`aud`=`role`=`authenticated`、`exp`、`sub`；任何失败 → 401 | 非对称签名只需公钥，后端不持有 JWT 密钥；Supabase 官方不推荐用共享密钥验证。用户要求自行完成，原安全负责人安排取消 | Accepted（2026-12-18），实测见 PoC-2 记录 |
 | ADR-028 | 用户数据访问“以用户身份”进行：API 把请求者的 access token（经 AsyncLocalStorage 传递）连同 publishable key 发给 Supabase，RLS 策略 `auth.uid() = user_id` 决定可见行；代码中的 `user_id` 过滤只是第二道防线。所有用户表开启 RLS、显式 GRANT（anon 无权限）；`barcode_cache` 登录用户只读，仅可选 secret key 可写；照片放私有桶 `ingredient-photos/<user_id>/<uuid>.jpg`（≤ 1 MB JPEG） | 即使 API 有缺陷也无法越权读写他人数据；后端无需 secret key 即可运行；规则集中在一个 SQL 文件，便于讲解和审查 | Accepted（2026-12-18），实测见 PoC-2 记录 |
+| ADR-029 | 条码查询三级：① 当前用户自己以前保存过的同条码物品（任何状态，最新一条；RLS 下只看自己的）→ ② 共享 `barcode_cache` → ③ Open Food Facts。响应增加 `source: my_items|cache|openfoodfacts`；`my_items` 还带回上次的存储区与单位 | 原设计（ADR-010）的共享缓存只有配置 secret key 才能写入，默认部署下“先查已有商品记录”实际不生效；用户自己的记录无需额外权限，且包含用户修正过的名称/类别，OFF 未收录的商品手动录入一次后再次扫码即可命中 | Accepted（2026-12-18） |
+| ADR-030 | 储存参考改为 USDA FSIS FoodKeeper 官方数据（v128，661 个产品）：按物品英文名称匹配产品（产品名的每个词都必须出现在物品名中，只在兼容类别内匹配，副标题词用于区分如“鸡腿”→“Chicken parts, legs or thighs”），建议天数取范围较短一端；FoodKeeper 的文字说明（use-by / 成熟前 / 无限期 / 不建议）原样返回、不给日期；无匹配或该存储区无数据时退回类别估计，并标注“非 FoodKeeper”。数据表由文档化规则从官方文件生成并以 SHA-256 校验（`docs/reference-data/foodkeeper/`） | 原类别表是开发者估计、未核对官方数据（PROJECT_PLAN WP4 未完成项）；按产品给参考更准确，且每个数字可追溯到官方行号；仍然只是参考，最终日期由用户确认（ADR-011 不变） | Accepted（2026-12-18） |
+| ADR-031 | 扫码需两帧确认：同一个通过 GS1 校验位的条码须在 1.5 秒内被解码 2 次才去查询（`apps/mobile/src/lib/barcode.ts`）；代价是识别多等约一帧 | 2026-12-18 真机上一个倾斜的 EAN-13（8858223030586）被单帧误读为另一个校验位恰好合法的 UPC-A（818003030586），手动保存后用正确条码再扫自然查不到。校验位本身挡不住这种误读 | Accepted（2026-12-18） |
 
 ## 4. 数据模型（实现见 `apps/api/src/repo/types.ts`，草稿 SQL 见 `supabase/migrations/0001_business_tables.sql`）
 
@@ -152,3 +155,5 @@ RecipeResponse = { recipes: Recipe[] }
 | 0.2 | 2026-12-18 | ADR-015 接受、ADR-016 否决；新增 ADR-017–023；数据模型与 API 指向实际实现 |
 | 0.3 | 2026-12-18 | 真机 PoC 与 PoC-4 后新增 ADR-024–026 |
 | 0.4 | 2026-12-18 | Supabase 安全改为自行实现：新增 ADR-027/028，修订 ADR-017/020 |
+| 0.5 | 2026-12-18 | 第 4–7 周：新增 ADR-029（条码三级查询）、ADR-030（FoodKeeper 官方数据） |
+| 0.6 | 2026-12-18 | 真机扫码误读后新增 ADR-031（两帧确认） |

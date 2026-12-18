@@ -24,7 +24,11 @@ export interface BarcodeProduct {
   name: string;
   brand?: string;
   category: Category;
-  source: 'openfoodfacts';
+  /** Where the product details came from (ADR-029): the user's own earlier items, the shared cache or a live OFF call. */
+  source: 'my_items' | 'openfoodfacts';
+  /** Storage zone / unit the user chose last time (only for source "my_items"). */
+  zone?: StorageZone;
+  unit?: string;
   fetchedAt: string;
 }
 
@@ -45,6 +49,8 @@ export interface Repository {
   saveProfile(userId: string, profile: Profile): Promise<Profile>;
 
   listItems(userId: string): Promise<InventoryItem[]>;
+  /** The user's own items (any status) with this barcode, newest first. */
+  findItemsByBarcode(userId: string, barcode: string): Promise<InventoryItem[]>;
   getItem(userId: string, id: string): Promise<InventoryItem | null>;
   insertItem(item: InventoryItem): Promise<InventoryItem>;
   updateItem(userId: string, id: string, patch: Partial<InventoryItem>): Promise<InventoryItem | null>;

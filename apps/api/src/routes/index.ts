@@ -2,7 +2,8 @@ import { Router, type RequestHandler } from 'express';
 import multer from 'multer';
 import { rateLimit } from 'express-rate-limit';
 import { userIdOf } from '../auth/index.js';
-import { getShelfLifeReference, SHELF_LIFE_SOURCE, suggestExpiryDate } from '../domain/shelfLife.js';
+import { getShelfLifeReference, SHELF_LIFE_SOURCE } from '../domain/shelfLife.js';
+import { addDays } from '../domain/urgency.js';
 import { AppError, notFound } from '../lib/errors.js';
 import { newId } from '../lib/ids.js';
 import type { Repository } from '../repo/types.js';
@@ -83,16 +84,21 @@ export function apiRouter(s: Services, opts: { aiRateLimitPerMinute: number }): 
 
   /* F2 barcode */
   r.get('/barcodes/:code', async (req, res) => {
-    const result = await s.barcodes.lookup(req.params.code!);
+    const result = await s.barcodes.lookup(req.params.code!, userIdOf(req));
     res.status(result.found ? 200 : 404).json(result);
   });
 
-  /* F3 FoodKeeper-style storage reference */
+  /* F3 storage reference: USDA FoodKeeper product match, else category estimate (ADR-030) */
   r.get('/references/shelf-life', async (req, res) => {
     const q = ReferenceQuerySchema.parse(req.query);
-    const ref = getShelfLifeReference(q.category, q.zone);
+    const ref = getShelfLifeReference(q.category, q.zone, q.name || undefined);
     const from = q.from ?? (await s.inventory.todayFor(userIdOf(req))).today;
-    res.json({ ...ref, from, suggestedExpiryDate: suggestExpiryDate(q.category, q.zone, from), source: SHELF_LIFE_SOURCE });
+    res.json({
+      ...ref,
+      from,
+      suggestedExpiryDate: ref.days == null ? null : addDays(from, ref.days),
+      source: ref.basis === 'product' ? SHELF_LIFE_SOURCE.product : SHELF_LIFE_SOURCE.category,
+    });
   });
 
   /* F5 recognition */

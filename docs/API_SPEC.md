@@ -48,11 +48,16 @@ Category = vegetables | fruits | dairy | eggs | meat | poultry | seafood | baker
 
 Urgency rule (ADR-012/ADR-021): `daysLeft = expiryDate − today`, where *today* is the calendar date in the user's time zone. `< 0` expired, `0..3` expiring soon (expires today counts as expiring soon), `> 3` fresh.
 
-`GET /references/shelf-life?category=&zone=&from=YYYY-MM-DD` → `{ category, zone, days|null, note, from, suggestedExpiryDate|null, source:{ name, verified:false } }`
+`GET /references/shelf-life?category=&zone=&name=&from=YYYY-MM-DD` (`name` optional, ≤ 80 chars; ADR-030)
+→ `{ category, zone, basis:'product'|'category'|'none', status:'days'|'use_by'|'ripe'|'indef'|'not_recommended'|'none', days|null, maxDays|null, product:{id,name,subtitle}|null, note, from, suggestedExpiryDate|null, source }`
+- `basis:'product'`: matched a USDA FoodKeeper v128 product; `days` = shorter end of the range; `source = { name:'USDA FSIS FoodKeeper', version:128, modified, url, rowsSha256, verified:true }`
+- `basis:'category'`: general estimate; `source = { name:'PantryMate category estimate (not item-specific, not FoodKeeper)', verified:false }`
+- `suggestedExpiryDate` is null whenever `days` is null (use the package date / user enters the date)
 
 ## F2 Barcode
 `GET /barcodes/:code` (EAN-8/UPC-A/EAN-13/GTIN-14 with valid check digit)
-- 200 `{ found:true, cached:boolean, product:{ barcode, name, brand?, category, source, fetchedAt } }`
+Lookup order (ADR-029): the caller's own earlier items with this barcode → shared cache → Open Food Facts.
+- 200 `{ found:true, cached:boolean, source:'my_items'|'cache'|'openfoodfacts', product:{ barcode, name, brand?, category, zone?, unit?, source, fetchedAt } }` (`zone`/`unit` only for `my_items`)
 - 404 `{ found:false, barcode }` → app opens manual entry with the barcode kept
 - 502 `LOOKUP_UNAVAILABLE` → same manual fallback
 

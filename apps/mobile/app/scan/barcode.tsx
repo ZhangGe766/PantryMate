@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { Button, Loading, Notice, P, Screen } from '../../src/components/ui';
 import { api, ApiError } from '../../src/lib/api';
+import { ScanConfirmer } from '../../src/lib/barcode';
 
 const TYPES = ['ean13', 'ean8', 'upc_a', 'upc_e'] as const;
 
@@ -20,6 +21,7 @@ export default function BarcodeScreen() {
   const [state, setState] = useState<State>({ kind: 'scanning' });
   const [log, setLog] = useState<{ t: string; type: string; data: string }[]>([]);
   const busy = useRef(false);
+  const confirmer = useRef(new ScanConfirmer());
 
   async function onScan(r: BarcodeScanningResult) {
     if (poc) {
@@ -28,14 +30,19 @@ export default function BarcodeScreen() {
       return;
     }
     if (busy.current) return;
+    // Wait for the same valid code in two frames: one frame once gave a wrong UPC-A (ADR-031).
+    const code = confirmer.current.push(r.data, Date.now());
+    if (!code) return;
     busy.current = true;
-    const code = r.data.replace(/\D/g, '');
     setState({ kind: 'looking', code });
     try {
       const res = await api.lookupBarcode(code);
       if (res.found) {
         const p = res.product;
-        router.replace({ pathname: '/item/new', params: { name: p.name, brand: p.brand ?? '', category: p.category, barcode: p.barcode } });
+        router.replace({
+          pathname: '/item/new',
+          params: { name: p.name, brand: p.brand ?? '', category: p.category, barcode: p.barcode, zone: p.zone ?? '', unit: p.unit ?? '', source: res.source },
+        });
       } else {
         setState({ kind: 'notFound', code });
       }
@@ -47,6 +54,7 @@ export default function BarcodeScreen() {
   const manual = (code: string) => router.replace({ pathname: '/item/new', params: { barcode: /^\d{8}$|^\d{12,14}$/.test(code) ? code : '' } });
   const again = () => {
     busy.current = false;
+    confirmer.current.reset();
     setState({ kind: 'scanning' });
   };
 
