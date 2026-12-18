@@ -1,0 +1,17 @@
+OK welcome
+OK register
+OK diet
+OK home-empty
+OK add-items
+OK home
+OK inventory
+OK detail
+OK recipes-select
+OK recipes-results
+OK recipe-detail-save
+OK favorites
+OK consume
+OK profile
+OK add-hub
+OK confirm-empty
+ERRORS: []

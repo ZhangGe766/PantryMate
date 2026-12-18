@@ -7,3 +7,4 @@ dist/
 .DS_Store
 # The proposal contains personal data and must stay out of the public repo
 *.docx
+*.pptx

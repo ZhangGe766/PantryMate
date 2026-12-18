@@ -1,0 +1,42 @@
+# PoC Report (weeks 1–3)
+
+Gate rule (proposal §3.5, defense deck slide 8): all five PoCs must pass on a **physical phone** before week-4 feature coding. Results are only recorded from real runs. Detailed record: [test-records/poc/2026-12-18-poc-status.md](test-records/poc/2026-12-18-poc-status.md).
+
+## Summary (2026-12-18, commit 594dbbe)
+
+| PoC | Status | What exists | What is missing |
+|---|---|---|---|
+| PoC-1 RN + Expo | NOT RUN on device | Expo SDK 58 app, 5 tabs, Android bundle compiles | Boot on the user's phone via Expo Go |
+| PoC-2 Supabase | BLOCKED | Verifier slot + 401 handling, repository interface, draft tables | Security owner's Supabase Auth/JWT verifier, RLS policies, Storage bucket |
+| PoC-3 Camera & barcode | NOT RUN on device | Compression to ≤1024 px JPEG q0.7, barcode screen with PoC log | Phone + 5 retail food barcodes |
+| PoC-4 Gemini | NOT RUN (no key) | Gemini provider, Zod strict/lenient validation, 1 retry, timeout, run script | `GEMINI_API_KEY`; 5–10 sample kitchen photos |
+| PoC-5 Local notifications | NOT RUN on device | Scheduler with item→ID map, test alerts, cancel by ID | Phone run, app in background |
+
+**Gate: not passed.** Week-4+ code was written against interfaces and test doubles so it can continue, but no feature is claimed as device-verified.
+
+## How to run each device check
+
+Start the API and the app as described in the README, then open **Profile → Device checks**. The screen shows device model, OS, Expo SDK and a log; copy the log into a new record `docs/test-records/poc/YYYY-MM-DD-poc-N.md` using the template in `docs/test-records/README.md`.
+
+### PoC-1
+1. Open the app in Expo Go. Pass if it boots to Welcome, you can create a dev account, and all five tabs open.
+2. Record phone model, OS version, Expo Go version and the "Environment" lines on the Device checks screen.
+
+### PoC-3
+1. "Take photo and compress" three times (one close-up, one wide, one low light). Pass if every line ends in `PASS <1MB`.
+2. "Barcode decode test": scan at least 5 different retail food packages (mix EAN-13 and UPC if available). Pass if ≥ 5 distinct codes appear in the list and match the printed digits. Note any package that would not scan.
+
+### PoC-4
+```bash
+cd apps/api
+GEMINI_API_KEY=... npx tsx scripts/poc-gemini.ts ./poc-photos 5
+```
+Put 5–10 of your own kitchen photos in `apps/api/poc-photos/` (not committed). The script prints a summary (latency mean/p95/max, valid count, malformed-output fallback) and saves raw outputs to `apps/api/data/poc4-*.json`. Pass if every call returns valid JSON in < 10 s and the fallback line says `handled: 502`.
+
+### PoC-5
+1. "Schedule test in 15 s", then press Home to background the app. Pass if the alert appears.
+2. "Schedule test in 60 s", then "Cancel last scheduled test". Pass if the log says `still scheduled: no (PASS)` and nothing appears after 60 s.
+3. Repeat on Android and (if available) iOS; record OS version and whether battery saver was on.
+
+### PoC-2
+Waits for the security deliverable. When it arrives: install their verifier in `apps/api/src/auth/`, set `AUTH_MODE=external`, and run their 401/valid-token checks plus a CRUD and Storage upload against the Supabase project.

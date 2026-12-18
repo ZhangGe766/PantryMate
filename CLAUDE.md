@@ -63,6 +63,9 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 
 ## 核心测试与评估指标
 
+验收标准以答辩幻灯片 `PantryMate_Proposal_Defense.pptx` 第 9 页（08 · Evaluation Plan，四轨指标）为准（项目说明 2026-12-18 更新）；第 8 页 PoC 门禁继续适用。
+
+
 - **AI 识别**（50–60 张标注照片）：Precision ≥ 85%，Recall ≥ 80%，F1 ≥ 82%，类别准确率 ≥ 90%，JSON 有效率 100%，延迟 mean ≤ 5 s / p95 ≤ 10 s。
 - **AI 食谱**（25–30 个场景）：临期食材利用率 ≥ 85%，饮食/过敏合规 100%（0 违规），库存食材落地率 ≥ 85%，JSON 有效率 100%，延迟 mean ≤ 8 s / p95 ≤ 12 s，实用性评分 ≥ 4.0/5。
 - **系统**：核心后端单元/API 覆盖率 ≥ 80%；API 与认证契约测试 100% 通过（含 401/400）；本地通知触发/取消 100% 正确；5 条核心 Maestro E2E 流程 100% 通过。
@@ -88,10 +91,19 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 | 文档 | 路径 |
 |---|---|
 | 项目提案 v0.3.0（原始来源，含个人信息，不提交到公开仓库） | 项目文件 `PantryMate_Project_Proposal_v0.3.0.docx`（本地保存） |
+| 答辩幻灯片（第 9 页为验收标准，不提交） | 项目文件 `PantryMate_Proposal_Defense.pptx` |
+| 项目分析 | `docs/PROJECT_ANALYSIS.md` |
 | 软件需求规格 | `docs/SRS.md` |
 | 软件设计文档 | `docs/SDD.md` |
 | 任务进度 | `PROJECT_PLAN.md` |
+| API 规范 | `docs/API_SPEC.md` |
+| PoC 报告 | `docs/POC_REPORT.md` |
+| 测试计划 / 记录索引 / 追踪矩阵 | `docs/TEST_PLAN.md` · `docs/TEST_RECORD.md` · `docs/TRACEABILITY.md` |
 | 测试与 PoC 记录 | `docs/test-records/` |
+
+## 代码结构
+
+`apps/api`（Express，`npm test`）· `apps/mobile`（Expo，`npm run typecheck && npm test`）· `supabase/migrations`。认证用 `AuthVerifier` 插槽（开发令牌仅限开发），AI 用 `AiProvider`（mock 必须标注），数据用 `Repository` 接口。
 
 ## 工作约定
 
