@@ -1,0 +1,33 @@
+# Render Blueprint for the PantryMate API (proposal Table 3.5: Render for HTTPS backend hosting).
+# Dashboard → New → Blueprint → pick this repo. Secrets are entered in the dashboard (sync: false),
+# never committed. Free instances sleep when idle; the first request after a pause is slow.
+services:
+  - type: web
+    name: pantrymate-api
+    runtime: node
+    plan: free
+    rootDir: apps/api
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_MODE
+        value: supabase
+      - key: DATA_BACKEND
+        value: supabase
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
