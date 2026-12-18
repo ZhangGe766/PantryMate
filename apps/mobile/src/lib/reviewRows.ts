@@ -1,3 +1,4 @@
+import { m } from '../i18n/core';
 import { addDaysIso, isIsoDate } from './dates';
 import type { Category, ExpirySource, ShelfLifeReference, Zone } from './types';
 
@@ -48,11 +49,15 @@ export function editIdentity(row: ReviewRow, patch: Partial<Pick<ReviewRow, 'nam
 
 /** Apply a server reference: fill the duration and the derived date, keep the note visible. */
 export function applyReference(row: ReviewRow, ref: ShelfLifeReference, today: string): ReviewRow {
-  const range = ref.days != null ? (ref.maxDays && ref.maxDays !== ref.days ? `${ref.days}–${ref.maxDays} days` : `${ref.days} days`) : null;
-  const what = ref.basis === 'product' && ref.product ? `${ref.product.name}${ref.product.subtitle ? ` (${ref.product.subtitle})` : ''}` : null;
-  const refNote = [what, range, ref.note].filter(Boolean).join(' · ');
+  const refNote = shelfNote(ref, row.zone);
   if (ref.days == null) return { ...row, refNote }; // e.g. "use by printed date": no duration to apply
   return { ...row, days: ref.days, expiryDate: addDaysIso(today, ref.days), source: 'reference', refNote };
+}
+
+/** The reference note in the current UI language, built from the API's structured fields. */
+export function shelfNote(ref: ShelfLifeReference, zone: Zone): string {
+  const product = ref.basis === 'product' && ref.product ? `${ref.product.name}${ref.product.subtitle ? ` (${ref.product.subtitle})` : ''}` : null;
+  return m().shelfNote({ basis: ref.basis, status: ref.status, days: ref.days, maxDays: ref.maxDays, product, zone });
 }
 
 /** The user edits the duration: recompute the date, still a (user-adjusted) reference. */
@@ -70,10 +75,11 @@ export function setDate(row: ReviewRow, date: string, source: ExpirySource = 'pr
 export function validateRows(rows: ReviewRow[]): { ready: ReviewRow[]; problems: string[] } {
   const ready = rows.filter((r) => r.name.trim());
   const problems: string[] = [];
+  const p = m().confirm.problem;
   for (const r of ready) {
-    if (!isIsoDate(r.expiryDate)) problems.push(`${r.name.trim()}: expiry date`);
-    if (!(r.quantity > 0)) problems.push(`${r.name.trim()}: quantity`);
-    if (!r.unit.trim()) problems.push(`${r.name.trim()}: unit`);
+    if (!isIsoDate(r.expiryDate)) problems.push(`${r.name.trim()}: ${p.expiry}`);
+    if (!(r.quantity > 0)) problems.push(`${r.name.trim()}: ${p.quantity}`);
+    if (!r.unit.trim()) problems.push(`${r.name.trim()}: ${p.unit}`);
   }
   return { ready, problems };
 }

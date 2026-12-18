@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { findMatch, isStaple, nameTokens, sameIngredient } from '../src/domain/ingredientMatch.js';
 
-describe('ingredient matching (ADR-034)', () => {
+describe('ingredient matching (ADR-035)', () => {
   it('matches plurals, case and extra descriptive words', () => {
     expect(sameIngredient('Tomatoes', 'tomato')).toBe(true);
     expect(sameIngredient('cherry tomatoes', 'Tomato')).toBe(true);

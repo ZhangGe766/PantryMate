@@ -1,5 +1,5 @@
 /**
- * Ingredient ↔ inventory name matching (ADR-034).
+ * Ingredient ↔ inventory name matching (ADR-035).
  *
  * Used by the recipe service (to map recipe ingredients to the user's inventory items) and by the
  * recipe benchmark (to count expiring-item use and inventory grounding). Both use this one rule so
@@ -18,7 +18,7 @@ const DROP = new Set([
   'shredded', 'cooked', 'leftover', 'raw', 'whole', 'of', 'the', 'a', 'an', 'and', 'or', 'some', 'pack', 'piece', 'pieces',
 ]);
 
-/** Ingredients a recipe may use without listing them as missing (ADR-034). */
+/** Ingredients a recipe may use without listing them as missing (ADR-035). */
 export const PANTRY_STAPLES = ['salt', 'pepper', 'black pepper', 'water', 'oil', 'cooking oil', 'vegetable oil', 'olive oil', 'ice'];
 
 function singular(w: string): string {

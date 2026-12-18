@@ -2,12 +2,15 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { Button, DaysLeft, Empty, ErrorBox, Loading, P, UrgencyBadge } from '../../src/components/ui';
+import { useI18n } from '../../src/i18n';
 import { api } from '../../src/lib/api';
 import { drafts } from '../../src/lib/drafts';
 import { useLoad } from '../../src/lib/useLoad';
 
 /** Entry 1 for F6: pick inventory items (expiring ones pre-selected). */
 export default function Recipes() {
+  const { t } = useI18n();
+  const r = t.recipes;
   const { data, error, loading, reload } = useLoad(() => api.listItems({ status: 'active' }));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const usable = (data?.items ?? []).filter((i) => i.urgency !== 'expired');
@@ -31,13 +34,13 @@ export default function Recipes() {
   return (
     <ScrollView className="flex-1 bg-white" contentContainerClassName="gap-3 p-4 pb-10" refreshControl={<RefreshControl refreshing={loading && !!data} onRefresh={reload} />}>
       <View className="flex-row gap-2">
-        <View className="flex-1"><Button testID="recipes-favorites" title="Saved recipes" variant="secondary" onPress={() => router.push('/recipes/favorites')} /></View>
-        <View className="flex-1"><Button title="From a photo" variant="secondary" onPress={() => router.push('/scan/photo')} /></View>
+        <View className="flex-1"><Button testID="recipes-favorites" title={r.saved} variant="secondary" onPress={() => router.push('/recipes/favorites')} /></View>
+        <View className="flex-1"><Button title={r.fromPhoto} variant="secondary" onPress={() => router.push('/scan/photo')} /></View>
       </View>
-      <P muted>Choose ingredients. Items expiring soon are selected for you.</P>
+      <P muted>{r.choose}</P>
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}
       {!data && loading ? <Loading /> : null}
-      {data && usable.length === 0 ? <Empty title="No ingredients to cook with" body="Add items to your inventory, or take a photo of ingredients." /> : null}
+      {data && usable.length === 0 ? <Empty title={r.emptyTitle} body={r.emptyBody} /> : null}
       {usable.map((i) => {
         const on = selected.has(i.id);
         return (
@@ -60,8 +63,8 @@ export default function Recipes() {
           </Pressable>
         );
       })}
-      {data && data.counts.expired > 0 ? <P muted className="text-sm">Expired items are not offered for recipes.</P> : null}
-      <Button testID="recipes-find" title={`Find recipes (${selected.size})`} onPress={find} disabled={selected.size === 0} />
+      {data && data.counts.expired > 0 ? <P muted className="text-sm">{r.expiredNotOffered}</P> : null}
+      <Button testID="recipes-find" title={r.find(selected.size)} onPress={find} disabled={selected.size === 0} />
     </ScrollView>
   );
 }

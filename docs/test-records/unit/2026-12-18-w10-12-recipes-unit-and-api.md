@@ -10,7 +10,7 @@
 | Gap found | Fix | Test |
 |---|---|---|
 | Photo entry ignored the user's expiring stock (Flow C step 2) | `includeExpiringInventory` adds Expiring Soon items; App sends it from the confirm screen and shows which were added | `photo entry also uses the expiring inventory…` |
-| `usesExpiring` / `fromInventory` taken from the model | Server matches ingredients to inventory (ADR-034) and recomputes them; ungrounded claims become missing items | `grounds ingredients on the server…` |
+| `usesExpiring` / `fromInventory` taken from the model | Server matches ingredients to inventory (ADR-035) and recomputes them; ungrounded claims become missing items | `grounds ingredients on the server…` |
 | Old matcher used substrings (`eggplant` matched `egg`) | Whole-word token matcher `ingredientMatch.ts` | `ingredientMatch.test.ts` (4) |
 | Diet check ignored title and steps | Title and steps checked for clear violations; `cheesy` added to dairy words | `rejects a recipe whose steps or title break a constraint` |
 | FR-F6-05 "discard or regenerate": only discarded | If every idea is rejected, ask once more with the reasons; second failure → empty result, not an error | 2 tests |

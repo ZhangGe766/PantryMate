@@ -1,5 +1,5 @@
 /**
- * Track 2 benchmark scoring: AI recipe recommendation (proposal §3.9 Table 3.7, ADR-034).
+ * Track 2 benchmark scoring: AI recipe recommendation (proposal §3.9 Table 3.7, ADR-035).
  *
  * Pure functions so every number in a benchmark record can be recomputed from the saved run
  * (`npm run bench:recipes -- --rescore <result.json> [--ratings <ratings.csv>]`).

@@ -63,7 +63,7 @@ export interface AvailableIngredient {
   expiring?: boolean;
 }
 
-/** All text of a recipe that the diet/allergy rules look at (FR-F6-05, ADR-034). */
+/** All text of a recipe that the diet/allergy rules look at (FR-F6-05, ADR-035). */
 export function recipeTexts(r: AiRecipe): string[] {
   return [
     r.title,
@@ -94,7 +94,7 @@ export function postProcessRecipe(
   }
   const uncertain = nameFindings.filter((f) => f.level === 'uncertain');
 
-  // Grounding (ADR-034): the server, not the model, decides which ingredients come from the
+  // Grounding (ADR-035): the server, not the model, decides which ingredients come from the
   // user's inventory and which expiring items a recipe uses.
   const matches: { ingredient: string; hit: AvailableIngredient }[] = [];
   const ingredients = r.ingredients.map((i) => {

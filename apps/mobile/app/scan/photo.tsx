@@ -7,10 +7,13 @@ import { Button, ErrorBox, Loading, Notice, P, Screen } from '../../src/componen
 import { api, ApiError } from '../../src/lib/api';
 import { drafts } from '../../src/lib/drafts';
 import { compressPhoto } from '../../src/lib/image';
+import { useI18n } from '../../src/i18n';
 
 type Phase = 'choose' | 'camera' | 'working' | 'error';
 
 export default function PhotoScreen() {
+  const { t } = useI18n();
+  const ph = t.photo;
   const [permission, requestPermission] = useCameraPermissions();
   const [phase, setPhase] = useState<Phase>('choose');
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +41,7 @@ export default function PhotoScreen() {
       drafts.recognition = { candidates: res.items, source: res.source, latencyMs: res.latencyMs, imageBytes: res.imageBytes };
       router.replace('/scan/confirm');
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Recognition failed.');
+      setError(e instanceof ApiError ? e.message : t.errors.recognitionFailed);
       setPhase('error');
     }
   }
@@ -51,7 +54,7 @@ export default function PhotoScreen() {
   async function openCamera() {
     if (!permission?.granted) {
       const p = await requestPermission();
-      if (!p.granted) return setError('Camera permission is needed to take a photo. You can choose from your library instead.');
+      if (!p.granted) return setError(ph.cameraPermission);
     }
     setPhase('camera');
   }
@@ -66,8 +69,8 @@ export default function PhotoScreen() {
       <View className="flex-1 bg-black">
         <CameraView ref={camera} style={{ flex: 1 }} facing="back" onCameraReady={() => setReady(true)} />
         <View className="gap-2 bg-white p-4 pb-8">
-          <Button testID="photo-shutter" title="Take photo" onPress={shoot} disabled={!ready} />
-          <Button title="Cancel" variant="ghost" onPress={() => setPhase('choose')} />
+          <Button testID="photo-shutter" title={ph.shutter} onPress={shoot} disabled={!ready} />
+          <Button title={t.common.cancel} variant="ghost" onPress={() => setPhase('choose')} />
         </View>
       </View>
     );
@@ -75,16 +78,16 @@ export default function PhotoScreen() {
 
   return (
     <Screen>
-      <P>Take a photo of one or more ingredients. The AI suggests names and categories; you review every item before anything is saved.</P>
-      <Notice>The AI only identifies what the food is. It does not check freshness, safety or expiry dates.</Notice>
-      {phase === 'working' ? <Loading label="Analysing photo…" /> : null}
+      <P>{ph.intro}</P>
+      <Notice>{t.safety.aiIdentifyOnly}</Notice>
+      {phase === 'working' ? <Loading label={ph.analysing} /> : null}
       {phase === 'error' && error ? <ErrorBox message={error} /> : null}
-      {phase === 'error' && lastUri ? <Button title="Retry with the same photo" onPress={() => send(lastUri)} /> : null}
+      {phase === 'error' && lastUri ? <Button title={ph.retrySame} onPress={() => send(lastUri)} /> : null}
       {phase !== 'working' ? (
         <>
-          <Button testID="photo-camera" title="Take a photo" onPress={openCamera} />
-          <Button testID="photo-library" title="Choose from library" variant="secondary" onPress={pick} />
-          <Button title="Enter items manually" variant="ghost" onPress={() => router.replace('/item/new')} />
+          <Button testID="photo-camera" title={ph.take} onPress={openCamera} />
+          <Button testID="photo-library" title={ph.library} variant="secondary" onPress={pick} />
+          <Button title={ph.manual} variant="ghost" onPress={() => router.replace('/item/new')} />
         </>
       ) : null}
     </Screen>

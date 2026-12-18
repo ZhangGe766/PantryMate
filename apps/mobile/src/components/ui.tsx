@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { daysLeftText, URGENCY_LABEL } from '../lib/labels';
+import { useI18n } from '../i18n';
 import type { Urgency } from '../lib/types';
 
 export function Screen({ children, scroll = true, edges }: { children: ReactNode; scroll?: boolean; edges?: ('top' | 'bottom')[] }) {
@@ -107,25 +107,28 @@ const ICON: Record<Urgency, string> = { expired: '✕', expiring_soon: '!', fres
 
 /** Colour + icon + text, so status is readable without relying on colour alone. */
 export function UrgencyBadge({ urgency }: { urgency: Urgency }) {
+  const { t } = useI18n();
   const [bg, fg] = BADGE[urgency].split(' ');
   return (
     <View className={`flex-row items-center gap-1 self-start rounded-full px-2 py-1 ${bg}`}>
       <Text className={`text-xs font-bold ${fg}`}>{ICON[urgency]}</Text>
-      <Text className={`text-xs font-semibold ${fg}`}>{URGENCY_LABEL[urgency]}</Text>
+      <Text className={`text-xs font-semibold ${fg}`}>{t.urgency[urgency]}</Text>
     </View>
   );
 }
 
 export function DaysLeft({ daysLeft, urgency }: { daysLeft: number | null; urgency: Urgency }) {
+  const { t } = useI18n();
   const color = urgency === 'expired' ? 'text-expired' : urgency === 'expiring_soon' ? 'text-soon' : 'text-ink-muted';
-  return <Text className={`text-sm ${color}`}>{daysLeftText(daysLeft)}</Text>;
+  return <Text className={`text-sm ${color}`}>{t.daysLeft(daysLeft)}</Text>;
 }
 
-export function Loading({ label = 'Loading…' }: { label?: string }) {
+export function Loading({ label }: { label?: string }) {
+  const { t } = useI18n();
   return (
     <View className="items-center gap-2 py-10">
       <ActivityIndicator color="#2F7D4F" />
-      <Text className="text-ink-muted">{label}</Text>
+      <Text className="text-ink-muted">{label ?? t.common.loading}</Text>
     </View>
   );
 }
@@ -141,10 +144,11 @@ export function Empty({ title, body, action }: { title: string; body?: string; a
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const { t } = useI18n();
   return (
     <View className="gap-2 rounded-2xl bg-expired-bg p-4">
       <Text className="text-expired">{message}</Text>
-      {onRetry ? <Button title="Try again" variant="secondary" onPress={onRetry} /> : null}
+      {onRetry ? <Button title={t.common.tryAgain} variant="secondary" onPress={onRetry} /> : null}
     </View>
   );
 }
@@ -159,23 +163,26 @@ export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?
 
 /** Shown wherever AI output is mock data so it can never be mistaken for real results. */
 export function DemoAiBanner({ source }: { source?: 'gemini' | 'mock' }) {
+  const { t } = useI18n();
   if (source !== 'mock') return null;
-  return <Notice tone="warn">Demo AI data: the server is running without a Gemini key. Results below are fixed sample data.</Notice>;
+  return <Notice tone="warn">{t.safety.demoAi}</Notice>;
 }
 
 export function FoodCheckNote() {
-  return <P muted className="text-sm">PantryMate does not judge whether food is safe to eat. Always check the food and its label yourself.</P>;
+  const { t } = useI18n();
+  return <P muted className="text-sm">{t.safety.foodCheck}</P>;
 }
 
 export function Stepper({ value, onChange, step = 1, min = 0, max = 999, testID }: { value: number; onChange: (n: number) => void; step?: number; min?: number; max?: number; testID?: string }) {
+  const { t } = useI18n();
   const fmt = (n: number) => String(Math.round(n * 100) / 100);
   return (
     <View className="flex-row items-center gap-3" testID={testID}>
-      <Pressable accessibilityLabel="Decrease" onPress={() => onChange(Math.max(min, value - step))} className="h-11 w-11 items-center justify-center rounded-full bg-gray-100">
+      <Pressable accessibilityLabel={t.common.decrease} onPress={() => onChange(Math.max(min, value - step))} className="h-11 w-11 items-center justify-center rounded-full bg-gray-100">
         <Text className="text-xl text-ink">−</Text>
       </Pressable>
       <Text className="min-w-10 text-center text-lg font-semibold text-ink">{fmt(value)}</Text>
-      <Pressable accessibilityLabel="Increase" onPress={() => onChange(Math.min(max, value + step))} className="h-11 w-11 items-center justify-center rounded-full bg-gray-100">
+      <Pressable accessibilityLabel={t.common.increase} onPress={() => onChange(Math.min(max, value + step))} className="h-11 w-11 items-center justify-center rounded-full bg-gray-100">
         <Text className="text-xl text-ink">+</Text>
       </Pressable>
     </View>

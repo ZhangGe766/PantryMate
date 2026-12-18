@@ -1,5 +1,5 @@
 /**
- * Track 2 benchmark: AI recipe recommendation (proposal §3.9 Table 3.7, ADR-034).
+ * Track 2 benchmark: AI recipe recommendation (proposal §3.9 Table 3.7, ADR-035).
  *
  *   cd apps/api
  *   npm run bench:recipes                                   # real Gemini (GEMINI_API_KEY in .env)

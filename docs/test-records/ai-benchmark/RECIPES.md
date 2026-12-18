@@ -5,7 +5,7 @@ allergies/dietary constraints and ingredient counts (2–8 items). Targets: expi
 ≥ 85 %, 100 % dietary/allergy compliance (0 violations), inventory grounding ≥ 85 %, 100 % valid
 structured output, latency mean ≤ 8 s / p95 ≤ 12 s, human practicality rating ≥ 4.0 / 5.
 
-Status: **NOT RUN** on real Gemini (tooling and scenarios fixed 2026-12-18, ADR-034).
+Status: **NOT RUN** on real Gemini (tooling and scenarios fixed 2026-12-18, ADR-035).
 
 ## Scenarios (fixed before any real run)
 
@@ -52,7 +52,7 @@ field, including steps), otherwise `n`. A human-spotted violation counts against
 
 Then: `npm run bench:recipes -- --rescore data/bench-recipes-<ts>.json --ratings <filled.csv>`.
 
-## Metric definitions (ADR-034, `apps/api/src/eval/recipeScore.ts`)
+## Metric definitions (ADR-035, `apps/api/src/eval/recipeScore.ts`)
 
 - **Expiring utilisation** = shown recipes whose ingredient list matches ≥ 1 urgent item / shown recipes.
   Matching uses the same rule as the app (`ingredientMatch.ts`), not the model's `usesExpiring`.

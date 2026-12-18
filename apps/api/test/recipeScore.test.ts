@@ -13,7 +13,7 @@ import {
 } from '../src/eval/recipeScore.js';
 import type { Recipe } from '../src/schemas/index.js';
 
-// Hand-written TEST DOUBLES for the scoring rules (ADR-034); not model output, not evidence.
+// Hand-written TEST DOUBLES for the scoring rules (ADR-035); not model output, not evidence.
 
 const scenario = (over: Partial<Scenario> = {}): Scenario => ({
   id: 's01',
@@ -54,7 +54,7 @@ const recipe = (over: Partial<Recipe> = {}): Recipe => ({
 
 const rawOf = (recipes: object[]) => JSON.stringify({ recipes });
 
-describe('recipe benchmark scoring (ADR-034)', () => {
+describe('recipe benchmark scoring (ADR-035)', () => {
   it('the committed scenario set follows the proposal design (25–30, 1–3 urgent, 2–8 items)', () => {
     const { scenarios, problems } = checkScenarios(JSON.parse(readFileSync('bench/recipe-scenarios.json', 'utf8')));
     expect(problems).toEqual([]);

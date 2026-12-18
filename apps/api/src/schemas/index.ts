@@ -154,7 +154,7 @@ export type RecipeRequest = z.infer<typeof RecipeRequestSchema>;
 /** A recipe as returned to the app (AI output + server-side checks). */
 export const RecipeSchema = AiRecipeSchema.extend({
   id: z.string(),
-  /** Server-side grounding (ADR-034): recipe ingredient → the user's inventory item. */
+  /** Server-side grounding (ADR-035): recipe ingredient → the user's inventory item. */
   inventoryMatches: z.array(z.object({ name: z.string(), itemId: z.string(), ingredient: z.string().optional() })),
   needsVerification: z.boolean(),
   verificationNotes: z.array(z.string()),

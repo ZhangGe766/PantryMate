@@ -90,7 +90,7 @@ export interface Recipe {
   missingIngredients: string[];
   substitutions: { ingredient: string; substitute: string }[];
   steps: string[];
-  /** Server-side mapping of recipe ingredients to the user's items (ADR-034). */
+  /** Server-side mapping of recipe ingredients to the user's items (ADR-035). */
   inventoryMatches: { name: string; itemId: string; ingredient?: string }[];
   needsVerification: boolean;
   verificationNotes: string[];
