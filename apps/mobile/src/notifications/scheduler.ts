@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import { m } from '../i18n/core';
 import { planReminders, reminderSignature, type PlanItem, type ReminderSettings } from './plan';
 
 /**
@@ -80,7 +81,7 @@ async function ensureChannel(): Promise<string | undefined> {
   if (Platform.OS !== 'android') return undefined;
   try {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Expiry reminders',
+      name: m().reminder.channel,
       importance: Notifications.AndroidImportance.HIGH,
     });
     channelStatus = 'ok';

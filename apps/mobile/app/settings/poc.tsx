@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Platform, Text } from 'react-native';
 import { Button, Card, H2, Notice, P, Screen } from '../../src/components/ui';
 import { api } from '../../src/lib/api';
+import { useI18n } from '../../src/i18n';
 import { API_URL } from '../../src/lib/config';
 import { compressPhoto, fileSize } from '../../src/lib/image';
 import { cancelById, getChannelStatus, listScheduled, requestPermission, scheduleTest } from '../../src/notifications/scheduler';
@@ -15,6 +16,8 @@ import { cancelById, getChannelStatus, listScheduled, requestPermission, schedul
  * into docs/test-records/poc/. Nothing here is recorded automatically as a pass.
  */
 export default function PocScreen() {
+  const { t } = useI18n();
+  const pc = t.poc;
   const [lines, setLines] = useState<string[]>([]);
   const [pending, setPending] = useState<{ id: string; at: string; seconds: number }[]>([]);
   const log = (s: string) => setLines((l) => [`${new Date().toLocaleTimeString()}  ${s}`, ...l].slice(0, 40));
@@ -87,32 +90,32 @@ export default function PocScreen() {
 
   const logCard = (
     <Card className="gap-1">
-      <H2>Log (newest first)</H2>
-      {lines.length === 0 ? <P muted>No results yet.</P> : lines.map((l, i) => <Text key={i} className="font-mono text-xs text-ink">{l}</Text>)}
+      <H2>{pc.log}</H2>
+      {lines.length === 0 ? <P muted>{pc.noResults}</P> : lines.map((l, i) => <Text key={i} className="font-mono text-xs text-ink">{l}</Text>)}
     </Card>
   );
 
   return (
     <Screen>
-      <Notice>Use these checks on a physical phone and copy the results into the PoC test record. Results are not saved automatically.</Notice>
+      <Notice>{pc.notice}</Notice>
       <Card className="gap-1">
-        <H2>Environment (PoC-1)</H2>
+        <H2>{pc.env}</H2>
         {env.map((e) => <Text key={e} className="font-mono text-xs text-ink">{e}</Text>)}
-        <Button title="Ping API" variant="secondary" onPress={guard('Ping', ping)} />
+        <Button title={pc.ping} variant="secondary" onPress={guard('Ping', ping)} />
       </Card>
       {logCard}
       <Card className="gap-2">
-        <H2>Camera & compression (PoC-3)</H2>
-        <Button title="Take photo and compress" onPress={guard('Photo', () => photoTest('camera'))} />
-        <Button title="Pick photo and compress" variant="secondary" onPress={guard('Photo', () => photoTest('library'))} />
-        <Button title="Barcode decode test" variant="secondary" onPress={() => router.push('/scan/barcode?mode=poc')} />
+        <H2>{pc.camera}</H2>
+        <Button title={pc.takeCompress} onPress={guard('Photo', () => photoTest('camera'))} />
+        <Button title={pc.pickCompress} variant="secondary" onPress={guard('Photo', () => photoTest('library'))} />
+        <Button title={pc.barcodeTest} variant="secondary" onPress={() => router.push('/scan/barcode?mode=poc')} />
       </Card>
       <Card className="gap-2">
-        <H2>Local notifications (PoC-5)</H2>
-        <Button title="Schedule test in 15 s" onPress={guard('Schedule', () => notifTest(15))} />
-        <Button title="Schedule test in 60 s" variant="secondary" onPress={guard('Schedule', () => notifTest(60))} />
-        <Button title="Cancel last scheduled test" variant="secondary" onPress={guard('Cancel', cancelLast)} />
-        <Button title="List scheduled notifications" variant="ghost" onPress={guard('List', listAll)} />
+        <H2>{pc.notif}</H2>
+        <Button title={pc.in15} onPress={guard('Schedule', () => notifTest(15))} />
+        <Button title={pc.in60} variant="secondary" onPress={guard('Schedule', () => notifTest(60))} />
+        <Button title={pc.cancelLast} variant="secondary" onPress={guard('Cancel', cancelLast)} />
+        <Button title={pc.list} variant="ghost" onPress={guard('List', listAll)} />
       </Card>
     </Screen>
   );
