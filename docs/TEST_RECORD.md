@@ -16,3 +16,4 @@ Only real runs are listed. NOT RUN means the check has not been executed yet.
 | — | — | Real Gemini recognition / recipe benchmark | NOT RUN | — |
 | — | — | Usability study / SUS | NOT RUN | — |
 | 2026-12-18 | fa53a18 | Cloud container, Node 22.23.5, local PostgreSQL 16 (simulation) | API 73/73 (cov 89.6 %), mobile 7/7, local RLS cross-account simulation PASS; **PoC-2 real Supabase run NOT RUN** | [record](test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) |
+| 2026-12-18 | 3b06ab5 | PoC-2 real Supabase project (Windows PC, Node 22.16.0) + phone sign-in | PASS: script 29/29; phone steps tester-reported (no screenshots). **PoC gate PASSED** | [record](test-records/poc/2026-12-18-poc-2-supabase-real.md) |

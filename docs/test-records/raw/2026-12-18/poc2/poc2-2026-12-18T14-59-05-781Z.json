@@ -1,0 +1,241 @@
+{
+  "ranAt": "2026-12-18T14:59:05.781Z",
+  "project": "https://ismo****.supabase.co",
+  "node": "v22.16.0",
+  "passed": 29,
+  "total": 29,
+  "checks": [
+    {
+      "id": "jwks-published",
+      "group": "auth",
+      "expect": "at least one asymmetric key (ES256/RS256)",
+      "actual": "keys: [ES256]",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "two-test-accounts-sign-in",
+      "group": "auth",
+      "expect": "two different user ids",
+      "actual": "A=z***@Gmail.com B=z***@outlook.com (distinct ids: true)",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "no-token",
+      "group": "api-jwt",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "id": "tampered-signature",
+      "group": "api-jwt",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 108
+    },
+    {
+      "id": "publishable-key-as-token",
+      "group": "api-jwt",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "valid-token-A",
+      "group": "api-jwt",
+      "expect": "200",
+      "actual": "200 displayName=PoC A",
+      "pass": true,
+      "ms": 864
+    },
+    {
+      "id": "A-create-item",
+      "group": "api-crud",
+      "expect": "201",
+      "actual": "201",
+      "pass": true,
+      "ms": 523
+    },
+    {
+      "id": "A-read-item",
+      "group": "api-crud",
+      "expect": "200 + same name",
+      "actual": "200 PoC-2 milk",
+      "pass": true,
+      "ms": 398
+    },
+    {
+      "id": "A-update-item",
+      "group": "api-crud",
+      "expect": "200 + quantity 2",
+      "actual": "200 quantity=2",
+      "pass": true,
+      "ms": 722
+    },
+    {
+      "id": "B-list-does-not-contain-A-item",
+      "group": "api-isolation",
+      "expect": "A item absent",
+      "actual": "200, 0 items, contains A item: false",
+      "pass": true,
+      "ms": 412
+    },
+    {
+      "id": "B-read-A-item",
+      "group": "api-isolation",
+      "expect": "404",
+      "actual": "404",
+      "pass": true,
+      "ms": 206
+    },
+    {
+      "id": "B-update-A-item",
+      "group": "api-isolation",
+      "expect": "404",
+      "actual": "404",
+      "pass": true,
+      "ms": 208
+    },
+    {
+      "id": "B-delete-A-item",
+      "group": "api-isolation",
+      "expect": "404",
+      "actual": "404",
+      "pass": true,
+      "ms": 205
+    },
+    {
+      "id": "B-profile-is-not-A-profile",
+      "group": "api-isolation",
+      "expect": "B displayName ≠ \"PoC A\"",
+      "actual": "200 displayName=\"\"",
+      "pass": true,
+      "ms": 275
+    },
+    {
+      "id": "B-select-A-item",
+      "group": "rls-direct",
+      "expect": "0 rows",
+      "actual": "0 rows",
+      "pass": true,
+      "ms": 198
+    },
+    {
+      "id": "B-update-A-item",
+      "group": "rls-direct",
+      "expect": "0 rows changed",
+      "actual": "0 rows",
+      "pass": true,
+      "ms": 270
+    },
+    {
+      "id": "B-delete-A-item",
+      "group": "rls-direct",
+      "expect": "0 rows deleted",
+      "actual": "0 rows",
+      "pass": true,
+      "ms": 209
+    },
+    {
+      "id": "B-insert-row-owned-by-A",
+      "group": "rls-direct",
+      "expect": "RLS error",
+      "actual": "error \"new row violates row-level security policy for table \"inventory_items\"\"",
+      "pass": true,
+      "ms": 213
+    },
+    {
+      "id": "B-select-A-profile",
+      "group": "rls-direct",
+      "expect": "0 rows",
+      "actual": "0 rows",
+      "pass": true,
+      "ms": 183
+    },
+    {
+      "id": "B-write-barcode-cache",
+      "group": "rls-direct",
+      "expect": "error (read-only for users)",
+      "actual": "error \"new row violates row-level security policy for table \"barcode_cache\"\"",
+      "pass": true,
+      "ms": 196
+    },
+    {
+      "id": "anon-select-items",
+      "group": "rls-direct",
+      "expect": "error or 0 rows",
+      "actual": "error \"permission denied for table inventory_items\"",
+      "pass": true,
+      "ms": 202
+    },
+    {
+      "id": "A-item-unchanged-after-B-attempts",
+      "group": "rls-direct",
+      "expect": "name + quantity unchanged",
+      "actual": "{\"name\":\"PoC-2 milk\",\"quantity\":2}",
+      "pass": true,
+      "ms": 205
+    },
+    {
+      "id": "A-upload-jpeg-own-folder",
+      "group": "storage",
+      "expect": "ok",
+      "actual": "ok (2068 bytes)",
+      "pass": true,
+      "ms": 1023
+    },
+    {
+      "id": "A-download-own",
+      "group": "storage",
+      "expect": "same bytes",
+      "actual": "2068 bytes",
+      "pass": true,
+      "ms": 1400
+    },
+    {
+      "id": "B-download-A-photo",
+      "group": "storage",
+      "expect": "error",
+      "actual": "error \"Object not found\"",
+      "pass": true,
+      "ms": 550
+    },
+    {
+      "id": "B-upload-into-A-folder",
+      "group": "storage",
+      "expect": "error",
+      "actual": "error \"new row violates row-level security policy\"",
+      "pass": true,
+      "ms": 356
+    },
+    {
+      "id": "anon-download-A-photo",
+      "group": "storage",
+      "expect": "error",
+      "actual": "error \"Object not found\"",
+      "pass": true,
+      "ms": 542
+    },
+    {
+      "id": "public-url-not-readable",
+      "group": "storage",
+      "expect": "HTTP 4xx",
+      "actual": "HTTP 400",
+      "pass": true,
+      "ms": 548
+    },
+    {
+      "id": "api-recognition-stores-photo",
+      "group": "storage",
+      "expect": "photoPath under A folder",
+      "actual": "200 photoPath=<A id>/54a9b6f1-5402-4ea3-af13-8c355df94b2d.jpg",
+      "pass": true,
+      "ms": 830
+    }
+  ]
+}

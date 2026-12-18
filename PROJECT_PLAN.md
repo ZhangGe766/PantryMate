@@ -16,15 +16,15 @@
 
 - 代码：`apps/api`（Express 5 + Zod 4）与 `apps/mobile`（Expo SDK 58 + Expo Router + NativeWind）已实现 F1–F6 的业务代码，提交 `594dbbe`。
 - 自动测试：后端 55/55 通过，行覆盖率 98.25 %；移动端类型检查通过、提醒规划 5/5；Android JS 包可编译；Web 预览主流程 16/16（模拟 AI）。见 [docs/TEST_RECORD.md](docs/TEST_RECORD.md)。
-- **2026-12-18 真机（HONOR REA-AN00 / Android 15 / Expo Go SDK 58）：PoC-1、PoC-3、PoC-5 通过**；PoC-4 真实 Gemini 调用通过；门禁仍未通过，见 [docs/POC_REPORT.md](docs/POC_REPORT.md)。
-- **2026-12-18 变更：Supabase 账号与数据安全改为本项目自行实现**（原计划由安全负责人交付，用户已取消该安排；ADR-027/028）。代码、RLS 迁移、私有照片桶和实测脚本已完成，自动测试与本地 RLS 预检通过；**PoC-2 真实项目运行 NOT RUN**，等你创建免费 Supabase 项目后运行（[中文步骤](docs/SUPABASE_SETUP_ZH.md)）。
-- 因门禁未过，第 4 周以后的代码是基于接口与测试替身先行编写的，状态标为 `[~]`，待真机/真实服务验证后才能标 `[x]`。
+- **2026-12-18：PoC 门禁通过（5/5）。** PoC-1、PoC-3、PoC-5 真机通过（HONOR REA-AN00 / Android 15 / Expo Go SDK 58）；PoC-4 真实 Gemini 调用通过；PoC-2 真实 Supabase 项目 29/29 通过。见 [docs/POC_REPORT.md](docs/POC_REPORT.md)。限制：未测 iOS；PoC-4 用网络样图；PoC-2 手机步骤为口头确认、无截图。
+- **2026-12-18 变更：Supabase 账号与数据安全改为本项目自行实现**（原计划由安全负责人交付，用户已取消该安排；ADR-027/028）。代码、RLS 迁移、私有照片桶和实测脚本已完成，自动测试与本地 RLS 预检通过；PoC-2 已在你创建的免费项目上实测通过（[PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)）。
+- 门禁已通过：第 4 周起的功能可在真机与真实服务上逐项验证；此前基于替身编写的 `[~]` 项需各自补真实记录后才能标 `[x]`。
 
 ## 下一步（按顺序执行）
 
 1. ~~你：用 Expo Go 在手机上完成 PoC-1、PoC-3、PoC-5~~ 已完成 2026-12-18，[真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md)。
 2. ~~提供 Gemini API key → 完成 PoC-4~~ 已完成 2026-12-18（[PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)）。正式 AI 评估仍需 50–60 张你自己拍摄并标注的真实照片。
-3. 你：按 [docs/SUPABASE_SETUP_ZH.md](docs/SUPABASE_SETUP_ZH.md) 创建免费 Supabase 项目 → 运行 SQL → 建 2 个测试账号 → `npm run poc:supabase` → 真机登录检查，把输出与截图发我 → 我写 PoC-2 真实记录。
+3. ~~创建 Supabase 项目并运行 PoC-2~~ 已完成 2026-12-18（[PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)）。
 4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
 5. SRS/SDD 定稿（12-28）；Postman 契约套件；Maestro 5 条流程脚本（testID 已在 App 中）。
 
@@ -35,7 +35,7 @@
 | 学习 React Native / Expo、Supabase | [?] | 由你确认 |
 | 仓库骨架与 CI（GitHub Actions：类型检查、测试、Android 打包） | [x] | `594dbbe`，`.github/workflows/ci.yml`（首次 CI 结果见 PR） |
 | PoC-1 RN + Expo：真机启动、多 Tab 导航 | [x] 2026-12-18 真机通过（Android 15；iOS 未测） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
-| PoC-2 Supabase：JWT 401/放行、RLS CRUD、Storage 上传 JPEG | [~] 代码完成（`fa53a18`），单元测试 + 本地 RLS 模拟通过；真实项目与真机 NOT RUN | [PoC-2 代码与本地预检](docs/test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) |
+| PoC-2 Supabase：JWT 401/放行、RLS CRUD、Storage 上传 JPEG | [x] 2026-12-18 真实项目 29/29 通过；手机登录/会话持久化/切换账号为口头确认（无截图） | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
 | PoC-3 相机与条码：照片 < 1 MB、≥ 5 个真实条码 | [x] 2026-12-18 真机通过：3/3 照片 65–82 KB，6/6 EAN-13 | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
 | PoC-4 Gemini：结构化 JSON < 10 s、畸形输出降级 | [x] 2026-12-18 真实调用通过：11/11 合法，最长 9.1 s，降级 502（网络样图；模型改 gemini-3.5-flash-lite，ADR-024） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md) |
 | PoC-5 本地通知：后台触发、按 ID 取消 | [x] 2026-12-18 真机通过：后台触发 2/2、取消 1/1（Expo Go 默认频道回退；专用频道待 EAS dev build 复核） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
@@ -57,10 +57,10 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | Express + TS 服务器、错误格式、健康检查 | [x] | `594dbbe`，单元记录 |
-| Supabase JWT 中间件（401 测试） | [~] JWKS 校验器 + 401 测试 12 项通过（本地密钥）；真实令牌 NOT RUN | [PoC-2 代码与本地预检](docs/test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) |
-| 数据库迁移与 RLS 策略 | [~] `0001` 表 + `0002` RLS/授权/私有桶；本地模拟跨账号通过，真实项目 NOT RUN | `supabase/migrations/`，[PoC-2 代码与本地预检](docs/test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) |
+| Supabase JWT 中间件（401 测试） | [x] 单元测试 + 真实令牌实测（无令牌/篡改/错误令牌 401，有效 200） | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
+| 数据库迁移与 RLS 策略 | [x] `0001` + `0002` 已在真实项目运行；跨账号隔离（API + 直连）8/8、Storage 7/7 | `supabase/migrations/`，[PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
 | 饮食档案接口 + 移动端设置页（F1） | [~] 自动测试 + Web 预览通过；真机 NOT RUN | 单元记录、Web 预览记录 |
-| 移动端注册/登录/会话持久化（F1） | [~] Supabase Auth 适配器完成（无配置时回退开发登录）；真机 NOT RUN | [PoC-2 代码与本地预检](docs/test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) |
+| 移动端注册/登录/会话持久化（F1） | [~] Supabase Auth 适配器完成；2026-12-18 真机登录、会话持久化、切换账号测试者口头确认通过（无截图）；注册+邮箱确认 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
 
 ## WP4 库存管理（W5–W7，2026-12-29 — 2027-01-18）　验收：第 9 页 Track 3 / 4
 
@@ -75,7 +75,7 @@
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 拍照/相册、压缩、上传、Storage（F5） | [~] 代码就绪；Storage 等待 PoC-2；真机 NOT RUN | — |
+| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；App 内识别上传修复后真机 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
 | Gemini Vision 识别 + Zod + 降级（F5） | [~] 降级已测（替身）；真实 Gemini NOT RUN | 单元记录 |
 | 审核确认 UI（HITL）（F5） | [~] 页面完成；真机 NOT RUN | — |
 
@@ -128,7 +128,7 @@
 | 日期 | 问题 | 影响 | 处理 |
 |---|---|---|---|
 | 2026-12-18 | PoC 完成情况在仓库中无证据，距 PoC 截止（12-21）仅剩 3 天 | 可能推迟 W4 开发 | 已建 Device checks 页面；等你用真机运行 |
-| 2026-12-18 | 账号与数据访问安全（Supabase Auth/JWT/RLS/Storage）原由安全负责人独立交付，时间未知 | PoC-2、真实登录、云端持久化受阻 | 已变更 2026-12-18：改为自行实现（ADR-027/028），代码已完成；剩余：你创建免费 Supabase 项目并运行实测 |
+| 2026-12-18 | 账号与数据访问安全（Supabase Auth/JWT/RLS/Storage）原由安全负责人独立交付，时间未知 | PoC-2、真实登录、云端持久化受阻 | 已变更 2026-12-18：改为自行实现（ADR-027/028），代码已完成；已解决：PoC-2 实测通过 |
 | 2026-12-18 | 云端开发容器不能访问 `*.supabase.co` | 无法在云端代跑 PoC-2 | 实测脚本在你电脑上运行（`npm run poc:supabase`），结果文件上传后记录 |
 | 2026-12-18 | Supabase 免费项目 7 天无访问会暂停；免费邮件服务每小时只能发少量确认邮件 | 答辩/可用性测试时登录失败 | 测试前一天打开控制台；可用性测试账号用 Add user（Auto Confirm）批量创建 |
 | 2026-12-18 | 无 Gemini API key | PoC-4、AI 指标无法测量 | 已解决 2026-12-18：key 已配置（仅本机 .env），PoC-4 通过；Flash 模型高负载，改用 flash-lite（ADR-024） |

@@ -9,14 +9,14 @@ Record: [test-records/poc/2026-12-18-poc-1-3-5-device.md](test-records/poc/2026-
 | PoC | Status | Evidence | Open items |
 |---|---|---|---|
 | PoC-1 RN + Expo | **PASS** | Booted in Expo Go, dev account created, tabs and Device checks open, API ping ok | iOS not tested |
-| PoC-2 Supabase | NOT RUN (code ready) | Implemented in-house (ADR-027/028): JWKS verifier + 401 tests, RLS migration, private bucket, check script; unit tests and a local Postgres RLS simulation pass. [Record](test-records/poc/2026-12-18-poc-2-code-and-local-precheck.md) | User creates the free Supabase project and runs `npm run poc:supabase` + phone sign-in checks ([guide](SUPABASE_SETUP_ZH.md)) |
+| PoC-2 Supabase | **PASS** | Real free Supabase project: `npm run poc:supabase` 29/29 (401 for missing/tampered/wrong tokens, valid token 200, RLS cross-account isolation via API and direct, private Storage bucket). Phone sign-in, session persistence and account switch tester-reported without screenshots. [Record](test-records/poc/2026-12-18-poc-2-supabase-real.md) | Sign-up with e-mail confirmation and iOS not tested |
 | PoC-3 Camera & barcode | **PASS** | 3/3 photos 2.2–2.3 MB → 65–82 KB (260–302 ms); 6/6 EAN-13 food barcodes decoded, digits match | UPC-A not tested |
 | PoC-4 Gemini | **PASS** | 11/11 real calls schema-valid; recognition mean 4.3 s, recipes max 9.1 s; malformed output → 502. [Record](test-records/poc/2026-12-18-poc-4-gemini.md) | Used web sample photos (Wikimedia Commons), not real kitchen photos; model switched to gemini-3.5-flash-lite because Flash models were overloaded (ADR-024) |
 | PoC-5 Local notifications | **PASS** | 2/2 alerts fired in background; cancel by ID 1/1 | Runs on Expo Go's default channel because creating the `expiry-reminders` channel crashes in Expo Go on this phone (handled by fallback); re-check in an EAS dev build |
 
 Three defects were found and fixed during the run (log placement, notification-channel crash, 0-byte file size); see the record.
 
-**Gate: not passed yet** — 4 of 5 PoCs pass (PoC-1/3/5 on a physical phone, PoC-4 with real Gemini calls); PoC-2 code is ready and awaits a real run against the user's Supabase project.
+**Gate: PASSED (2026-12-18)** — all five PoCs pass: PoC-1/3/5 on a physical Android phone, PoC-4 with real Gemini calls, PoC-2 against a real Supabase project. Caveats: Android only (no iOS device); PoC-4 used web sample photos; PoC-2 phone steps are tester-reported without screenshots.
 
 ## Earlier status (2026-12-18, commit 594dbbe, before device run)
 
