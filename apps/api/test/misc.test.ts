@@ -17,6 +17,22 @@ describe('config', () => {
   it('refuses unsafe combinations', () => {
     expect(() => loadEnv({ AI_PROVIDER: 'gemini' })).toThrow(/GEMINI_API_KEY/);
     expect(() => loadEnv({ NODE_ENV: 'production', AUTH_MODE: 'dev' })).toThrow(/not allowed/);
+    expect(() => loadEnv({ AUTH_MODE: 'supabase' })).toThrow(/SUPABASE_URL/);
+    expect(() => loadEnv({ AUTH_MODE: 'supabase', DATA_BACKEND: 'supabase', SUPABASE_URL: 'https://x.supabase.co' })).toThrow(
+      /PUBLISHABLE_KEY/,
+    );
+    expect(() =>
+      loadEnv({ DATA_BACKEND: 'supabase', SUPABASE_URL: 'https://x.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_x' }),
+    ).toThrow(/AUTH_MODE=supabase/);
+  });
+  it('accepts a full Supabase configuration (secret key optional)', () => {
+    const env = loadEnv({
+      AUTH_MODE: 'supabase',
+      DATA_BACKEND: 'supabase',
+      SUPABASE_URL: 'https://x.supabase.co',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_x',
+    });
+    expect(env).toMatchObject({ AUTH_MODE: 'supabase', DATA_BACKEND: 'supabase' });
   });
 });
 

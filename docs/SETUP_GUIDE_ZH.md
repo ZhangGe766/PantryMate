@@ -151,27 +151,9 @@ p04.jpg: carrot, chicken breast, milk, egg
 
 ---
 
-## 四、Supabase 安全部分的交付（PoC-2）
+## 四、Supabase（PoC-2）
 
-**什么时候交付**：我这边不知道具体时间，需要你去问负责安全的同学/老师，并把答复告诉我。按计划，它应尽早在第 4 周（12-22 起）之内到位，否则会阻塞真实登录和云端数据保存。
-
-**需要交付的内容（可以把下面这张清单直接发给对方）**：
-1. 一个 Supabase 项目（免费层即可），开启 **Email 登录**。
-2. 给前端用的公开值：**Project URL**（`https://<项目ID>.supabase.co`）和 **Publishable key**（`sb_publishable_` 开头）——这两个可以公开放进 App。
-3. 后端 JWT 校验方式：建议使用 Supabase 的**非对称签名密钥（JWT Signing Keys）**，后端通过 JWKS 地址 `https://<项目ID>.supabase.co/auth/v1/.well-known/jwks.json` 验证 token。请对方提供一个实现了我们接口的校验模块（TypeScript）：
-   ```ts
-   // apps/api/src/auth/index.ts 中的接口
-   interface AuthVerifier {
-     readonly name: string;
-     verify(token: string): Promise<{ userId: string } | null>; // 无效返回 null → API 返回 401
-   }
-   ```
-   以及对应测试：无 token / 伪造 token / 过期 token → 401；有效 token → 放行。
-4. **RLS 策略 SQL**：针对 `supabase/migrations/0001_business_tables.sql` 中的 `profiles`、`inventory_items`、`saved_recipes`（仅本人可读写）、`barcode_cache`（只读或仅后端写入）。
-5. **Storage**：一个私有 bucket `ingredient-photos`，路径 `{user_id}/{uuid}.jpg`，仅本人可读写。
-6. **Secret key**（`sb_secret_` 开头，后端专用）：**不要发给我，也不要发到任何聊天**。它只放在部署平台（Render）的环境变量里，或者按第二部分方式 A 存到云端环境的 secrets 中（名字建议 `SUPABASE_SECRET_KEY`）。
-7. 2 个测试账号（邮箱即可，密码由对方/你保管），用于 PoC-2 的“有效 token 放行”测试。
-
-**交付形式**：最好是对方向 GitHub 仓库提交一个 PR（包含校验模块、RLS SQL、测试），我来接入 `AUTH_MODE=external` 和 Supabase 数据层，然后一起跑 PoC-2 并写记录。
+2026-12-18 起由我们自己完成（不再等待安全负责人交付）。代码已实现，你只需要创建免费的 Supabase 项目并运行一条命令：
+请按 **[docs/SUPABASE_SETUP_ZH.md](SUPABASE_SETUP_ZH.md)** 一步步操作。
 
 参考：[Supabase JWT Signing Keys](https://supabase.com/docs/guides/auth/signing-keys) · [Supabase JWT](https://supabase.com/docs/guides/auth/jwts)

@@ -3,7 +3,7 @@
 AI-assisted food inventory and expiring-first recipe app (CAMT senior project, Dec 2026 – Mar 2027).
 Core loop: **track inventory → local expiry reminders → AI ingredient recognition (you confirm) → recipes that use expiring food first.**
 
-> Status (2026-12-18, week 3): app and API code for F1–F6 exist and pass automated tests. **No feature is verified on a physical phone yet**, Supabase auth/RLS is pending from the security owner, and the AI runs in clearly-labelled mock mode until a Gemini key is provided. See [PROJECT_PLAN.md](PROJECT_PLAN.md) and [docs/POC_REPORT.md](docs/POC_REPORT.md).
+> Status (2026-12-18, week 3): app and API code for F1–F6 exist and pass automated tests. **No feature is verified on a physical phone yet**, Supabase Auth/JWT/RLS/Storage is implemented in-house and awaits a real run against the Supabase project (PoC-2, see docs/SUPABASE_SETUP_ZH.md), and the AI runs in clearly-labelled mock mode until a Gemini key is provided. See [PROJECT_PLAN.md](PROJECT_PLAN.md) and [docs/POC_REPORT.md](docs/POC_REPORT.md).
 
 ## Repository layout
 
@@ -11,7 +11,7 @@ Core loop: **track inventory → local expiry reminders → AI ingredient recogn
 |---|---|
 | `apps/mobile` | Expo SDK 58 + React Native + TypeScript + Expo Router + NativeWind app |
 | `apps/api` | Node.js 22 + Express 5 + TypeScript + Zod 4 + Multer + Sharp REST API |
-| `supabase/migrations` | Draft business tables (RLS is part of the security deliverable) |
+| `supabase/migrations` | `0001` business tables, `0002` RLS policies + private photo bucket |
 | `docs/` | SRS, SDD, API spec, PoC report, test plan/records, traceability |
 
 ## Run the API

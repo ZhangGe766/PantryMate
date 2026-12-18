@@ -49,6 +49,13 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 
 规则：AI 密钥绝不进入移动端；移动端不直接调用 Gemini；所有 AI 输出先经 Zod 校验，失败时优雅降级。
 
+账号与数据安全（2026-12-18 起由本项目自行实现，取代原“安全负责人交付”安排；ADR-027/028）：
+- 移动端只用 Supabase Auth（公开的 Project URL + publishable key）登录，再把 access token 交给自建 API。
+- API 用项目公开 JWKS 验签（`apps/api/src/auth/supabaseVerifier.ts`），无效/过期/伪造令牌一律 401。
+- API 以**该用户的令牌**访问 Supabase，数据隔离由 RLS（`supabase/migrations/0002_rls_and_storage.sql`）最终保证；照片存私有桶 `ingredient-photos/<user_id>/`。
+- Secret key（`sb_secret_`）只可选用于后端写条码缓存，绝不进入 App、仓库或聊天；不得为“修复报错”关闭 RLS。
+- 修改表结构必须同步更新 RLS 策略，并重跑 `npm run poc:supabase` 的跨账号检查。
+
 ## 五项 PoC（第 1–3 周，第 4 周开发前必须在真机上通过）
 
 | PoC | 通过标准 |
@@ -95,6 +102,7 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 | 项目分析 | `docs/PROJECT_ANALYSIS.md` |
 | 软件需求规格 | `docs/SRS.md` |
 | 软件设计文档 | `docs/SDD.md` |
+| Supabase 设置与 PoC-2 实测（中文） | `docs/SUPABASE_SETUP_ZH.md` |
 | 任务进度 | `PROJECT_PLAN.md` |
 | API 规范 | `docs/API_SPEC.md` |
 | PoC 报告 | `docs/POC_REPORT.md` |

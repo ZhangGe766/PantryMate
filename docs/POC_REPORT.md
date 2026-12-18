@@ -57,4 +57,4 @@ Put 5–10 of your own kitchen photos in `apps/api/poc-photos/` (not committed).
 3. Repeat on Android and (if available) iOS; record OS version and whether battery saver was on.
 
 ### PoC-2
-Waits for the security deliverable. When it arrives: install their verifier in `apps/api/src/auth/`, set `AUTH_MODE=external`, and run their 401/valid-token checks plus a CRUD and Storage upload against the Supabase project.
+Implemented in-house since 2026-12-18 (ADR-027/028). Steps in Chinese: [SUPABASE_SETUP_ZH.md](SUPABASE_SETUP_ZH.md). Create the free Supabase project, run `supabase/migrations/0001` and `0002` in the SQL Editor, create two test accounts, then `cd apps/api && npm run poc:supabase`. Pass = every check PASS, including the cross-account RLS and Storage checks, plus the phone sign-in / session / account-isolation steps in section 7 of that guide.
