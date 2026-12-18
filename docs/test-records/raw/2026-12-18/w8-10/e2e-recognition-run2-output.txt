@@ -1,0 +1,32 @@
+﻿
+> pantrymate-api@0.1.0 e2e:recognition
+> tsx scripts/e2e-recognition.ts
+
+W8–10 recognition flow: 6 photo(s) from ../../docs/test-records/raw/2026-12-18/poc4/photos, model gemini-3.5-flash-lite, Supabase ismodamhrjyszglxblui.supabase.co, 2026-12-18T16:37:58.105Z
+
+PASS  [contract] no-token-401 — expected 401; got 401 (6 ms)
+PASS  [contract] no-file-400 — expected 400; got 400 (5 ms)
+PASS  [contract] not-an-image-415 — expected 415; got 415 (6 ms)
+PASS  [recognition] p01.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 4 item(s) [egg/eggs, salt/other, peppercorn/condiments_sauces, parsley/vegetables] 6522 ms 176 KB strict=true photo=stored (7594 ms)
+PASS  [recognition] p02.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [carrot/vegetables] 1224 ms 204 KB strict=true photo=stored (3140 ms)
+PASS  [recognition] p03.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [apple/fruits] 7841 ms 109 KB strict=true photo=stored (8559 ms)
+PASS  [recognition] p04.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 17 item(s) [pickles/canned_jarred, peppers/canned_jarred, hot sauce/condiments_sauces, soy sauce/condiments_sauces, bbq sauce/condiments_sauces, ketchup/condiments_sauces, mustard/condiments_sauces, mayonnaise/condiments_sauces, milk/dairy, creamer/dairy, sour cream/dairy, yogurt/dairy, eggs/eggs, juice/beverages, tea/beverages, salsa/canned_jarred, dressing/condiments_sauces] 8152 ms 145 KB strict=true photo=stored (9611 ms)
+PASS  [recognition] p05.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [banana/fruits] 7833 ms 100 KB strict=true photo=stored (8835 ms)
+PASS  [recognition] p06.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [garlic/vegetables] 1120 ms 82 KB strict=true photo=stored (2016 ms)
+PASS  [hitl] recognition-writes-no-items — expected item count unchanged (1); got 1 (630 ms)
+PASS  [storage] photo-readable-by-owner — expected download OK, JPEG, same size as reported; got 179910 bytes jpeg=true (1778 ms)
+FAIL  [confirm] confirmed-candidates-saved — expected 201 for each confirmed item, expiry from storage reference, on the dashboard; got egg:200/21d→201 salt:200/nulld→400 onDashboard=true (1383 ms)
+PASS  [cleanup] test-data-removed — expected 0 [E2E-AI] items, 6 photo(s) removed; got 0 items left, 6/6 photos removed (521 ms)
+
+RESULT: 12/13 checks passed
+Gemini recognition calls: 6, usable 6, strict-valid 6, mean 5449 ms, p95 8152 ms, max 8152 ms
+
+Name hits vs labels.txt (smoke indicator, not the benchmark):
+  p01.jpg: 3/4  got [egg, salt, peppercorn, parsley]
+  p02.jpg: 1/1  got [carrot]
+  p03.jpg: 1/1  got [apple]
+  p04.jpg: 10/12  got [pickles, peppers, hot sauce, soy sauce, bbq sauce, ketchup, mustard, mayonnaise, milk, creamer, sour cream, yogurt, eggs, juice, tea, salsa, dressing]
+  p05.jpg: 1/1  got [banana]
+  p06.jpg: 1/1  got [garlic]
+
+Saved data/e2e-recognition-2026-12-18T16-37-58-105Z.json

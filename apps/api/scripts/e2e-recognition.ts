@@ -24,6 +24,7 @@ import { GeminiProvider } from '../src/ai/geminiProvider.js';
 import { createApp } from '../src/app.js';
 import { createSupabaseVerifier } from '../src/auth/supabaseVerifier.js';
 import { CATEGORIES } from '../src/domain/constants.js';
+import { addDays } from '../src/domain/urgency.js';
 import type { AiLogEntry } from '../src/lib/aiLog.js';
 import { PHOTO_BUCKET, SupabaseRepository, supabasePhotoStore } from '../src/repo/supabase.js';
 
@@ -191,9 +192,12 @@ async function main() {
     for (const c of chosen) {
       const zone = ['grains_pasta', 'canned_jarred', 'snacks', 'condiments_sauces', 'spices_herbs'].includes(c.category) ? 'pantry' : 'fridge';
       const ref = await api.get(`/references/shelf-life?category=${c.category}&zone=${zone}&name=${encodeURIComponent(c.name)}`);
-      const r = await api.post('/items', { name: `${TAG} ${c.name}`, category: c.category, zone, quantity: 1, unit: 'pcs', expiryDate: ref.body.suggestedExpiryDate, expirySource: 'reference' });
+      // No reference (e.g. salt / "other") → the app makes the user type a date (FR-F3-01); do the same here.
+      const fromRef = Boolean(ref.body.suggestedExpiryDate);
+      const expiryDate = fromRef ? ref.body.suggestedExpiryDate : addDays(new Date().toISOString().slice(0, 10), 30);
+      const r = await api.post('/items', { name: `${TAG} ${c.name}`, category: c.category, zone, quantity: 1, unit: 'pcs', expiryDate, expirySource: fromRef ? 'reference' : 'manual' });
       if (r.status === 201) created.push(r.body.id);
-      statuses.push(`${c.name}:${ref.status}/${ref.body.days}d→${r.status}`);
+      statuses.push(`${c.name}:${ref.status}/${fromRef ? `${ref.body.days}d` : 'no-ref→user date'}→${r.status}`);
     }
     const dash = (await api.get('/items')).body.items as { id: string }[];
     const onDash = created.every((id) => dash.some((d) => d.id === id));
