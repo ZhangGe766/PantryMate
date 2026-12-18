@@ -70,7 +70,7 @@ export const zh: Messages = {
     aiNoDates: 'AI 不会推测到期日期。储存参考（USDA FoodKeeper）仅供参考，最终日期由你确认。',
     recipeLabels: 'AI 生成的建议。请查看包装标签上的过敏原信息。',
     recipeDisclaimer: 'AI 建议。请查看配料标签上的过敏原信息，烹饪前请自行检查食物状态。',
-    demoAi: '演示用 AI 数据：服务器未配置 Gemini 密钥，以下结果是固定的示例数据。',
+    demoAi: '演示用 AI 数据：服务器未配置 AI 密钥，以下结果是固定的示例数据。',
     expiredItem: '这件食品已过日期。请先自行检查，再决定如何处理。',
   },
 

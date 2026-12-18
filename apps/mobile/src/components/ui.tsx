@@ -162,7 +162,7 @@ export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?
 }
 
 /** Shown wherever AI output is mock data so it can never be mistaken for real results. */
-export function DemoAiBanner({ source }: { source?: 'gemini' | 'mock' }) {
+export function DemoAiBanner({ source }: { source?: 'gemini' | 'claude' | 'mock' }) {
   const { t } = useI18n();
   if (source !== 'mock') return null;
   return <Notice tone="warn">{t.safety.demoAi}</Notice>;

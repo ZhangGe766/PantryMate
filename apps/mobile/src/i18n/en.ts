@@ -90,7 +90,7 @@ export const en = {
     aiNoDates: 'The AI never guesses expiry dates. Storage references (USDA FoodKeeper) are guidance; you confirm the final date.',
     recipeLabels: 'AI-generated suggestion. Check labels for allergens.',
     recipeDisclaimer: 'AI suggestions. Check ingredient labels for allergens and inspect food before cooking.',
-    demoAi: 'Demo AI data: the server is running without a Gemini key. Results below are fixed sample data.',
+    demoAi: 'Demo AI data: the server is running without an AI key. Results below are fixed sample data.',
     expiredItem: 'This item is past its date. Check it before deciding what to do.',
   },
 

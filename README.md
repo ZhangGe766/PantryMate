@@ -25,7 +25,7 @@ npm test                    # unit + API tests
 npm run test:coverage
 ```
 
-- `AI_PROVIDER=mock` returns fixed demo data, and the app shows a "Demo AI data" banner. Set `AI_PROVIDER=gemini` and `GEMINI_API_KEY=...` for real AI.
+- `AI_PROVIDER=mock` returns fixed demo data, and the app shows a "Demo AI data" banner. Set `AI_PROVIDER=gemini` and `GEMINI_API_KEY=...` for real AI (primary), or `AI_PROVIDER=claude` and `ANTHROPIC_API_KEY=...` for the Claude alternate (default model `claude-haiku-5-5`, see ADR-036).
 - `AUTH_MODE=dev` accepts insecure `dev.<userId>` tokens and is refused when `NODE_ENV=production`.
 
 ## Run on your phone (Expo Go)

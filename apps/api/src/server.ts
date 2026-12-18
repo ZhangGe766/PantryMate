@@ -1,6 +1,5 @@
 import 'dotenv/config';
-import { GeminiProvider } from './ai/geminiProvider.js';
-import { MockProvider } from './ai/mockProvider.js';
+import { createProvider } from './ai/factory.js';
 import { createApp } from './app.js';
 import { devVerifier, type AuthVerifier } from './auth/index.js';
 import { createSupabaseVerifier } from './auth/supabaseVerifier.js';
@@ -24,7 +23,7 @@ const supabase =
     : null;
 const repo: Repository = supabase ? new SupabaseRepository(supabase) : new MemoryRepository(env.DATA_FILE);
 
-const ai = env.AI_PROVIDER === 'gemini' ? new GeminiProvider(env.GEMINI_API_KEY!, env.GEMINI_MODEL) : new MockProvider();
+const ai = createProvider(env);
 
 const app = createApp({
   repo,

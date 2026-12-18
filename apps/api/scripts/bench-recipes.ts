@@ -3,12 +3,14 @@
  *
  *   cd apps/api
  *   npm run bench:recipes                                   # real Gemini (GEMINI_API_KEY in .env)
+ *   npm run bench:recipes -- --provider claude              # real Claude (ANTHROPIC_API_KEY, CLAUDE_MODEL, CLAUDE_EFFORT in .env; ADR-036)
+ *   npm run bench:recipes -- --provider claude --model claude-sonnet-5-5
  *   npm run bench:recipes -- --only s01,s02                 # a subset (not a benchmark result)
  *   npm run bench:recipes -- --mock                         # dry run of the pipeline, NOT evidence
  *   npm run bench:recipes -- --rescore <result.json> [--ratings <ratings.csv>]
  *
  * Every scenario (bench/recipe-scenarios.json) goes through the production RecipeService
- * (profile constraints, expired-item exclusion, prompt, Gemini, Zod, diet/allergy post-check,
+ * (profile constraints, expired-item exclusion, prompt, Gemini or Claude, Zod, diet/allergy post-check,
  * server-side grounding) with an in-memory inventory dated relative to today.
  * Saved to data/bench-recipes-<timestamp>.json: scenarios, every raw model answer, the recipes the
  * app would show, AI log lines and the computed metrics. A ratings CSV template is written next to
@@ -16,7 +18,7 @@
  */
 import 'dotenv/config';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { GeminiProvider } from '../src/ai/geminiProvider.js';
+import { providerFromArgs } from '../src/ai/factory.js';
 import { MockProvider } from '../src/ai/mockProvider.js';
 import type { AiProvider } from '../src/ai/provider.js';
 import { addDays, localDate } from '../src/domain/urgency.js';
@@ -89,13 +91,7 @@ async function run() {
   const pauseMs = Number(arg('--pause-ms') ?? (mock ? 0 : 4000));
   const timeoutMs = Number(process.env.AI_TIMEOUT_MS || 15_000);
 
-  let base: AiProvider;
-  if (mock) base = new MockProvider();
-  else {
-    const key = process.env.GEMINI_API_KEY;
-    if (!key) throw new Error('Missing GEMINI_API_KEY in apps/api/.env (or use --mock for a pipeline dry run)');
-    base = new GeminiProvider(key, process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite');
-  }
+  const base: AiProvider = mock ? new MockProvider() : providerFromArgs(process.argv.slice(2));
   const raw: RawAttempt[] = [];
   let current = '';
   let attempt = 0;
@@ -118,6 +114,8 @@ async function run() {
 
   const startedAt = new Date().toISOString();
   console.log(`Track 2 recipe benchmark: ${scenarios.length} scenario(s), provider ${base.name}/${base.model}, timeout ${timeoutMs} ms, ${startedAt}`);
+  // Each scenario is 1 request, up to 2 attempts, and a second request when the rule check removes recipes.
+  console.log(`Expected model calls: ${scenarios.length}–${scenarios.length * 4} (usually close to ${scenarios.length})`);
   const logs: AiLogEntry[] = [];
   const runs: ScenarioRun[] = [];
   for (const [n, s] of scenarios.entries()) {
@@ -157,10 +155,13 @@ async function run() {
   printSummary(result, mock);
   mkdirSync('data', { recursive: true });
   const stamp = startedAt.replace(/[:.]/g, '-');
-  const out = `data/bench-recipes-${mock ? 'MOCK-' : ''}${stamp}.json`;
+  // Gemini keeps the original file name; other providers get their own, so runs are never mixed up.
+  const tag = mock ? 'MOCK-' : base.name === 'gemini' ? '' : `${base.name}-`;
+  const out = `data/bench-recipes-${tag}${stamp}.json`;
+  if (base.usage) console.log(`Token usage: ${base.usage.calls} successful call(s), ${base.usage.inputTokens} input, ${base.usage.outputTokens} output tokens`);
   writeFileSync(
     out,
-    JSON.stringify({ startedAt, provider: base.name, model: base.model, node: process.version, localToday: localDate(new Date(), 'Asia/Bangkok'), timeoutMs, scenarios, runs, raw, aiLogs: logs, ...result }, null, 2),
+    JSON.stringify({ startedAt, provider: base.name, model: base.model, effort: 'effort' in base ? (base.effort ?? 'model default') : undefined, usage: base.usage, node: process.version, localToday: localDate(new Date(), 'Asia/Bangkok'), timeoutMs, scenarios, runs, raw, aiLogs: logs, ...result }, null, 2),
   );
   const ratingsOut = out.replace(/\.json$/, '-ratings.csv');
   writeFileSync(ratingsOut, ratingsTemplate(runs));

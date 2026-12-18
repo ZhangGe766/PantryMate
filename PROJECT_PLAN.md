@@ -27,6 +27,11 @@
 - [~] 已实现：所有页面、错误、空状态、食品安全提示、日期格式、本地通知文字；首次跟随手机语言；底部第五个标签改为“设置”（齿轮图标），语言切换在设置页最上方（另有欢迎页切换）；AI 食谱内容保持英文（过敏/饮食规则按英文关键词检查）。自动检查通过：App 45/45、Android 包可编译、网页预览三语流程 36/36（[记录](docs/test-records/unit/2026-12-18-i18n-three-languages.md)）。
 - 待你：审阅中文/泰文文案（[文案对照表](docs/i18n/STRINGS_REVIEW.md)）；真机检查 NOT RUN——手机语言设为中文/泰文时首次启动的语言、切换语言后已有提醒的文字（可用“设备检测 → 15 秒测试”之外的真实物品提醒确认）。
 
+**可切换 AI 提供方：Claude 作为 Gemini 的备用（2026-12-18，分支 `claude/project-thread-q3ha1c`，叠在 PR 5 上）——偏离提案，ADR-036**
+- 原因：`gemini-3.5-flash-lite` 频繁 503/超时，Track 2 两次运行未完成。用户开通 Anthropic 付费 key；Gemini 仍为主与默认。
+- [~] 已实现：`AI_PROVIDER=gemini|claude|mock`（识别与食谱共用），Claude 用官方 SDK、默认 `claude-haiku-5-5`、`CLAUDE_EFFORT=low`，可改 `CLAUDE_MODEL=claude-sonnet-5-5`；同一提示词、Zod 校验、规则检查、超时与重试。`bench:recognition`/`bench:recipes` 加 `--provider claude [--model …]`，结果写单独文件并记录 token 用量；新增 `npm run smoke:ai`（1 次调用的首检）。自动检查：API 117/117、App 45/45（[记录](docs/test-records/unit/2026-12-18-claude-provider.md)）。
+- 待你（在自己电脑上，key 只放 `apps/api/.env` 的 `ANTHROPIC_API_KEY`）：`npm run smoke:ai -- --provider claude`；之后经你同意再跑 Claude 版 Track 1/Track 2 基准，与 Gemini 结果分开记录。真实 Claude 调用 NOT RUN。
+
 **第 10–12 周（2026-12-18 起，分支 `claude/project-thread-29nwwr`，PR 5，叠在 PR 4 上，已合并三语分支）**
 - 对照 docx F6 / Flow C 补齐 6 处缺口（照片入口合并临期库存、服务端落地判定、标题/步骤规则检查、全部违规重问一次、冲突食材排除、App 超时 40 s）；ADR-035、SRS 0.5。
 - 食谱基准 `npm run bench:recipes`（28 个场景，指标运行前固定）。真实 Gemini 两次运行均因 503 过载未完成（15/28、7/28），记录已写；第 1 次暴露的步骤误判已修复。

@@ -72,7 +72,7 @@ export interface Candidate {
 
 export interface RecognitionResponse {
   items: Candidate[];
-  source: 'gemini' | 'mock';
+  source: 'gemini' | 'claude' | 'mock';
   model: string;
   latencyMs: number;
   imageBytes: number;
@@ -94,7 +94,7 @@ export interface Recipe {
   inventoryMatches: { name: string; itemId: string; ingredient?: string }[];
   needsVerification: boolean;
   verificationNotes: string[];
-  source: 'gemini' | 'mock';
+  source: 'gemini' | 'claude' | 'mock';
 }
 
 export interface RecipeResponse {
@@ -107,7 +107,7 @@ export interface RecipeResponse {
   excludedConflicts?: string[];
   /** Photo entry: the user's Expiring Soon items that were added automatically. */
   addedExpiring?: string[];
-  source: 'gemini' | 'mock';
+  source: 'gemini' | 'claude' | 'mock';
   latencyMs: number;
   disclaimer: string;
 }
