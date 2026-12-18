@@ -118,7 +118,7 @@
 |---|---|---|
 | 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；`e2e:recognition` 与真机流程 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
 | Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`），第 4 次运行 13/14 验证修复通过（唯一失败为 Gemini 503） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
-| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存、B6 相册 NOT RUN；每张照片只返回 1 个候选，照片里实际有几样未记录，需补查 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
 
