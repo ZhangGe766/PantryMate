@@ -28,7 +28,8 @@
 - 新增 `npm run e2e:recognition`（真实 Gemini + Supabase：照片 → Storage → 识别 → 确认入库）。
 - 2026-12-18 第二轮（按提案 docx 对齐）：确认页按 Flow B 加入每项存储区、数量/单位、可编辑的 USDA FoodKeeper 保存天数与来源说明、低置信度提示；Track 1 识别基准评分工具 `bench:recognition`（ADR-033，可复算）；Postman 契约集合 34 请求/66 断言通过（本地内存 + 模拟 AI）并进入 CI；Render Blueprint、EAS APK 配置。App 38/38、API 87/87。[记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)
 - 2026-12-18 真实 `e2e:recognition` 3 次：FAIL 12/13、12/13、10/13（Gemini 超时/503；脚本缺陷已修 `7721f81`；失败时残留照片的产品缺陷已修 `450c9bb`）。[记录](docs/test-records/api/2026-12-18-w8-10-recognition-real.md)
-- 剩余（NOT RUN）：修复后复跑 `e2e:recognition`；对比 `GEMINI_THINKING_LEVEL=MINIMAL` 延迟；真机拍照识别确认流程；真机提醒检查。[步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)
+- 第 4 次运行（修复后）FAIL 13/14：残留照片修复已验证；唯一失败是 Gemini 503 高负载。
+- 剩余（NOT RUN）：对比 `GEMINI_THINKING_LEVEL=MINIMAL` 延迟；真机拍照识别确认流程；真机提醒检查。[步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)
 
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
 - 已完成：条码三级查询（ADR-029）、FoodKeeper 官方数据（ADR-030）、业务流程脚本 `npm run e2e:inventory`（内存库 + 实时 OFF 41/41）。
@@ -116,7 +117,7 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；`e2e:recognition` 与真机流程 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
-| Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`）待复测 | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`），第 4 次运行 13/14 验证修复通过（唯一失败为 Gemini 503） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
 | 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
