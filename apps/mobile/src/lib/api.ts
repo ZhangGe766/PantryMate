@@ -67,7 +67,10 @@ export const api = {
 
   lookupBarcode: (code: string) =>
     request<{ found: true; cached: boolean; source: BarcodeSource; product: BarcodeProduct } | { found: false; barcode: string }>(`/api/v1/barcodes/${code}`, { timeoutMs: 12_000 }),
-  shelfLife: (category: string, zone: string) => request<ShelfLifeReference>(`/api/v1/references/shelf-life?category=${category}&zone=${zone}`),
+  shelfLife: (category: string, zone: string, name?: string) =>
+    request<ShelfLifeReference>(
+      `/api/v1/references/shelf-life?category=${category}&zone=${zone}${name?.trim() ? `&name=${encodeURIComponent(name.trim().slice(0, 80))}` : ''}`,
+    ),
 
   recognize: (photoUri: string) => {
     const fd = new FormData();

@@ -1,0 +1,385 @@
+{
+  "startedAt": "2026-12-18T15:56:16.488Z",
+  "backend": "memory (smoke run, not Supabase evidence)",
+  "supabaseProjectHost": null,
+  "account": "d***@memory.local",
+  "today": "2026-12-18",
+  "timezone": "Asia/Bangkok",
+  "barcodeCacheWrites": true,
+  "node": "v22.23.5",
+  "passed": 31,
+  "total": 39,
+  "checks": [
+    {
+      "id": "save-diet-and-allergies",
+      "group": "profile",
+      "expect": "200 + values persisted on re-read",
+      "actual": "200; re-read diets=halal allergies=peanuts,shellfish lead=2",
+      "pass": true,
+      "ms": 37
+    },
+    {
+      "id": "unknown-diet-rejected",
+      "group": "profile",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "id": "bad-timezone-rejected",
+      "group": "profile",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "id": "dairy-fridge",
+      "group": "reference",
+      "expect": "days > 0 and suggested = today + days, editable reference",
+      "actual": "200 days=7 suggested=2026-12-25 source=\"USDA FoodKeeper (category-level reference)\"",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "meat-pantry-has-no-reference",
+      "group": "reference",
+      "expect": "days null (user enters date)",
+      "actual": "200 days=null",
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "id": "create-expired",
+      "group": "crud",
+      "expect": "201",
+      "actual": "201 fridge 2026-12-17 → expired",
+      "pass": true,
+      "ms": 7
+    },
+    {
+      "id": "create-today",
+      "group": "crud",
+      "expect": "201",
+      "actual": "201 pantry 2026-12-18 → expiring_soon",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "create-plus3",
+      "group": "crud",
+      "expect": "201",
+      "actual": "201 freezer 2026-12-21 → expiring_soon",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "create-plus4",
+      "group": "crud",
+      "expect": "201",
+      "actual": "201 fridge 2026-12-22 → fresh",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "create-reference",
+      "group": "crud",
+      "expect": "201",
+      "actual": "201 fridge 2026-12-23 → fresh",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "invalid-zone-rejected",
+      "group": "crud",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "impossible-date-rejected",
+      "group": "crud",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "missing-date-rejected",
+      "group": "crud",
+      "expect": "400 (date is required, FR-F3-01)",
+      "actual": "400",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "expired-yesterday",
+      "group": "dashboard",
+      "expect": "expired, daysLeft -1",
+      "actual": "expired -1",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "expires-today-is-soon",
+      "group": "dashboard",
+      "expect": "expiring_soon, daysLeft 0",
+      "actual": "expiring_soon 0",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "today-plus-3-is-soon",
+      "group": "dashboard",
+      "expect": "expiring_soon, daysLeft 3",
+      "actual": "expiring_soon 3",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "today-plus-4-is-fresh",
+      "group": "dashboard",
+      "expect": "fresh, daysLeft 4",
+      "actual": "fresh 4",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "nearest-expiry-first",
+      "group": "dashboard",
+      "expect": "expiry dates ascending",
+      "actual": "Yoghurt:2026-12-17, Bread:2026-12-18, Chicken thighs:2026-12-21, Eggs:2026-12-22, Spinach:2026-12-23",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "counts-include-new-items",
+      "group": "dashboard",
+      "expect": "counts grew by expired+1, soon+2, fresh+2",
+      "actual": "before {\"expired\":0,\"expiring_soon\":0,\"fresh\":0,\"no_date\":0} after {\"expired\":1,\"expiring_soon\":2,\"fresh\":2,\"no_date\":0}",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "zone-filter-fridge",
+      "group": "dashboard",
+      "expect": "only fridge items",
+      "actual": "200 zones=[fridge] e2e=[Yoghurt,Eggs,Spinach]",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "adjust-quantity",
+      "group": "crud",
+      "expect": "200 + quantity 7.5",
+      "actual": "200 quantity=7.5",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "edit-date-reclassifies",
+      "group": "crud",
+      "expect": "moving eggs to today+1 → expiring_soon",
+      "actual": "200 expiring_soon",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "mark-consumed",
+      "group": "crud",
+      "expect": "200 + status consumed",
+      "actual": "200 consumed",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "mark-discarded",
+      "group": "crud",
+      "expect": "200 + status discarded",
+      "actual": "200 discarded",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "closed-item-not-editable",
+      "group": "crud",
+      "expect": "409",
+      "actual": "409",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "consumed-discarded-leave-dashboard",
+      "group": "dashboard",
+      "expect": "absent from active list, present in history",
+      "actual": "active has consumed:false discarded:false; history ok:true",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "id": "delete",
+      "group": "crud",
+      "expect": "204 then 404",
+      "actual": "204 then 404",
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "id": "invalid-check-digit",
+      "group": "barcode",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "live-off-control",
+      "group": "barcode",
+      "expect": "200 from Open Food Facts or cache for 3017620422003",
+      "actual": "502 source=undefined name=\"undefined\" category=undefined",
+      "pass": false,
+      "ms": 64
+    },
+    {
+      "id": "second-lookup",
+      "group": "barcode",
+      "expect": "200; source \"cache\" when the secret key is set",
+      "actual": "502 source=undefined",
+      "pass": false,
+      "ms": 8
+    },
+    {
+      "id": "real-8851959143711",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"8851959143711\"}}}",
+      "pass": false,
+      "ms": 7
+    },
+    {
+      "id": "real-8858223030586",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"8858223030586\"}}}",
+      "pass": false,
+      "ms": 7
+    },
+    {
+      "id": "real-8850389115572",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"8850389115572\"}}}",
+      "pass": false,
+      "ms": 7
+    },
+    {
+      "id": "real-8850389115589",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"8850389115589\"}}}",
+      "pass": false,
+      "ms": 6
+    },
+    {
+      "id": "real-6911657934553",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"6911657934553\"}}}",
+      "pass": false,
+      "ms": 6
+    },
+    {
+      "id": "real-6914036011500",
+      "group": "barcode",
+      "expect": "200 (found) or 404 found:false with barcode kept — never 5xx",
+      "actual": "502  {\"error\":{\"code\":\"LOOKUP_UNAVAILABLE\",\"message\":\"Product lookup service is unavailable. Enter details manually.\",\"details\":{\"barcode\":\"6914036011500\"}}}",
+      "pass": false,
+      "ms": 6
+    },
+    {
+      "id": "manual-entry-keeps-barcode",
+      "group": "barcode",
+      "expect": "201 + barcode saved on the item",
+      "actual": "201 barcode=8851959143711",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "rescan-finds-own-item",
+      "group": "barcode",
+      "expect": "200 source my_items for 8851959143711",
+      "actual": "200 source=my_items name=\"[E2E] Scanned snack\"",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "test-items-removed",
+      "group": "cleanup",
+      "expect": "0 [E2E] items left",
+      "actual": "0 left",
+      "pass": true,
+      "ms": 3
+    }
+  ],
+  "barcodeLookups": [
+    {
+      "code": "3017620422003",
+      "call": 1,
+      "status": 502,
+      "ms": 64
+    },
+    {
+      "code": "3017620422003",
+      "call": 2,
+      "status": 502,
+      "ms": 8
+    },
+    {
+      "code": "8851959143711",
+      "call": 1,
+      "status": 502,
+      "ms": 7
+    },
+    {
+      "code": "8858223030586",
+      "call": 1,
+      "status": 502,
+      "ms": 7
+    },
+    {
+      "code": "8850389115572",
+      "call": 1,
+      "status": 502,
+      "ms": 7
+    },
+    {
+      "code": "8850389115589",
+      "call": 1,
+      "status": 502,
+      "ms": 6
+    },
+    {
+      "code": "6911657934553",
+      "call": 1,
+      "status": 502,
+      "ms": 6
+    },
+    {
+      "code": "6914036011500",
+      "call": 1,
+      "status": 502,
+      "ms": 6
+    },
+    {
+      "code": "8851959143711",
+      "call": 2,
+      "status": 200,
+      "source": "my_items",
+      "name": "[E2E] Scanned snack",
+      "category": "snacks",
+      "ms": 3
+    }
+  ]
+}

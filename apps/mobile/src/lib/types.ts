@@ -124,7 +124,13 @@ export interface BarcodeProduct {
 export type BarcodeSource = 'my_items' | 'cache' | 'openfoodfacts';
 
 export interface ShelfLifeReference {
+  /** product = matched a USDA FoodKeeper product; category = general estimate; none = no reference. */
+  basis: 'product' | 'category' | 'none';
+  status: 'days' | 'use_by' | 'ripe' | 'indef' | 'not_recommended' | 'none';
   days: number | null;
+  maxDays: number | null;
   suggestedExpiryDate: string | null;
+  product: { id: number; name: string; subtitle: string | null } | null;
   note: string;
+  source: { name: string; verified: boolean; version?: number };
 }

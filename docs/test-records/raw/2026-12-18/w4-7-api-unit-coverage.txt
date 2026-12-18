@@ -1,0 +1,53 @@
+
+ RUN  v5.1.2 /home/user/pantrymate/apps/api
+      Coverage enabled with v8
+
+
+ Test Files  11 passed (11)
+      Tests  81 passed (81)
+   Start at  16:04:12
+   Duration  2.88s (tests 51%, import 38%, transform 6%, worker 5%)
+
+    Isolate  11 workers spawned · ~130ms startup each (spawn + environment, per file)
+             at least ~347ms faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.13 |    82.29 |   86.45 |   89.83 |                   
+ src               |     100 |     92.5 |     100 |     100 |                   
+  app.ts           |     100 |     87.5 |     100 |     100 | 31,48             
+  config.ts        |     100 |    95.83 |     100 |     100 | 36                
+ src/ai            |     100 |     87.5 |     100 |     100 |                   
+  mockProvider.ts  |     100 |       50 |     100 |     100 | 25                
+ src/auth          |   82.85 |    80.95 |   88.88 |   86.66 |                   
+  index.ts         |   89.47 |    91.66 |     100 |   93.75 | 44                
+  ...estContext.ts |   33.33 |        0 |      50 |      40 | 22-24             
+  ...seVerifier.ts |     100 |    85.71 |     100 |     100 | 21                
+ src/domain        |   99.27 |    95.87 |     100 |   99.13 |                   
+  foodkeeper.ts    |     100 |    96.87 |     100 |     100 | 102               
+  shelfLife.ts     |   96.66 |    92.85 |     100 |   96.42 | 120               
+  urgency.ts       |     100 |    96.55 |     100 |     100 | 36                
+ src/lib           |   80.64 |    76.47 |     100 |   78.57 |                   
+  aiLog.ts         |   85.71 |      100 |     100 |   83.33 | 34                
+  errors.ts        |   77.27 |    73.33 |     100 |   76.19 | 35-37,43-44       
+ src/repo          |   52.94 |    44.28 |      58 |   52.47 |                   
+  memory.ts        |   98.03 |      100 |      96 |   97.61 | 48                
+  supabase.ts      |   19.11 |    15.21 |      20 |   20.33 | 32,116-245        
+ src/routes        |   98.36 |       95 |      95 |     100 |                   
+  index.ts         |   98.36 |       95 |      95 |     100 | 47                
+ src/services      |   98.23 |    89.18 |   95.16 |   99.48 |                   
+  aiCall.ts        |   97.36 |    88.23 |     100 |     100 | 40,46             
+  barcode.ts       |   97.61 |    93.54 |   83.33 |     100 | 65,112            
+  inventory.ts     |   96.07 |       92 |   88.88 |   97.72 | 32                
+  recipes.ts       |     100 |    89.65 |     100 |     100 | 32,120            
+  recognition.ts   |     100 |    66.66 |     100 |     100 | 64                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.13% ( 607/681 )
+Branches     : 82.29% ( 316/384 )
+Functions    : 86.45% ( 166/192 )
+Lines        : 89.83% ( 530/590 )
+================================================================================

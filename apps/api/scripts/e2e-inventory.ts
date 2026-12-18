@@ -24,8 +24,10 @@ import { createClient } from '@supabase/supabase-js';
 import request from 'supertest';
 import { MockProvider } from '../src/ai/mockProvider.js';
 import { createApp } from '../src/app.js';
+import { devVerifier } from '../src/auth/index.js';
 import { createSupabaseVerifier } from '../src/auth/supabaseVerifier.js';
 import { addDays } from '../src/domain/urgency.js';
+import { MemoryRepository } from '../src/repo/memory.js';
 import { SupabaseRepository } from '../src/repo/supabase.js';
 
 const env = (k: string) => {
@@ -36,9 +38,16 @@ const env = (k: string) => {
   }
   return v;
 };
-const url = env('SUPABASE_URL').replace(/\/$/, '');
-const publishableKey = env('SUPABASE_PUBLISHABLE_KEY');
-const account = { email: env('POC_USER_A_EMAIL'), password: env('POC_USER_A_PASSWORD') };
+/**
+ * E2E_BACKEND=memory runs the same flow on the in-memory repository with a dev token
+ * (no Supabase, Open Food Facts still live). It is a smoke run only, never evidence for Supabase.
+ */
+const memoryMode = process.env.E2E_BACKEND === 'memory';
+const url = memoryMode ? 'memory://local' : env('SUPABASE_URL').replace(/\/$/, '');
+const publishableKey = memoryMode ? '' : env('SUPABASE_PUBLISHABLE_KEY');
+const account = memoryMode
+  ? { email: 'dev@memory.local', password: '' }
+  : { email: env('POC_USER_A_EMAIL'), password: env('POC_USER_A_PASSWORD') };
 const secretKey = process.env.SUPABASE_SECRET_KEY || undefined;
 const DEFAULT_BARCODES = ['8851959143711', '8858223030586', '8850389115572', '8850389115589', '6911657934553', '6914036011500'];
 const barcodes = (process.env.E2E_BARCODES ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -66,18 +75,23 @@ const mask = (email: string) => email.replace(/^(.).*(@.*)$/, '$1***$2');
 
 async function main() {
   const startedAt = new Date().toISOString();
-  console.log(`W4–7 inventory flow against ${url} at ${startedAt}`);
-  console.log(`Barcode cache writes: ${secretKey ? 'ON (secret key set)' : 'OFF (no secret key; lookups fall back to own items / OFF)'}\n`);
+  console.log(`W4–7 inventory flow against ${url} at ${startedAt}${memoryMode ? '  (MEMORY SMOKE RUN — not Supabase evidence)' : ''}`);
+  const cacheWrites = memoryMode || !!secretKey;
+  console.log(`Barcode cache writes: ${cacheWrites ? 'ON' : 'OFF (no secret key; lookups fall back to own items / OFF)'}\n`);
 
-  const client = createClient(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: signed, error } = await client.auth.signInWithPassword(account);
-  if (error || !signed.session) throw new Error(`Sign-in failed: ${error?.message ?? 'no session'}`);
-  const H = { Authorization: `Bearer ${signed.session.access_token}` };
+  let token = 'dev.e2e_user';
+  if (!memoryMode) {
+    const client = createClient(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: signed, error } = await client.auth.signInWithPassword(account);
+    if (error || !signed.session) throw new Error(`Sign-in failed: ${error?.message ?? 'no session'}`);
+    token = signed.session.access_token;
+  }
+  const H = { Authorization: `Bearer ${token}` };
 
   const cfg = { url, publishableKey, secretKey };
   const app = createApp({
-    repo: new SupabaseRepository(cfg),
-    verifier: createSupabaseVerifier({ supabaseUrl: url }),
+    repo: memoryMode ? new MemoryRepository() : new SupabaseRepository(cfg),
+    verifier: memoryMode ? devVerifier : createSupabaseVerifier({ supabaseUrl: url }),
     ai: new MockProvider(), // AI is not part of this flow; no AI endpoint is called
     aiLog: async () => {},
     off: {
@@ -125,6 +139,15 @@ async function main() {
     const r = await api.get('/references/shelf-life?category=dairy&zone=fridge');
     const ok = r.status === 200 && r.body.days > 0 && r.body.suggestedExpiryDate === addDays(today, r.body.days);
     return { pass: ok, actual: `${r.status} days=${r.body.days} suggested=${r.body.suggestedExpiryDate} source="${r.body.source?.name}"` };
+  });
+  await check('reference', 'foodkeeper-product-match', 'Greek yogurt → FoodKeeper "Yogurt", 7–14 days, source verified', async () => {
+    const r = await api.get('/references/shelf-life?category=dairy&zone=fridge&name=Greek%20yogurt');
+    const ok = r.status === 200 && r.body.basis === 'product' && r.body.product?.name === 'Yogurt' && r.body.days === 7 && r.body.maxDays === 14 && r.body.suggestedExpiryDate === addDays(today, 7) && r.body.source?.verified === true;
+    return { pass: ok, actual: `${r.status} basis=${r.body.basis} product=${r.body.product?.name} ${r.body.days}-${r.body.maxDays} suggested=${r.body.suggestedExpiryDate}` };
+  });
+  await check('reference', 'foodkeeper-use-by-instruction', 'Milk in fridge → status use_by, no invented date', async () => {
+    const r = await api.get('/references/shelf-life?category=dairy&zone=fridge&name=Milk');
+    return { pass: r.status === 200 && r.body.status === 'use_by' && r.body.suggestedExpiryDate === null, actual: `${r.status} status=${r.body.status} suggested=${r.body.suggestedExpiryDate}` };
   });
   await check('reference', 'meat-pantry-has-no-reference', 'days null (user enters date)', async () => {
     const r = await api.get('/references/shelf-life?category=meat&zone=pantry');
@@ -261,7 +284,7 @@ async function main() {
   });
   await check('barcode', 'second-lookup', `200; source "cache" when the secret key is set`, async () => {
     const { r, entry } = await lookup(CONTROL_CODE, 2);
-    const ok = r.status === 200 && (secretKey ? entry.source === 'cache' : true);
+    const ok = r.status === 200 && (cacheWrites ? entry.source === 'cache' : true);
     return { pass: ok, actual: `${r.status} source=${entry.source}` };
   });
   let unknown: string | null = null;
@@ -300,17 +323,18 @@ async function main() {
   for (const b of barcodeLog) console.log(`  ${b.code} #${b.call}  ${b.status}  ${b.source ?? '-'}  ${b.name ?? ''}  ${b.category ?? ''}  ${b.ms} ms`);
 
   mkdirSync('data', { recursive: true });
-  const file = `data/e2e-inventory-${startedAt.replace(/[:.]/g, '-')}.json`;
+  const file = `data/e2e-inventory-${memoryMode ? 'memory-' : ''}${startedAt.replace(/[:.]/g, '-')}.json`;
   writeFileSync(
     file,
     JSON.stringify(
       {
         startedAt,
-        supabaseProjectHost: new URL(url).host,
+        backend: memoryMode ? 'memory (smoke run, not Supabase evidence)' : 'supabase',
+        supabaseProjectHost: memoryMode ? null : new URL(url).host,
         account: mask(account.email),
         today,
         timezone: dash0.timezone,
-        barcodeCacheWrites: !!secretKey,
+        barcodeCacheWrites: cacheWrites,
         node: process.version,
         passed,
         total: checks.length,

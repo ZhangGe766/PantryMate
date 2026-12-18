@@ -74,6 +74,8 @@ export const ItemListQuerySchema = z.object({
 export const ReferenceQuerySchema = z.object({
   category: CategorySchema,
   zone: ZoneSchema,
+  /** Item name, used to find the matching USDA FoodKeeper product (ADR-030). */
+  name: z.string().trim().max(80).optional(),
   from: IsoDate.optional(),
 });
 
