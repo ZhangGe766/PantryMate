@@ -20,7 +20,7 @@ Includes negative contract checks: 401 (missing/invalid/wrong-scheme token), 400
 
 ## Limits of this evidence
 - AI responses and Open Food Facts responses in these tests are **test doubles**. They verify parsing, validation and fallback logic only; they are not AI accuracy or latency evidence.
-- Auth uses the development verifier (`dev.<userId>` tokens). Real Supabase JWT verification is out of this scope (security owner).
+- Auth uses the development verifier (`dev.<userId>` tokens). Real Supabase JWT verification is out of this scope (security owner). *Update 2026-12-18: now implemented in-house; see ../poc/2026-12-18-poc-2-code-and-local-precheck.md.*
 - Postman contract suite: NOT RUN (not built yet).
 
 ## Bug found and fixed during this session (before this commit)
