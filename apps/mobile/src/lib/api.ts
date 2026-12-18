@@ -83,8 +83,9 @@ export const api = {
     fd.append('photo', new File(photoUri) as unknown as Blob, 'photo.jpg');
     return request<RecognitionResponse>('/api/v1/recognitions', { method: 'POST', body: fd, timeoutMs: 30_000 });
   },
-  generateRecipes: (body: { itemIds?: string[]; confirmedIngredients?: { name: string; category?: string }[]; count?: number }) =>
-    request<RecipeResponse>('/api/v1/recipes/generate', { ...json('POST', body), timeoutMs: 30_000 }),
+  // 40 s: the server may ask the model twice (15 s each) when every idea broke a diet rule (FR-F6-05).
+  generateRecipes: (body: { itemIds?: string[]; confirmedIngredients?: { name: string; category?: string }[]; includeExpiringInventory?: boolean; count?: number }) =>
+    request<RecipeResponse>('/api/v1/recipes/generate', { ...json('POST', body), timeoutMs: 40_000 }),
   listSaved: () => request<{ items: SavedRecipe[] }>('/api/v1/recipes/saved'),
   saveRecipe: (recipe: Recipe) => request<SavedRecipe>('/api/v1/recipes/saved', json('POST', { recipe })),
   unsaveRecipe: (id: string) => request<void>(`/api/v1/recipes/saved/${id}`, { method: 'DELETE' }),

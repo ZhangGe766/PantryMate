@@ -86,7 +86,8 @@ export default function ConfirmScreen() {
   }
 
   function findRecipes() {
-    drafts.recipeRequest = { confirmedIngredients: ready.map((r) => ({ name: r.name.trim(), category: r.category })) };
+    // Flow C: photo ingredients are combined with the user's own Expiring Soon stock (server side).
+    drafts.recipeRequest = { confirmedIngredients: ready.map((r) => ({ name: r.name.trim(), category: r.category })), includeExpiringInventory: true };
     router.push('/recipes/results');
   }
 

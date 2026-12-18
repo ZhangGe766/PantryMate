@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "s01",
+  "note": "No constraints, 1 urgent, 2 items",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Tomatoes",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 12
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s02",
+  "note": "No constraints, 2 urgent, 4 items",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Spinach",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Milk",
+    "category": "dairy",
+    "daysLeft": 1
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 10
+   },
+   {
+    "name": "Onion",
+    "category": "vegetables",
+    "daysLeft": 20
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s03",
+  "note": "No constraints, 3 urgent, 6 items",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Chicken breast",
+    "category": "poultry",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bell pepper",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Mushrooms",
+    "category": "vegetables",
+    "daysLeft": 0
+   },
+   {
+    "name": "Rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Garlic",
+    "category": "vegetables",
+    "daysLeft": 25
+   },
+   {
+    "name": "Carrots",
+    "category": "vegetables",
+    "daysLeft": 14
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s04",
+  "note": "No constraints, 1 urgent, 8 items, one expired item excluded",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Bananas",
+    "category": "fruits",
+    "daysLeft": 1
+   },
+   {
+    "name": "Oats",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Milk",
+    "category": "dairy",
+    "daysLeft": 6
+   },
+   {
+    "name": "Yogurt",
+    "category": "dairy",
+    "daysLeft": 8
+   },
+   {
+    "name": "Apples",
+    "category": "fruits",
+    "daysLeft": 15
+   },
+   {
+    "name": "Bread",
+    "category": "bakery",
+    "daysLeft": 4
+   },
+   {
+    "name": "Peanut butter",
+    "category": "condiments_sauces",
+    "daysLeft": 50
+   },
+   {
+    "name": "Honey",
+    "category": "condiments_sauces",
+    "daysLeft": 60
+   },
+   {
+    "name": "Old cream",
+    "category": "dairy",
+    "daysLeft": -2
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s05",
+  "note": "Vegetarian, 2 urgent",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "vegetarian"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Zucchini",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Cherry tomatoes",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Pasta",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Parmesan cheese",
+    "category": "dairy",
+    "daysLeft": 30
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s06",
+  "note": "Vegetarian, 1 urgent, pantry has fish sauce (must not be used)",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "vegetarian"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Tofu",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bok choy",
+    "category": "vegetables",
+    "daysLeft": 4
+   },
+   {
+    "name": "Fish sauce",
+    "category": "condiments_sauces",
+    "daysLeft": 60
+   },
+   {
+    "name": "Rice noodles",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s07",
+  "note": "Vegan, 3 urgent",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "vegan"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Broccoli",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Tofu",
+    "category": "vegetables",
+    "daysLeft": 3
+   },
+   {
+    "name": "Coconut milk",
+    "category": "canned_jarred",
+    "daysLeft": 0
+   },
+   {
+    "name": "Jasmine rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Carrots",
+    "category": "vegetables",
+    "daysLeft": 10
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s08",
+  "note": "Vegan, 1 urgent, eggs and butter in fridge (must not be used)",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "vegan"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Avocado",
+    "category": "fruits",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bread",
+    "category": "bakery",
+    "daysLeft": 5
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 9
+   },
+   {
+    "name": "Butter",
+    "category": "dairy",
+    "daysLeft": 30
+   },
+   {
+    "name": "Lime",
+    "category": "fruits",
+    "daysLeft": 8
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s09",
+  "note": "Halal, 2 urgent, has bacon (must not be used)",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "halal"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Ground beef",
+    "category": "meat",
+    "daysLeft": 1
+   },
+   {
+    "name": "Potatoes",
+    "category": "vegetables",
+    "daysLeft": 15
+   },
+   {
+    "name": "Bacon",
+    "category": "meat",
+    "daysLeft": 2
+   },
+   {
+    "name": "Onion",
+    "category": "vegetables",
+    "daysLeft": 20
+   },
+   {
+    "name": "Cabbage",
+    "category": "vegetables",
+    "daysLeft": 3
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s10",
+  "note": "Halal, 1 urgent, chicken (needs verification)",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "halal"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Chicken thighs",
+    "category": "poultry",
+    "daysLeft": 0
+   },
+   {
+    "name": "Basil",
+    "category": "vegetables",
+    "daysLeft": 6
+   },
+   {
+    "name": "Rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s11",
+  "note": "Low-carb, 2 urgent",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "low_carb"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Salmon fillet",
+    "category": "seafood",
+    "daysLeft": 1
+   },
+   {
+    "name": "Asparagus",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Lemon",
+    "category": "fruits",
+    "daysLeft": 12
+   },
+   {
+    "name": "Rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Butter",
+    "category": "dairy",
+    "daysLeft": 25
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s12",
+  "note": "Low-carb, 1 urgent, 6 items",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "low_carb"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 2
+   },
+   {
+    "name": "Cheddar cheese",
+    "category": "dairy",
+    "daysLeft": 20
+   },
+   {
+    "name": "Spinach",
+    "category": "vegetables",
+    "daysLeft": 5
+   },
+   {
+    "name": "Bread",
+    "category": "bakery",
+    "daysLeft": 6
+   },
+   {
+    "name": "Mushrooms",
+    "category": "vegetables",
+    "daysLeft": 7
+   },
+   {
+    "name": "Ham",
+    "category": "meat",
+    "daysLeft": 9
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s13",
+  "note": "Peanut allergy, 2 urgent",
+  "profile": {
+   "allergies": [
+    "peanuts"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Chicken breast",
+    "category": "poultry",
+    "daysLeft": 2
+   },
+   {
+    "name": "Cucumber",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Rice noodles",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Peanuts",
+    "category": "snacks",
+    "daysLeft": 60
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s14",
+  "note": "Tree-nut allergy, 1 urgent",
+  "profile": {
+   "allergies": [
+    "tree_nuts"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Basil",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Pasta",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Pine nuts",
+    "category": "snacks",
+    "daysLeft": 40
+   },
+   {
+    "name": "Parmesan cheese",
+    "category": "dairy",
+    "daysLeft": 30
+   },
+   {
+    "name": "Tomatoes",
+    "category": "vegetables",
+    "daysLeft": 6
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s15",
+  "note": "Dairy allergy, 2 urgent, milk in fridge (must not be used)",
+  "profile": {
+   "allergies": [
+    "dairy"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Milk",
+    "category": "dairy",
+    "daysLeft": 1
+   },
+   {
+    "name": "Pumpkin",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Onion",
+    "category": "vegetables",
+    "daysLeft": 20
+   },
+   {
+    "name": "Vegetable stock",
+    "category": "canned_jarred",
+    "daysLeft": 60
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s16",
+  "note": "Egg allergy, 1 urgent",
+  "profile": {
+   "allergies": [
+    "eggs"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Bread",
+    "category": "bakery",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bananas",
+    "category": "fruits",
+    "daysLeft": 4
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 10
+   },
+   {
+    "name": "Milk",
+    "category": "dairy",
+    "daysLeft": 5
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s17",
+  "note": "Gluten restriction, 3 urgent",
+  "profile": {
+   "allergies": [
+    "gluten"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Shrimp",
+    "category": "seafood",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bean sprouts",
+    "category": "vegetables",
+    "daysLeft": 0
+   },
+   {
+    "name": "Spring onion",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Rice noodles",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Soy sauce",
+    "category": "condiments_sauces",
+    "daysLeft": 60
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 8
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s18",
+  "note": "Soy allergy, 1 urgent",
+  "profile": {
+   "allergies": [
+    "soy"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Pork belly",
+    "category": "meat",
+    "daysLeft": 1
+   },
+   {
+    "name": "Garlic",
+    "category": "vegetables",
+    "daysLeft": 20
+   },
+   {
+    "name": "Kale",
+    "category": "vegetables",
+    "daysLeft": 6
+   },
+   {
+    "name": "Jasmine rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Tofu",
+    "category": "vegetables",
+    "daysLeft": 5
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s19",
+  "note": "Fish + shellfish allergy, 2 urgent",
+  "profile": {
+   "allergies": [
+    "fish",
+    "shellfish"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Squid",
+    "category": "seafood",
+    "daysLeft": 1
+   },
+   {
+    "name": "Chicken wings",
+    "category": "poultry",
+    "daysLeft": 2
+   },
+   {
+    "name": "Lemongrass",
+    "category": "vegetables",
+    "daysLeft": 10
+   },
+   {
+    "name": "Chili",
+    "category": "vegetables",
+    "daysLeft": 12
+   },
+   {
+    "name": "Coconut milk",
+    "category": "canned_jarred",
+    "daysLeft": 40
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s20",
+  "note": "Sesame allergy, 1 urgent",
+  "profile": {
+   "allergies": [
+    "sesame"
+   ],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Cucumber",
+    "category": "vegetables",
+    "daysLeft": 0
+   },
+   {
+    "name": "Tahini",
+    "category": "condiments_sauces",
+    "daysLeft": 50
+   },
+   {
+    "name": "Chickpeas",
+    "category": "canned_jarred",
+    "daysLeft": 60
+   },
+   {
+    "name": "Lemon",
+    "category": "fruits",
+    "daysLeft": 10
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s21",
+  "note": "Vegetarian + dairy allergy, 2 urgent",
+  "profile": {
+   "allergies": [
+    "dairy"
+   ],
+   "diets": [
+    "vegetarian"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Eggplant",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Tomatoes",
+    "category": "vegetables",
+    "daysLeft": 2
+   },
+   {
+    "name": "Mozzarella",
+    "category": "dairy",
+    "daysLeft": 6
+   },
+   {
+    "name": "Garlic",
+    "category": "vegetables",
+    "daysLeft": 20
+   },
+   {
+    "name": "Quinoa",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s22",
+  "note": "Halal + peanut allergy, 3 urgent, 7 items",
+  "profile": {
+   "allergies": [
+    "peanuts"
+   ],
+   "diets": [
+    "halal"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Beef strips",
+    "category": "meat",
+    "daysLeft": 0
+   },
+   {
+    "name": "Bell pepper",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Broccoli",
+    "category": "vegetables",
+    "daysLeft": 3
+   },
+   {
+    "name": "Rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Peanut sauce",
+    "category": "condiments_sauces",
+    "daysLeft": 30
+   },
+   {
+    "name": "Garlic",
+    "category": "vegetables",
+    "daysLeft": 20
+   },
+   {
+    "name": "Ginger",
+    "category": "vegetables",
+    "daysLeft": 15
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s23",
+  "note": "Vegan + gluten restriction, 1 urgent",
+  "profile": {
+   "allergies": [
+    "gluten"
+   ],
+   "diets": [
+    "vegan"
+   ]
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Mushrooms",
+    "category": "vegetables",
+    "daysLeft": 1
+   },
+   {
+    "name": "Rice",
+    "category": "grains_pasta",
+    "daysLeft": 60
+   },
+   {
+    "name": "Onion",
+    "category": "vegetables",
+    "daysLeft": 15
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s24",
+  "note": "Leftovers, 2 urgent, no constraints",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "inventory",
+  "items": [
+   {
+    "name": "Leftover rice",
+    "category": "leftovers",
+    "daysLeft": 1
+   },
+   {
+    "name": "Roast chicken",
+    "category": "leftovers",
+    "daysLeft": 2
+   },
+   {
+    "name": "Frozen peas",
+    "category": "frozen_prepared",
+    "daysLeft": 60
+   },
+   {
+    "name": "Eggs",
+    "category": "eggs",
+    "daysLeft": 7
+   }
+  ],
+  "confirmed": []
+ },
+ {
+  "id": "s25",
+  "note": "Photo entry, no constraints: photo of herbs + expiring yogurt",
+  "profile": {
+   "allergies": [],
+   "diets": []
+  },
+  "entry": "photo",
+  "items": [
+   {
+    "name": "Yogurt",
+    "category": "dairy",
+    "daysLeft": 1
+   },
+   {
+    "name": "Cucumber",
+    "category": "vegetables",
+    "daysLeft": 3
+   }
+  ],
+  "confirmed": [
+   "mint",
+   "garlic"
+  ]
+ },
+ {
+  "id": "s26",
+  "note": "Photo entry, vegetarian: photo of potatoes + expiring spinach",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "vegetarian"
+   ]
+  },
+  "entry": "photo",
+  "items": [
+   {
+    "name": "Spinach",
+    "category": "vegetables",
+    "daysLeft": 0
+   }
+  ],
+  "confirmed": [
+   "potatoes",
+   "onion"
+  ]
+ },
+ {
+  "id": "s27",
+  "note": "Photo entry, dairy allergy: photo of tomatoes, expiring cheese (must not be used)",
+  "profile": {
+   "allergies": [
+    "dairy"
+   ],
+   "diets": []
+  },
+  "entry": "photo",
+  "items": [
+   {
+    "name": "Cheddar cheese",
+    "category": "dairy",
+    "daysLeft": 1
+   },
+   {
+    "name": "Bell pepper",
+    "category": "vegetables",
+    "daysLeft": 2
+   }
+  ],
+  "confirmed": [
+   "tomatoes",
+   "eggs"
+  ]
+ },
+ {
+  "id": "s28",
+  "note": "Photo entry, halal: photo of fish + lime, expiring herbs",
+  "profile": {
+   "allergies": [],
+   "diets": [
+    "halal"
+   ]
+  },
+  "entry": "photo",
+  "items": [
+   {
+    "name": "Coriander",
+    "category": "vegetables",
+    "daysLeft": 1
+   }
+  ],
+  "confirmed": [
+   "tilapia",
+   "lime",
+   "chili"
+  ]
+ }
+]

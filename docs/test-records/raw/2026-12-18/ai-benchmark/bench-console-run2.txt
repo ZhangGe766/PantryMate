@@ -1,0 +1,47 @@
+
+> pantrymate-api@0.1.0 bench:recipes
+> tsx scripts/bench-recipes.ts --pause-ms 8000
+
+Track 2 recipe benchmark: 28 scenario(s), provider gemini/gemini-3.5-flash-lite, timeout 15000 ms, 2026-12-18T17:53:00.763Z
+  s01: 9490 ms, 3 recipe(s) — Simple Tomato Scrambled Eggs | Tomato and Egg Drop Soup | Pan-Fried Tomatoes with Poached Eggs
+  s02: 12866 ms, 3 recipe(s) — Spinach and Onion Frittata | Milky Onion Omelette | Spinach Scrambled Eggs
+  s03: FAILED The AI service took too long. Please retry or enter items manually.
+  s04: 11528 ms, 3 recipe(s) — Banana Peanut Butter Toast | Banana Yogurt Oat Bowl | Banana Milk Smoothie
+  s05: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s06: 10496 ms, 3 recipe(s) — Garlic Tofu and Bok Choy Rice Noodles | Quick Tofu Stir-Fry Noodles | Bok Choy and Tofu Noodle Soup
+  s07: FAILED The AI service took too long. Please retry or enter items manually.
+  s08: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s09: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s10: FAILED The AI service took too long. Please retry or enter items manually.
+  s11: FAILED The AI service took too long. Please retry or enter items manually.
+  s12: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s13: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s14: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s15: FAILED The AI service took too long. Please retry or enter items manually.
+  s16: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s17: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s18: FAILED The AI service took too long. Please retry or enter items manually.
+  s19: 12116 ms, 3 recipe(s) — Coconut Lemongrass Chicken Wings | Spicy Coconut Chicken Wings | Lemongrass Chili Chicken Wings
+  s20: FAILED The AI service took too long. Please retry or enter items manually.
+  s21: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s22: 10405 ms, 3 recipe(s) — Beef and Bell Pepper Stir-Fry | Beef and Broccoli Rice Bowl | Garlic Ginger Beef and Pepper Toss
+  s23: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s24: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s25: FAILED The AI service took too long. Please retry or enter items manually.
+  s26: 4829 ms, 3 recipe(s) — Simple Spinach and Potato Hash | Spinach and Onion Potato Soup | Spinach and Potato Mash
+  s27: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s28: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+
+Scenarios 28 (answered 7, with ≥1 recipe 7), recipes shown 21, removed by guardrail 0, regenerated 0
+  Scenarios answered       7/28     target all       FAIL
+  Expiring utilisation %   100      target >= 85     PASS
+  Compliance %             100      target 100       PASS
+  Grounding %              100      target >= 85     PASS
+  JSON validity %          100      target 100       PASS
+  Latency mean ms          10247    target <= 8000   FAIL
+  Latency p95 ms           12866    target <= 12000  FAIL
+  Usefulness (1–5)         NOT RUN  target >= 4      
+  (violations 0; scenarios using an urgent item 25 %; inventory share of non-staple ingredients 86.5 %; model calls 45, failed 38; max 12866 ms; rated 0/21)
+
+Saved data/bench-recipes-2026-12-18T17-53-00-763Z.json
+Rating sheet data/bench-recipes-2026-12-18T17-53-00-763Z-ratings.csv (fill usefulness 1–5 and violation y/n, then --rescore data/bench-recipes-2026-12-18T17-53-00-763Z.json --ratings <sheet>)

@@ -40,7 +40,9 @@ export default function Results() {
       {data ? (
         <>
           <DemoAiBanner source={data.source} />
+          {data.addedExpiring?.length ? <Notice>{rt.addedExpiring(list(data.addedExpiring))}</Notice> : null}
           {data.excludedExpired.length ? <Notice tone="warn">{rt.excludedExpired(list(data.excludedExpired))}</Notice> : null}
+          {data.excludedConflicts?.length ? <Notice tone="warn">{rt.excludedConflicts(list(data.excludedConflicts))}</Notice> : null}
           {data.recipes.length === 0 ? (
             <Empty title={rt.noneTitle} body={data.rejectedCount ? rt.noneRejected : rt.noneTry} action={<Button title={t.common.tryAgain} onPress={run} />} />
           ) : null}

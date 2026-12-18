@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkIngredients } from '../src/domain/dietRules.js';
+import { checkIngredients, checkRecipe } from '../src/domain/dietRules.js';
 
 const levels = (names: string[], c: Parameters<typeof checkIngredients>[1]) =>
   checkIngredients(names, c).map((f) => `${f.ingredient}:${f.constraint}:${f.level}`);
@@ -32,5 +32,19 @@ describe('diet/allergy rule check (F6, ADR-009)', () => {
 
   it('no constraints → no findings', () => {
     expect(checkIngredients(['pork', 'milk', ''], { allergies: [], diets: [] })).toEqual([]);
+  });
+});
+
+describe('checkRecipe (ADR-035)', () => {
+  const r = (steps: string[], names: string[] = ['tomato'], title = 'Dish') => ({
+    title, ingredients: names.map((name) => ({ name })), missingIngredients: [], substitutions: [], steps,
+  });
+  it('ignores "mince" as a verb in steps but not minced meat as an ingredient', () => {
+    expect(checkRecipe(r(['Mince the garlic']), { allergies: [], diets: ['vegetarian'] }).violations).toEqual([]);
+    expect(checkRecipe(r(['Cook'], ['beef mince']), { allergies: [], diets: ['vegetarian'] }).violations).toHaveLength(1);
+  });
+  it('still rejects a step that adds an unlisted conflicting ingredient, and checks the title', () => {
+    expect(checkRecipe(r(['Top with grated cheese']), { allergies: ['dairy'], diets: [] }).violations).toHaveLength(1);
+    expect(checkRecipe(r(['Cook'], ['tomato'], 'Bacon tomato pasta'), { allergies: [], diets: ['halal'] }).violations).toHaveLength(1);
   });
 });

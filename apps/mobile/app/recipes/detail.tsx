@@ -7,7 +7,7 @@ import { api } from '../../src/lib/api';
 import { drafts } from '../../src/lib/drafts';
 
 export default function RecipeDetail() {
-  const { t } = useI18n();
+  const { t, list } = useI18n();
   const rt = t.recipes;
   const open = drafts.openRecipe;
   const [savedId, setSavedId] = useState<string | undefined>(open?.savedId);
@@ -40,6 +40,10 @@ export default function RecipeDetail() {
       <Text className="text-2xl font-bold text-ink">{r.title}</Text>
       <Text className="text-base text-brand-dark">{r.rationale}</Text>
       <P muted>{rt.meta(r.estimatedMinutes, r.servings)}</P>
+      {r.usesInventory.length ? (
+        <Text testID="recipe-uses-inventory" className="text-ink">{rt.fromInventory(list(r.usesInventory))}</Text>
+      ) : null}
+      {r.usesExpiring.length ? <Text className="font-semibold text-soon">{rt.usesExpiring(list(r.usesExpiring))}</Text> : null}
       {r.needsVerification ? (
         <Notice tone="warn">{rt.verifyBefore}{'\n'}{r.verificationNotes.join('\n')}</Notice>
       ) : null}
@@ -49,7 +53,8 @@ export default function RecipeDetail() {
       <Card className="gap-2">
         <H2>{rt.ingredients}</H2>
         {r.ingredients.map((i) => {
-          const fromInv = r.inventoryMatches.some((m) => m.name.toLowerCase().includes(i.name.toLowerCase()) || i.name.toLowerCase().includes(m.name.toLowerCase()));
+          // fromInventory is decided by the server (ADR-035), not by the AI.
+          const fromInv = i.fromInventory;
           const missing = r.missingIngredients.some((m) => m.toLowerCase() === i.name.toLowerCase());
           return (
             <View key={i.name} className="flex-row justify-between gap-2">
