@@ -98,6 +98,7 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 | 任务进度 | `PROJECT_PLAN.md` |
 | API 规范 | `docs/API_SPEC.md` |
 | PoC 报告 | `docs/POC_REPORT.md` |
+| 外部条件准备指南（中文） | `docs/SETUP_GUIDE_ZH.md` |
 | 测试计划 / 记录索引 / 追踪矩阵 | `docs/TEST_PLAN.md` · `docs/TEST_RECORD.md` · `docs/TRACEABILITY.md` |
 | 测试与 PoC 记录 | `docs/test-records/` |
 

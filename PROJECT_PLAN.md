@@ -21,7 +21,7 @@
 
 ## 下一步（按顺序执行）
 
-1. 你：用 Expo Go 在手机上运行 Profile → Device checks，完成 PoC-1、PoC-3、PoC-5（步骤见 POC_REPORT）。
+1. 你：用 Expo Go 在手机上运行 Profile → Device checks，完成 PoC-1、PoC-3、PoC-5（详细步骤见 [docs/SETUP_GUIDE_ZH.md](docs/SETUP_GUIDE_ZH.md)）。
 2. 你：提供 Gemini API key 与 5–10 张食材照片 → 运行 `scripts/poc-gemini.ts` 完成 PoC-4。
 3. 安全负责人交付 Supabase Auth/JWT/RLS/Storage → 接入 verifier 与 Supabase repository → PoC-2。
 4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
