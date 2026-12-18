@@ -26,6 +26,7 @@
 - 审计 F4/F5 对照 SRS，修复 4 处缺陷：设置页保存后用旧提前天数重排；通知权限只在设置页询问（FR-F4-01）；系统丢失的提醒不会补回；确认页未用 FoodKeeper 名称匹配、换存储区不清参考日期、部分失败后重试会重复入库（ADR-032）。
 - 自动测试通过：App 32/32（新增 19 项提醒调度测试）、API 82/82、Android 包可编译。[记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)
 - 新增 `npm run e2e:recognition`（真实 Gemini + Supabase：照片 → Storage → 识别 → 确认入库）。
+- 2026-12-18 第二轮（按提案 docx 对齐）：确认页按 Flow B 加入每项存储区、数量/单位、可编辑的 USDA FoodKeeper 保存天数与来源说明、低置信度提示；Track 1 识别基准评分工具 `bench:recognition`（ADR-033，可复算）；Postman 契约集合 34 请求/66 断言通过（本地内存 + 模拟 AI）并进入 CI；Render Blueprint、EAS APK 配置。App 38/38、API 87/87。[记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)
 - 剩余（NOT RUN）：在你电脑上跑 `e2e:recognition`；真机拍照识别确认流程；真机提醒检查。[步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)
 
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
@@ -39,6 +40,32 @@
 3. ~~创建 Supabase 项目并运行 PoC-2~~ 已完成 2026-12-18（[PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)）。
 4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
 5. SRS/SDD 定稿（12-28）；Postman 契约套件；Maestro 5 条流程脚本（testID 已在 App 中）。
+
+## 技术栈对照（提案 §2.2、表 3.5；2026-12-18）
+
+用户要求：提案中的技术栈能用即用；暂未使用的写明原因。
+
+| 技术 | 状态 | 说明 |
+|---|---|---|
+| React Native + Expo SDK + TypeScript | 使用中 | Expo SDK 58，`apps/mobile` |
+| Expo Router | 使用中 | `apps/mobile/app/` 文件路由 |
+| NativeWind | 使用中 | 所有页面用 `className` 样式 |
+| expo-camera / expo-image-picker | 使用中 | 扫码、拍照、相册 |
+| expo-notifications | 使用中 | 本地提醒（ADR-032） |
+| Node.js + Express + TypeScript | 使用中 | `apps/api` |
+| Multer + Sharp + Zod | 使用中 | 上传、压缩、输入与 AI 输出校验 |
+| Supabase PostgreSQL + RLS / Auth / Storage | 使用中 | PoC-2 实测；照片私有桶 |
+| Google Gemini Multimodal API | 使用中 | gemini-3.5-flash-lite（ADR-024），仅后端 |
+| Open Food Facts | 使用中 | 条码三级查询（ADR-029） |
+| USDA FoodKeeper | 使用中（偏差） | 提案表 3.5 写“基准存于 Supabase”；实际作为带 SHA-256 校验的版本化 JSON 随 API 部署（ADR-030），因为只读、无需按用户隔离，放代码里可追溯且少一次网络查询 |
+| GitHub Actions | 使用中（部分） | 类型检查、单元测试、Android 打包、Postman 契约；提案提到的 lint（ESLint）尚未加，暂以 TypeScript 严格检查代替，计划 W13 集成阶段补上 |
+| Vitest + Supertest | 使用中 | API 87、App 38 项 |
+| Postman | 使用中 | `postman/` 集合，newman 在 CI 运行 |
+| Render | 已配置，未部署 | `render.yaml`；部署需你的账号（WP9） |
+| Expo EAS | 已配置，未构建 | `apps/mobile/eas.json`；构建需你的 Expo 账号（WP9）。专用通知频道需 dev build 复核（PoC-5 限制） |
+| Maestro | 未使用 | 需要安装了 App 的模拟器或真机（EAS dev build）才能运行；`testID` 已在页面中。计划 WP8（W13–14）编写并运行 5 条核心流程，不提前写无法验证的脚本 |
+| Figma | 未知 | 线框图由你确认（WP2 `[?]`） |
+| Visual Studio Code / Git / GitHub | 使用中 | — |
 
 ## WP1 学习与 PoC（W1–W3，2026-12-01 — 2026-12-21）　验收（第 8 页门禁）
 
@@ -113,17 +140,17 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | 后端单元/API 测试覆盖率 ≥ 80% | [~] 当前 98.25 % 行覆盖（需在最终代码上复测） | 单元记录 |
-| Postman 契约测试 100%（含 401/400） | [ ] | — |
+| Postman 契约测试 100%（含 401/400） | [~] 集合已建（34 请求，含识别 400/415/401），2026-12-18 本地内存 + 模拟 AI 通过 66/66，CI 每次运行；真实 Supabase + Gemini NOT RUN | [记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)、`postman/` |
 | 5 条 Maestro E2E 流程 100% 通过 | [ ] | — |
-| AI 识别基准（50–60 张照片） | [ ] | — |
+| AI 识别基准（50–60 张照片） | [ ] 评分工具与标注指南已备（ADR-033）；需要你拍摄并标注照片 | [指南](docs/test-records/ai-benchmark/README.md) |
 | AI 食谱基准（25–30 个场景） | [ ] | — |
 
 ## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）　验收：第 9 页 Track 4
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 后端部署到 Render | [ ] | — |
-| EAS 构建 Android APK | [ ] | — |
+| 后端部署到 Render | [ ] `render.yaml` 已加，生产构建本地启动通过；部署需你的 Render 账号，NOT RUN | `render.yaml` |
+| EAS 构建 Android APK | [ ] `apps/mobile/eas.json`（development / preview APK）已加；需你的 Expo 账号，NOT RUN | `apps/mobile/eas.json` |
 | 可用性测试（12–15 名用户，SUS + 4 项任务） | [ ] | — |
 | 修复可用性缺陷 | [ ] | — |
 
@@ -151,6 +178,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-18 | 第 8–10 周第二轮（按提案 docx）：确认页可编辑 USDA 天数/数量、识别基准评分工具（ADR-033）、Postman 契约入 CI、render.yaml、eas.json、技术栈对照表；SDD 0.8 |
 | 2026-12-18 | 第 8–10 周：F4/F5 审计修复 4 处缺陷、提醒对账（ADR-032，SDD 0.7）、`e2e:recognition` 脚本；自动测试 App 32/32、API 82/82 |
 | 2026-12-18 | 第 4–7 周：条码三级查询（ADR-029）、FoodKeeper v128 官方数据（ADR-030）、e2e:inventory 流程脚本；SRS 0.3、SDD 0.5 |
 | 2026-12-18 | 第 4–7 周真实 Supabase 实测 41/41 + 真机 3 项（1 项失败）；扫码两帧确认修复（ADR-031，SDD 0.6） |
