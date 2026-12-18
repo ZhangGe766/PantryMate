@@ -1,0 +1,66 @@
+﻿
+> pantrymate-api@0.1.0 e2e:inventory
+> tsx scripts/e2e-inventory.ts
+
+W4–7 inventory flow against https://ismodamhrjyszglxblui.supabase.co at 2026-12-18T16:07:42.026Z
+Barcode cache writes: OFF (no secret key; lookups fall back to own items / OFF)
+
+PASS  [profile] save-diet-and-allergies — expected 200 + values persisted on re-read; got 200; re-read diets=halal allergies=peanuts,shellfish lead=2 (993 ms)
+PASS  [profile] unknown-diet-rejected — expected 400; got 400 (4 ms)
+PASS  [profile] bad-timezone-rejected — expected 400; got 400 (4 ms)
+
+User-local today (Asia/Bangkok) = 2026-12-18
+
+PASS  [reference] dairy-fridge — expected days > 0 and suggested = today + days, editable reference; got 200 days=7 suggested=2026-12-25 source="PantryMate category estimate (not item-specific, not FoodKeeper)" (257 ms)
+PASS  [reference] foodkeeper-product-match — expected Greek yogurt → FoodKeeper "Yogurt", 7–14 days, source verified; got 200 basis=product product=Yogurt 7-14 suggested=2026-12-25 (250 ms)
+PASS  [reference] foodkeeper-use-by-instruction — expected Milk in fridge → status use_by, no invented date; got 200 status=use_by suggested=null (204 ms)
+PASS  [reference] meat-pantry-has-no-reference — expected days null (user enters date); got 200 days=null (208 ms)
+PASS  [crud] create-expired — expected 201; got 201 fridge 2026-12-17 → expired (418 ms)
+PASS  [crud] create-today — expected 201; got 201 pantry 2026-12-18 → expiring_soon (436 ms)
+PASS  [crud] create-plus3 — expected 201; got 201 freezer 2026-12-21 → expiring_soon (515 ms)
+PASS  [crud] create-plus4 — expected 201; got 201 fridge 2026-12-22 → fresh (466 ms)
+PASS  [crud] create-reference — expected 201; got 201 fridge 2026-12-23 → fresh (447 ms)
+PASS  [crud] invalid-zone-rejected — expected 400; got 400 (3 ms)
+PASS  [crud] impossible-date-rejected — expected 400; got 400 (2 ms)
+PASS  [crud] missing-date-rejected — expected 400 (date is required, FR-F3-01); got 400 (2 ms)
+PASS  [dashboard] expired-yesterday — expected expired, daysLeft -1; got expired -1 (0 ms)
+PASS  [dashboard] expires-today-is-soon — expected expiring_soon, daysLeft 0; got expiring_soon 0 (0 ms)
+PASS  [dashboard] today-plus-3-is-soon — expected expiring_soon, daysLeft 3; got expiring_soon 3 (0 ms)
+PASS  [dashboard] today-plus-4-is-fresh — expected fresh, daysLeft 4; got fresh 4 (0 ms)
+PASS  [dashboard] nearest-expiry-first — expected expiry dates ascending; got Yoghurt:2026-12-17, Bread:2026-12-18, Chicken thighs:2026-12-21, Eggs:2026-12-22, Spinach:2026-12-23 (0 ms)
+PASS  [dashboard] counts-include-new-items — expected counts grew by expired+1, soon+2, fresh+2; got before {"expired":0,"expiring_soon":1,"fresh":0,"no_date":0} after {"expired":1,"expiring_soon":3,"fresh":2,"no_date":0} (0 ms)
+PASS  [dashboard] zone-filter-fridge — expected only fridge items; got 200 zones=[fridge] e2e=[Yoghurt,Eggs,Spinach] (1226 ms)
+PASS  [crud] adjust-quantity — expected 200 + quantity 7.5; got 200 quantity=7.5 (948 ms)
+PASS  [crud] edit-date-reclassifies — expected moving eggs to today+1 → expiring_soon; got 200 expiring_soon (1011 ms)
+PASS  [crud] mark-consumed — expected 200 + status consumed; got 200 consumed (715 ms)
+PASS  [crud] mark-discarded — expected 200 + status discarded; got 200 discarded (625 ms)
+PASS  [crud] closed-item-not-editable — expected 409; got 409 (220 ms)
+PASS  [dashboard] consumed-discarded-leave-dashboard — expected absent from active list, present in history; got active has consumed:false discarded:false; history ok:true (1567 ms)
+PASS  [crud] delete — expected 204 then 404; got 204 then 404 (384 ms)
+PASS  [barcode] invalid-check-digit — expected 400; got 400 (3 ms)
+PASS  [barcode] live-off-control — expected 200 from Open Food Facts or cache for 3017620422003; got 200 source=openfoodfacts name="Nutella" category=condiments_sauces (2960 ms)
+PASS  [barcode] second-lookup — expected 200; source "cache" when the secret key is set; got 200 source=openfoodfacts (1805 ms)
+PASS  [barcode] real-8851959143711 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 404  {"found":false,"barcode":"8851959143711"} (831 ms)
+PASS  [barcode] real-8858223030586 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 404  {"found":false,"barcode":"8858223030586"} (1020 ms)
+PASS  [barcode] real-8850389115572 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 200 openfoodfacts "น้ำผสมวิตามินบี" beverages (752 ms)
+PASS  [barcode] real-8850389115589 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 404  {"found":false,"barcode":"8850389115589"} (1035 ms)
+PASS  [barcode] real-6911657934553 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 404  {"found":false,"barcode":"6911657934553"} (763 ms)
+PASS  [barcode] real-6914036011500 — expected 200 (found) or 404 found:false with barcode kept — never 5xx; got 404  {"found":false,"barcode":"6914036011500"} (807 ms)
+PASS  [barcode] manual-entry-keeps-barcode — expected 201 + barcode saved on the item; got 201 barcode=8851959143711 (404 ms)
+PASS  [barcode] rescan-finds-own-item — expected 200 source my_items for 8851959143711; got 200 source=my_items name="[E2E] Scanned snack" (215 ms)
+PASS  [cleanup] test-items-removed — expected 0 [E2E] items left; got 0 left (411 ms)
+
+RESULT: 41/41 checks passed
+
+Barcode lookups:
+  3017620422003 #1  200  openfoodfacts  Nutella  condiments_sauces  2960 ms
+  3017620422003 #2  200  openfoodfacts  Nutella  condiments_sauces  1805 ms
+  8851959143711 #1  404  -      831 ms
+  8858223030586 #1  404  -      1020 ms
+  8850389115572 #1  200  openfoodfacts  น้ำผสมวิตามินบี  beverages  752 ms
+  8850389115589 #1  404  -      1035 ms
+  6911657934553 #1  404  -      763 ms
+  6914036011500 #1  404  -      807 ms
+  8851959143711 #2  200  my_items  [E2E] Scanned snack  snacks  215 ms
+
+Saved data/e2e-inventory-2026-12-18T16-07-42-026Z.json
