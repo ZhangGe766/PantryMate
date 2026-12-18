@@ -52,7 +52,8 @@ Urgency rule (ADR-012/ADR-021): `daysLeft = expiryDate − today`, where *today*
 
 ## F2 Barcode
 `GET /barcodes/:code` (EAN-8/UPC-A/EAN-13/GTIN-14 with valid check digit)
-- 200 `{ found:true, cached:boolean, product:{ barcode, name, brand?, category, source, fetchedAt } }`
+Lookup order (ADR-029): the caller's own earlier items with this barcode → shared cache → Open Food Facts.
+- 200 `{ found:true, cached:boolean, source:'my_items'|'cache'|'openfoodfacts', product:{ barcode, name, brand?, category, zone?, unit?, source, fetchedAt } }` (`zone`/`unit` only for `my_items`)
 - 404 `{ found:false, barcode }` → app opens manual entry with the barcode kept
 - 502 `LOOKUP_UNAVAILABLE` → same manual fallback
 

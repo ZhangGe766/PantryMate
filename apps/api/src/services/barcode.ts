@@ -38,8 +38,11 @@ export function mapOffCategory(tags: string[] | undefined): Category {
   return 'other';
 }
 
+/** Which tier answered: the user's own earlier items, the shared cache, or a live Open Food Facts call. */
+export type LookupSource = 'my_items' | 'cache' | 'openfoodfacts';
+
 export type BarcodeLookup =
-  | { found: true; cached: boolean; product: BarcodeProduct }
+  | { found: true; cached: boolean; source: LookupSource; product: BarcodeProduct }
   | { found: false; barcode: string };
 
 export class BarcodeService {
@@ -49,11 +52,38 @@ export class BarcodeService {
     private opts: { baseUrl: string; userAgent: string; timeoutMs: number },
   ) {}
 
-  /** Cache first (ADR-010), then Open Food Facts. Not-found keeps the barcode for manual entry. */
-  async lookup(code: string): Promise<BarcodeLookup> {
+  /**
+   * Lookup order (ADR-010, ADR-029):
+   * 1. the user's own earlier items with this barcode — their own corrected name/category win,
+   *    and products that Open Food Facts does not know are found again after one manual entry;
+   * 2. the shared product cache;
+   * 3. Open Food Facts.
+   * Not-found keeps the barcode for manual entry.
+   */
+  async lookup(code: string, userId?: string): Promise<BarcodeLookup> {
     if (!isValidGtin(code)) throw new AppError(400, 'INVALID_BARCODE', 'Not a valid EAN/UPC barcode');
+    if (userId) {
+      const [mine] = await this.repo.findItemsByBarcode(userId, code);
+      if (mine) {
+        return {
+          found: true,
+          cached: true,
+          source: 'my_items',
+          product: {
+            barcode: code,
+            name: mine.name,
+            brand: mine.brand,
+            category: mine.category,
+            zone: mine.zone,
+            unit: mine.unit,
+            source: 'my_items',
+            fetchedAt: mine.updatedAt,
+          },
+        };
+      }
+    }
     const cached = await this.repo.getBarcode(code);
-    if (cached) return { found: true, cached: true, product: cached };
+    if (cached) return { found: true, cached: true, source: 'cache', product: cached };
 
     const url = `${this.opts.baseUrl}/api/v2/product/${code}.json?fields=product_name,product_name_en,brands,categories_tags`;
     let res: Response;
@@ -85,6 +115,6 @@ export class BarcodeService {
       fetchedAt: new Date().toISOString(),
     };
     await this.repo.putBarcode(product);
-    return { found: true, cached: false, product };
+    return { found: true, cached: false, source: 'openfoodfacts', product };
   }
 }

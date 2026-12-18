@@ -83,7 +83,7 @@ export function apiRouter(s: Services, opts: { aiRateLimitPerMinute: number }): 
 
   /* F2 barcode */
   r.get('/barcodes/:code', async (req, res) => {
-    const result = await s.barcodes.lookup(req.params.code!);
+    const result = await s.barcodes.lookup(req.params.code!, userIdOf(req));
     res.status(result.found ? 200 : 404).json(result);
   });
 

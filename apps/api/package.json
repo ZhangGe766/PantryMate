@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "poc:gemini": "tsx scripts/poc-gemini.ts",
-    "poc:supabase": "tsx scripts/poc-supabase.ts"
+    "poc:supabase": "tsx scripts/poc-supabase.ts",
+    "e2e:inventory": "tsx scripts/e2e-inventory.ts"
   },
   "engines": {
     "node": ">=22"

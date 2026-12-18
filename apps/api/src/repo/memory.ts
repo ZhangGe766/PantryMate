@@ -42,6 +42,12 @@ export class MemoryRepository implements Repository {
   async listItems(userId: string) {
     return this.s.items.filter((i) => i.userId === userId).map((i) => ({ ...i }));
   }
+  async findItemsByBarcode(userId: string, barcode: string) {
+    return this.s.items
+      .filter((i) => i.userId === userId && i.barcode === barcode)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .map((i) => ({ ...i }));
+  }
   async getItem(userId: string, id: string) {
     const it = this.s.items.find((i) => i.id === id && i.userId === userId);
     return it ? { ...it } : null;

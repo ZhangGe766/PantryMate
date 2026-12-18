@@ -1,7 +1,7 @@
 import { File } from 'expo-file-system';
 import { API_URL } from './config';
 import type {
-  BarcodeProduct, Dashboard, Item, ItemInput, Profile, RecognitionResponse, Recipe, RecipeResponse, SavedRecipe, ShelfLifeReference,
+  BarcodeProduct, BarcodeSource, Dashboard, Item, ItemInput, Profile, RecognitionResponse, Recipe, RecipeResponse, SavedRecipe, ShelfLifeReference,
 } from './types';
 
 export class ApiError extends Error {
@@ -66,7 +66,7 @@ export const api = {
   deleteItem: (id: string) => request<void>(`/api/v1/items/${id}`, { method: 'DELETE' }),
 
   lookupBarcode: (code: string) =>
-    request<{ found: true; cached: boolean; product: BarcodeProduct } | { found: false; barcode: string }>(`/api/v1/barcodes/${code}`, { timeoutMs: 12_000 }),
+    request<{ found: true; cached: boolean; source: BarcodeSource; product: BarcodeProduct } | { found: false; barcode: string }>(`/api/v1/barcodes/${code}`, { timeoutMs: 12_000 }),
   shelfLife: (category: string, zone: string) => request<ShelfLifeReference>(`/api/v1/references/shelf-life?category=${category}&zone=${zone}`),
 
   recognize: (photoUri: string) => {

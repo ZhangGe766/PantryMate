@@ -35,7 +35,10 @@ export default function BarcodeScreen() {
       const res = await api.lookupBarcode(code);
       if (res.found) {
         const p = res.product;
-        router.replace({ pathname: '/item/new', params: { name: p.name, brand: p.brand ?? '', category: p.category, barcode: p.barcode } });
+        router.replace({
+          pathname: '/item/new',
+          params: { name: p.name, brand: p.brand ?? '', category: p.category, barcode: p.barcode, zone: p.zone ?? '', unit: p.unit ?? '', source: res.source },
+        });
       } else {
         setState({ kind: 'notFound', code });
       }
