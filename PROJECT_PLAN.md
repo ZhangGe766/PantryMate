@@ -24,7 +24,7 @@
 
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
 - 已完成：条码三级查询（ADR-029）、FoodKeeper 官方数据（ADR-030）、业务流程脚本 `npm run e2e:inventory`（内存库 + 实时 OFF 41/41）。
-- 待你执行：① 在电脑上 `git pull` 后运行 `cd apps/api && npm run e2e:inventory`（真实 Supabase）；② 手机上走一遍“手动添加 → 首页临期看板”“扫码 → 确认入库”“Suggest from storage reference”。
+- 2026-12-18 实测：真实 Supabase 上 `e2e:inventory` 41/41 通过；真机手动添加、储存参考通过；扫码后再扫失败（首次扫码误读成另一个合法条码），已加两帧确认修复（ADR-031），等你真机复测（[记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md)）。
 - 之后：根据真实结果修复问题，再把 WP3/WP4 的 `[~]` 项改为 `[x]`。
 
 
