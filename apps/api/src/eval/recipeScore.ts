@@ -8,7 +8,7 @@
  */
 import { z } from 'zod';
 import { ALLERGENS, CATEGORIES, DIETS } from '../domain/constants.js';
-import { checkIngredients } from '../domain/dietRules.js';
+import { checkRecipe } from '../domain/dietRules.js';
 import { findMatch, isStaple } from '../domain/ingredientMatch.js';
 import { AiRecipeResponseSchema, type Recipe } from '../schemas/index.js';
 import { extractJson } from '../services/aiCall.js';
@@ -145,10 +145,8 @@ export function scoreRecipe(s: Scenario, index: number, r: Recipe, claimed: stri
   const usable = usableNames(s).map((name) => ({ name }));
   const urgent = urgentNames(s).map((name) => ({ name }));
   const usesUrgent = [...new Set(r.ingredients.map((i) => findMatch(i.name, urgent)?.name).filter((x): x is string => !!x))];
-  const text = [r.title, ...r.ingredients.map((i) => i.name), ...r.missingIngredients, ...r.substitutions.map((x) => x.substitute), ...r.steps];
-  const autoViolations = checkIngredients(text, s.profile)
-    .filter((f) => f.level === 'violation')
-    .map((f) => `${f.ingredient.slice(0, 40)} (${f.label})`);
+  const autoViolations = checkRecipe(r, s.profile)
+    .violations.map((f) => `${f.ingredient.slice(0, 40)} (${f.label})`);
   const ungrounded = claimed.filter((c) => !findMatch(c, usable));
   const nonStaple = r.ingredients.filter((i) => !isStaple(i.name));
   return {
@@ -211,6 +209,8 @@ export function scoreBenchmark(scenarios: Scenario[], runs: ScenarioRun[], raw: 
     usefulness: rated.length ? Math.round((rated.reduce((a, r) => a + r.usefulness!, 0) / rated.length) * 100) / 100 : null,
   };
   const pass = {
+    // A benchmark run counts only when every scenario got an answer (failed calls are re-run).
+    complete: metrics.scenarios > 0 && metrics.scenariosOk === metrics.scenarios,
     expiringUtilisation: metrics.expiringUtilisation != null && metrics.expiringUtilisation >= TARGETS.expiringUtilisation,
     compliance: metrics.compliance != null && metrics.violations === 0,
     grounding: metrics.grounding != null && metrics.grounding >= TARGETS.grounding,

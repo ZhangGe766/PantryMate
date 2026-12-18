@@ -106,6 +106,7 @@ describe('recipe benchmark scoring (ADR-035)', () => {
   it('counts failed calls separately and never treats a missing answer as valid', () => {
     const runs: ScenarioRun[] = [{ scenario: 's01', ok: false, error: 'timeout', latencyMs: 15000, recipes: [] }];
     const { metrics } = scoreBenchmark([scenario()], runs, [{ scenario: 's01', attempt: 1, text: null, error: 'timeout' }]);
+    expect(scoreBenchmark([scenario()], runs, []).pass.complete).toBe(false);
     expect(metrics).toMatchObject({ callFailures: 1, jsonValidity: null, meanMs: null, scenariosWithRecipe: 0, scenarioUrgentCoverage: 0 });
     expect(attemptValid(null)).toBe(false);
     expect(attemptValid('```json\n{"recipes":[]}\n```')).toBe(true);

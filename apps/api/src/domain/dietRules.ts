@@ -103,6 +103,8 @@ export interface ConstraintFinding {
   constraint: Allergen | Diet;
   label: string;
   level: 'violation' | 'uncertain';
+  /** The rule word that matched, e.g. "cheese". */
+  keyword: string;
 }
 
 export function checkIngredients(
@@ -120,15 +122,42 @@ export function checkIngredients(
     for (const [constraint, rule] of rules) {
       // Explicit free-from wording ("oat milk", "vegetable broth") clears only this constraint.
       if (FREE_FROM[constraint]?.test(name)) continue;
-      if (rule.violation.some((k) => matches(name, k))) {
-        findings.push({ ingredient: raw, constraint, label: LABELS[constraint], level: 'violation' });
+      const hit = rule.violation.find((k) => matches(name, k));
+      if (hit) {
+        findings.push({ ingredient: raw, constraint, label: LABELS[constraint], level: 'violation', keyword: hit });
         continue;
       }
       const maybe = rule.uncertain.find((k) => matches(name, k));
       if (maybe) {
-        findings.push({ ingredient: raw, constraint, label: LABELS[constraint], level: 'uncertain' });
+        findings.push({ ingredient: raw, constraint, label: LABELS[constraint], level: 'uncertain', keyword: maybe });
       }
     }
   }
   return findings;
+}
+
+/** Words that are also cooking verbs ("mince the garlic"), ignored in free-text steps. */
+const STEP_AMBIGUOUS = new Set(['mince']);
+
+/**
+ * Full-recipe check used by the recipe service and the Track 2 benchmark (FR-F6-05, ADR-035).
+ * Names (ingredients, missing items, substitutes) get the full check. Title and steps only count
+ * clear violations, and a step word is ignored when it only refers to an ingredient that already
+ * passed by its full name ("Add the noodles" when the ingredient is "rice noodles").
+ * First real run (2026-12-18) showed both false positives before this rule.
+ */
+export function checkRecipe(
+  r: { title: string; ingredients: { name: string }[]; missingIngredients: string[]; substitutions: { substitute: string }[]; steps: string[] },
+  constraints: { allergies: Allergen[]; diets: Diet[] },
+): { violations: ConstraintFinding[]; uncertain: ConstraintFinding[] } {
+  const names = [...r.ingredients.map((i) => i.name), ...r.missingIngredients, ...r.substitutions.map((s) => s.substitute)];
+  const nameFindings = checkIngredients(names, constraints);
+  const lowerNames = names.map((n) => n.toLowerCase());
+  const textFindings = checkIngredients([r.title, ...r.steps], constraints).filter(
+    (f) => f.level === 'violation' && !STEP_AMBIGUOUS.has(f.keyword) && !lowerNames.some((n) => matches(n, f.keyword)),
+  );
+  return {
+    violations: [...nameFindings.filter((f) => f.level === 'violation'), ...textFindings],
+    uncertain: nameFindings.filter((f) => f.level === 'uncertain'),
+  };
 }

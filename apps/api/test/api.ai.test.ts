@@ -242,6 +242,23 @@ describe('AI recipes (F6)', () => {
     expect(res.body.rejected[0].reasons[0]).toMatch(/dairy allergy/);
   });
 
+  it('does not reject on cooking verbs or on step words that refer to a checked ingredient (real run 1 false positives)', async () => {
+    // Shapes taken from the 2026-12-18 real benchmark run (s21, s17), where these were wrongly removed.
+    const ai = new FakeProvider([
+      JSON.stringify({
+        recipes: [
+          recipeJson({ title: 'Garlic tomato quinoa', ingredients: [{ name: 'tomato', quantity: '2', fromInventory: true }, { name: 'garlic', quantity: '2 cloves', fromInventory: false }], steps: ['Chop the tomatoes and mince the garlic.', 'Cook'] }),
+          recipeJson({ title: 'Rice noodle stir-fry', ingredients: [{ name: 'rice noodles', quantity: '200 g', fromInventory: false }], steps: ['Add the noodles and toss.'] }),
+          recipeJson({ title: 'Noodle toss', ingredients: [{ name: 'rice noodles', quantity: '200 g', fromInventory: false }], steps: ['Add the noodles, then stir in some bread crumbs.'] }),
+        ],
+      }),
+    ]);
+    const { app, ids } = await seeded(ai, { allergies: ['gluten'], diets: ['vegetarian'] });
+    const res = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato] });
+    expect(res.body.recipes.map((r: { title: string }) => r.title).sort()).toEqual(['Garlic tomato quinoa', 'Rice noodle stir-fry']);
+    expect(res.body.rejected).toEqual([{ title: 'Noodle toss', reasons: [expect.stringMatching(/bread.*gluten restriction/)] }]);
+  });
+
   it('asks the model once more when every suggestion broke a constraint (FR-F6-05)', async () => {
     const ai = new FakeProvider([
       JSON.stringify({ recipes: [recipeJson({ title: 'Bacon tomato pasta', missingIngredients: ['bacon'] })] }),

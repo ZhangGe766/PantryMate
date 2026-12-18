@@ -48,6 +48,7 @@ function printSummary(r: ReturnType<typeof scoreBenchmark>, mock: boolean) {
   const row = (k: string, v: unknown, target: string, pass: boolean | 'n/a') =>
     console.log(`  ${k.padEnd(24)} ${String(v ?? '-').padEnd(8)} target ${target.padEnd(9)} ${pass === 'n/a' ? '' : pass ? 'PASS' : 'FAIL'}`);
   console.log(`\nScenarios ${m.scenarios} (answered ${m.scenariosOk}, with ≥1 recipe ${m.scenariosWithRecipe}), recipes shown ${m.recipes}, removed by guardrail ${m.guardrailRejected}, regenerated ${m.regenerated}`);
+  row('Scenarios answered', `${m.scenariosOk}/${m.scenarios}`, 'all', r.pass.complete);
   row('Expiring utilisation %', m.expiringUtilisation, `>= ${TARGETS.expiringUtilisation}`, r.pass.expiringUtilisation);
   row('Compliance %', m.compliance, '100', r.pass.compliance);
   row('Grounding %', m.grounding, `>= ${TARGETS.grounding}`, r.pass.grounding);

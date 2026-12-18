@@ -1,6 +1,6 @@
 import { toModelSchema } from '../ai/modelSchema.js';
 import type { AiProvider } from '../ai/provider.js';
-import { checkIngredients, type ConstraintFinding } from '../domain/dietRules.js';
+import { checkIngredients, checkRecipe, type ConstraintFinding } from '../domain/dietRules.js';
 import { findMatch, isStaple, sameIngredient } from '../domain/ingredientMatch.js';
 import type { AiLogger } from '../lib/aiLog.js';
 import { AppError } from '../lib/errors.js';
@@ -63,17 +63,6 @@ export interface AvailableIngredient {
   expiring?: boolean;
 }
 
-/** All text of a recipe that the diet/allergy rules look at (FR-F6-05, ADR-035). */
-export function recipeTexts(r: AiRecipe): string[] {
-  return [
-    r.title,
-    ...r.ingredients.map((i) => i.name),
-    ...r.missingIngredients,
-    ...r.substitutions.map((s) => s.substitute),
-    ...r.steps,
-  ];
-}
-
 export function postProcessRecipe(
   r: AiRecipe,
   available: AvailableIngredient[],
@@ -81,18 +70,12 @@ export function postProcessRecipe(
   source: 'gemini' | 'mock',
 ): { recipe: Recipe | null; rejectedFor: string[] } {
   const constraints = { allergies: profile.allergies, diets: profile.diets };
-  const nameFindings = checkIngredients(
-    [...r.ingredients.map((i) => i.name), ...r.missingIngredients, ...r.substitutions.map((s) => s.substitute)],
-    constraints,
-  );
   // Title and steps are free text: a clear conflict there ("top with cheese") still rejects the
   // recipe; "uncertain" words in them ("stir in the sauce") are covered by the ingredient list.
-  const stepFindings = checkIngredients([r.title, ...r.steps], constraints).filter((f) => f.level === 'violation');
-  const violations = [...nameFindings, ...stepFindings].filter((f) => f.level === 'violation');
+  const { violations, uncertain } = checkRecipe(r, constraints);
   if (violations.length) {
     return { recipe: null, rejectedFor: [...new Set(violations.map(describe))] };
   }
-  const uncertain = nameFindings.filter((f) => f.level === 'uncertain');
 
   // Grounding (ADR-035): the server, not the model, decides which ingredients come from the
   // user's inventory and which expiring items a recipe uses.
