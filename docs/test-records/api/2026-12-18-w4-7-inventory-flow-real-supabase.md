@@ -39,4 +39,16 @@ Account B's rows in Supabase: `薯片`, category snacks, **barcode `818003030586
 
 Fix (ADR-031, `apps/mobile/src/lib/barcode.ts`, `app/scan/barcode.tsx`): the scanner now looks up a code only after the same check-digit-valid code is decoded in 2 frames within 1.5 s; "Scan again" clears earlier reads. Unit tests `src/lib/barcode.test.ts` replay the misread (mobile 13/13 tests, typecheck clean).
 
-Phone retest after the fix: **NOT RUN** yet. The wrongly coded `薯片` row stays in account B as evidence; the tester can delete it in the app.
+## Phone retest of check 2 (commit `38da2f7`, same phone, account B)
+
+Run about 23:27 Asia/Bangkok (16:27 UTC). Steps: tester deleted the wrongly coded `薯片` row, scanned the same bag (not found, manual entry, saved), then scanned it again.
+
+| Check | Expected | Result |
+|---|---|---|
+| 2 Scan → manual save → rescan | Second scan opens the form filled from the saved item | **PASS** — tester-reported ("it opened the form directly"), no screenshot |
+
+Database check after the retest (account B, read over Supabase with RLS, 16:28 UTC): the old `818003030586` row is gone; `薯片` · snacks · barcode **`8858223030586`** · created 16:27:28 UTC. This confirms the barcode was decoded correctly this time; the "opened the form" outcome itself rests on the tester's report.
+
+## Verdict
+
+Real Supabase flow 41/41 PASS; phone checks 3/3 PASS after one defect (single-frame barcode misread) was found and fixed.

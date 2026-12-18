@@ -24,8 +24,8 @@
 
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
 - 已完成：条码三级查询（ADR-029）、FoodKeeper 官方数据（ADR-030）、业务流程脚本 `npm run e2e:inventory`（内存库 + 实时 OFF 41/41）。
-- 2026-12-18 实测：真实 Supabase 上 `e2e:inventory` 41/41 通过；真机手动添加、储存参考通过；扫码后再扫失败（首次扫码误读成另一个合法条码），已加两帧确认修复（ADR-031），等你真机复测（[记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md)）。
-- 之后：根据真实结果修复问题，再把 WP3/WP4 的 `[~]` 项改为 `[x]`。
+- 2026-12-18 实测：真实 Supabase 上 `e2e:inventory` 41/41 通过；真机手动添加、储存参考通过（截图）；扫码首次误读 → 再扫失败，加两帧确认修复（ADR-031）后复测通过（测试者口头确认 + 数据库核对条码正确）。[记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md)
+- 剩余：饮食档案设置页真机检查、注册+邮箱确认 NOT RUN；下一阶段 WP5（相机识别）与 WP6（通知联动）。
 
 
 1. ~~你：用 Expo Go 在手机上完成 PoC-1、PoC-3、PoC-5~~ 已完成 2026-12-18，[真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md)。
@@ -72,10 +72,10 @@
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 库存 CRUD、存储区、数量、consumed/discarded（F2） | [~] 自动测试 + 流程脚本 41/41（内存库）通过；真实 Supabase 41/41 通过；真机手动添加通过（截图） | [单元记录 W4–7](docs/test-records/unit/2026-12-18-w4-7-unit-and-api.md)、[流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
-| 紧急程度分组与排序看板（F3） | [~] 过期/当天/+3/+4 分组、排序、计数、存储区筛选、食用/丢弃移出看板均已在流程脚本中通过；真实 Supabase 通过；真机 Expiring Soon/Fresh 分组显示正确（截图） | [流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
-| 条码扫描 + 自己的历史 → 缓存 → Open Food Facts（F2，ADR-029） | [~] 实时 OFF 通过（7 个真实条码；泰国条码 OFF 仅收录 1/6）；未收录 → 手动录入 → 再扫命中自己的记录；真实 Supabase 通过；真机 2026-12-18 首次扫码误读 → 再扫失败，已修复（ADR-031），复测 NOT RUN | [流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
-| USDA 基准数据导入与建议接口（F3，ADR-030） | [x] 2026-12-18 导入 USDA FSIS FoodKeeper v128 官方数据（661 产品，SHA-256 与原文件提取结果一致），按名称匹配、取较短天数，无匹配退回标注“非 FoodKeeper”的类别估计；App 内显示 NOT RUN（真机） | [数据来源与校验](docs/reference-data/foodkeeper/README.md)、[单元记录 W4–7](docs/test-records/unit/2026-12-18-w4-7-unit-and-api.md) |
+| 库存 CRUD、存储区、数量、consumed/discarded（F2） | [x] 2026-12-18 自动测试 + 流程脚本 41/41（内存库）通过；真实 Supabase 41/41 通过；真机手动添加通过（截图） | [单元记录 W4–7](docs/test-records/unit/2026-12-18-w4-7-unit-and-api.md)、[流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
+| 紧急程度分组与排序看板（F3） | [x] 2026-12-18 过期/当天/+3/+4 分组、排序、计数、存储区筛选、食用/丢弃移出看板均已在流程脚本中通过；真实 Supabase 通过；真机 Expiring Soon/Fresh 分组显示正确（截图） | [流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
+| 条码扫描 + 自己的历史 → 缓存 → Open Food Facts（F2，ADR-029） | [x] 2026-12-18 实时 OFF 通过（7 个真实条码；泰国条码 OFF 仅收录 1/6）；未收录 → 手动录入 → 再扫命中自己的记录；真实 Supabase 通过；真机 2026-12-18 首次扫码误读 → 再扫失败，两帧确认修复（ADR-031）后真机复测通过（口头确认，数据库核对条码 8858223030586） | [流程冒烟（内存库 + 实时 OFF）](docs/test-records/api/2026-12-18-w4-7-inventory-flow-memory-live-off.md)、[真实 Supabase + 真机记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md) |
+| USDA 基准数据导入与建议接口（F3，ADR-030） | [x] 2026-12-18 导入 USDA FSIS FoodKeeper v128 官方数据（661 产品，SHA-256 与原文件提取结果一致），按名称匹配、取较短天数，无匹配退回标注“非 FoodKeeper”的类别估计；真机 App 内建议通过（Greek yogurt → 7–14 天，填 7 天后，截图） | [数据来源与校验](docs/reference-data/foodkeeper/README.md)、[单元记录 W4–7](docs/test-records/unit/2026-12-18-w4-7-unit-and-api.md) |
 
 ## WP5 相机与 AI 识别（W8–W9，2027-01-19 — 2027-02-01）　验收：第 9 页 Track 1
 
