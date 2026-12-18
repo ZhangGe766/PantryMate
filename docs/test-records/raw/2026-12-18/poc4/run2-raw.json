@@ -1,0 +1,135 @@
+{
+  "summary": {
+    "date": "2026-12-18T13:39:06.549Z",
+    "model": "gemini-3.6-flash",
+    "today": "2026-12-18",
+    "recognition": {
+      "calls": 0,
+      "meanMs": null,
+      "p95Ms": null,
+      "maxMs": null
+    },
+    "recipes": {
+      "calls": 5,
+      "meanMs": 15008,
+      "p95Ms": 15014,
+      "maxMs": 15014
+    },
+    "geminiCalls": 5,
+    "usable": 0,
+    "strictValid": 0,
+    "fallback": "handled: 502 The AI service returned an unusable answer. Please retry or enter items manually."
+  },
+  "logs": [
+    {
+      "ts": "2026-12-18T13:38:06.510Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "latencyMs": 15005,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T13:38:21.519Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "latencyMs": 15009,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T13:38:36.530Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "latencyMs": 15010,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T13:38:51.544Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "latencyMs": 15014,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T13:39:06.549Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "latencyMs": 15004,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T13:39:06.549Z",
+      "kind": "recipes",
+      "provider": "mock",
+      "model": "broken",
+      "latencyMs": 0,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "invalid_json"
+    }
+  ],
+  "results": [
+    {
+      "kind": "recipes",
+      "run": 0,
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 1,
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 2,
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 3,
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 4,
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually."
+    }
+  ]
+}

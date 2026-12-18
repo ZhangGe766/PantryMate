@@ -1,0 +1,97 @@
+
+ RUN  v5.1.2 /home/user/pantrymate/apps/api
+      Coverage enabled with v8
+
+ ✓ test/api.barcode.test.ts > barcode lookup (F2, ADR-010) > queries OFF once, then serves from cache 84ms
+ ✓ test/api.barcode.test.ts > barcode lookup (F2, ADR-010) > not found keeps the barcode for manual entry 6ms
+ ✓ test/api.barcode.test.ts > barcode lookup (F2, ADR-010) > product without a name counts as not found 5ms
+ ✓ test/api.inventory.test.ts > auth boundary > health is public 33ms
+ ✓ test/api.inventory.test.ts > auth boundary > 401 for header undefined 5ms
+ ✓ test/api.inventory.test.ts > auth boundary > 401 for header Bearer 2ms
+ ✓ test/api.inventory.test.ts > auth boundary > 401 for header Bearer nope 3ms
+ ✓ test/api.inventory.test.ts > auth boundary > 401 for header Basic dev.user_a 3ms
+ ✓ test/api.inventory.test.ts > auth boundary > 404 for unknown route 3ms
+ ✓ test/api.barcode.test.ts > barcode lookup (F2, ADR-010) > upstream failure → 502 with barcode retained 10ms
+ ✓ test/api.barcode.test.ts > barcode lookup (F2, ADR-010) > rejects invalid barcodes (400) 7ms
+ ✓ test/api.inventory.test.ts > profile (F1) > returns defaults, then saves valid updates and rejects invalid ones 78ms
+ ✓ test/api.inventory.test.ts > inventory CRUD + dashboard (F2, F3) > creates, lists with urgency, edits, consumes, deletes 53ms
+ ✓ test/api.inventory.test.ts > inventory CRUD + dashboard (F2, F3) > respects the user time zone for "today" 10ms
+ ✓ test/api.inventory.test.ts > inventory CRUD + dashboard (F2, F3) > validates input (400) 23ms
+ ✓ test/api.inventory.test.ts > inventory CRUD + dashboard (F2, F3) > isolates users from each other 14ms
+ ✓ test/api.inventory.test.ts > inventory CRUD + dashboard (F2, F3) > suggests an editable reference expiry date 12ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > compresses the photo and returns candidates that require confirmation 191ms
+ ✓ test/urgency.test.ts > urgency (F3) > 2026-12-17 → expired 4ms
+ ✓ test/urgency.test.ts > urgency (F3) > 2026-12-18 → expiring_soon 0ms
+ ✓ test/urgency.test.ts > urgency (F3) > 2026-12-21 → expiring_soon 0ms
+ ✓ test/urgency.test.ts > urgency (F3) > 2026-12-22 → fresh 0ms
+ ✓ test/urgency.test.ts > urgency (F3) > missing or invalid date → no_date 0ms
+ ✓ test/urgency.test.ts > urgency (F3) > uses the user local date, not UTC 20ms
+ ✓ test/urgency.test.ts > urgency (F3) > date helpers 2ms
+ ✓ test/urgency.test.ts > urgency (F3) > sorts nearest expiry first, undated last 2ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > repairs unknown categories leniently and records strict-invalid output 113ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > retries once on malformed JSON, then succeeds 105ms
+ ✓ test/dietRules.test.ts > diet/allergy rule check (F6, ADR-009) > flags clear violations 5ms
+ ✓ test/dietRules.test.ts > diet/allergy rule check (F6, ADR-009) > does not confuse similar words 2ms
+ ✓ test/dietRules.test.ts > diet/allergy rule check (F6, ADR-009) > free-from wording only clears its own constraint 0ms
+ ✓ test/dietRules.test.ts > diet/allergy rule check (F6, ADR-009) > marks uncertain ingredients for user verification 2ms
+ ✓ test/dietRules.test.ts > diet/allergy rule check (F6, ADR-009) > no constraints → no findings 0ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > empty result is a valid answer (UI offers manual entry) 111ms
+ ✓ test/misc.test.ts > config > defaults to mock AI + dev auth 6ms
+ ✓ test/misc.test.ts > config > refuses unsafe combinations 2ms
+ ✓ test/misc.test.ts > helpers > extractJson strips code fences 1ms
+ ✓ test/misc.test.ts > helpers > sameIngredient tolerates plural/case 0ms
+ ✓ test/misc.test.ts > helpers > prompt marks today-expiring items and lists "none" without constraints 1ms
+ ✓ test/misc.test.ts > persistence + logging > MemoryRepository persists to a JSON file 2ms
+ ✓ test/misc.test.ts > persistence + logging > fileAiLogger appends JSON lines 3ms
+ ✓ test/misc.test.ts > persistence + logging > mock provider output is labelled and parseable 1ms
+ ✓ test/shelfLife.test.ts > shelf-life reference (F3, ADR-011) > depends on category and storage zone 3ms
+ ✓ test/shelfLife.test.ts > shelf-life reference (F3, ADR-011) > returns null where no reference exists (user must enter date) 0ms
+ ✓ test/shelfLife.test.ts > shelf-life reference (F3, ADR-011) > is labelled as an unverified reference, not a safety guarantee 0ms
+ ✓ test/barcode.test.ts > barcode helpers (F2) > validates GS1 check digits 2ms
+ ✓ test/barcode.test.ts > barcode helpers (F2) > maps Open Food Facts category tags 1ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > degrades gracefully: invalid twice → 502, provider error → 502, timeout → 504 1364ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > rejects missing, non-image and corrupt uploads 14ms
+ ✓ test/api.ai.test.ts > AI recognition (F5) > rate limits AI endpoints (429) 34ms
+ ✓ test/api.ai.test.ts > AI recipes (F6) > puts expiring items first in the prompt, excludes expired items, grounds to inventory 23ms
+ ✓ test/api.ai.test.ts > AI recipes (F6) > removes recipes that violate allergies/diet and flags uncertain ones 21ms
+ ✓ test/api.ai.test.ts > AI recipes (F6) > accepts confirmed photo ingredients without inventory 5ms
+ ✓ test/api.ai.test.ts > AI recipes (F6) > validates requests and handles all-expired selections 24ms
+ ✓ test/api.ai.test.ts > AI recipes (F6) > saves, lists and removes favourites 38ms
+
+ Test Files  8 passed (8)
+      Tests  55 passed (55)
+   Start at  11:38:07
+   Duration  2.87s (tests 57%, import 35%, transform 5%, worker 4%)
+
+ % Coverage report from v8
+------------------|---------|----------|---------|---------|-------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------|---------|----------|---------|---------|-------------------
+All files         |   97.51 |    89.91 |   97.22 |   98.25 |                   
+ src              |     100 |       80 |     100 |     100 |                   
+  app.ts          |     100 |    68.75 |     100 |     100 | 31-37,48-55       
+ src/ai           |     100 |       50 |     100 |     100 |                   
+  mockProvider.ts |     100 |       50 |     100 |     100 | 25                
+ src/auth         |   88.88 |    91.66 |     100 |   93.75 |                   
+  index.ts        |   88.88 |    91.66 |     100 |   93.75 | 48                
+ src/domain       |     100 |    97.43 |     100 |     100 |                   
+  urgency.ts      |     100 |    96.55 |     100 |     100 | 36                
+ src/lib          |   80.64 |    76.47 |     100 |   78.57 |                   
+  aiLog.ts        |   85.71 |      100 |     100 |   83.33 | 34                
+  errors.ts       |   77.27 |    73.33 |     100 |   76.19 | 35-37,43-44       
+ src/routes       |   98.36 |    92.85 |      95 |     100 |                   
+  index.ts        |   98.36 |    92.85 |      95 |     100 | 46                
+ src/services     |   98.19 |    89.71 |   95.16 |   99.47 |                   
+  aiCall.ts       |   97.36 |    88.23 |     100 |     100 | 40,46             
+  barcode.ts      |   97.36 |    96.29 |   83.33 |     100 | 82                
+  inventory.ts    |   96.07 |       92 |   88.88 |   97.72 | 32                
+  recipes.ts      |     100 |    89.65 |     100 |     100 | 31,119            
+  recognition.ts  |     100 |    66.66 |     100 |     100 | 63                
+------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.51% ( 511/524 )
+Branches     : 89.91% ( 214/238 )
+Functions    : 97.22% ( 140/144 )
+Lines        : 98.25% ( 450/458 )
+================================================================================

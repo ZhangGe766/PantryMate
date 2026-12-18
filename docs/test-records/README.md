@@ -2,7 +2,7 @@
 
 所有记录必须来自真实运行，未运行标记 `NOT RUN`，失败结果不得删除。
 
-文件名：`<类别>/YYYY-MM-DD-<主题>.md`
+文件名：`<类别>/YYYY-MM-DD-<主题>.md`（类别：poc, unit, api, build, e2e, notifications, ai-benchmark, usability；原始输出放 `raw/<日期>/`）
 
 ## 模板
 

@@ -1,0 +1,1478 @@
+{
+  "summary": {
+    "date": "2026-12-18T13:51:01.779Z",
+    "model": "gemini-3.5-flash-lite",
+    "today": "2026-12-18",
+    "recognition": {
+      "calls": 6,
+      "meanMs": 4251,
+      "p95Ms": 6192,
+      "maxMs": 6192
+    },
+    "recipes": {
+      "calls": 5,
+      "meanMs": 5782,
+      "p95Ms": 9112,
+      "maxMs": 9112
+    },
+    "geminiCalls": 11,
+    "usable": 11,
+    "strictValid": 11,
+    "fallback": "handled: 502 The AI service returned an unusable answer. Please retry or enter items manually."
+  },
+  "logs": [
+    {
+      "ts": "2026-12-18T13:50:10.631Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3546,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 4
+    },
+    {
+      "ts": "2026-12-18T13:50:13.999Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3265,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:50:18.358Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4330,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:50:23.242Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4860,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 15
+    },
+    {
+      "ts": "2026-12-18T13:50:29.484Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6192,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:50:32.846Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3312,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:50:41.971Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9112,
+      "attempts": 2,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T13:50:48.385Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6410,
+      "attempts": 2,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T13:50:52.043Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3657,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T13:50:57.070Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5026,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T13:51:01.778Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4706,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T13:51:01.779Z",
+      "kind": "recipes",
+      "provider": "mock",
+      "model": "broken",
+      "latencyMs": 0,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "invalid_json"
+    }
+  ],
+  "results": [
+    {
+      "kind": "recognition",
+      "file": "p01.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "egg",
+          "category": "eggs",
+          "confidence": 0.99
+        },
+        {
+          "name": "parsley",
+          "category": "vegetables",
+          "confidence": 0.98
+        },
+        {
+          "name": "salt",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "peppercorn",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        }
+      ],
+      "latencyMs": 3546,
+      "strictValid": true,
+      "imageBytes": 179910
+    },
+    {
+      "kind": "recognition",
+      "file": "p02.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "carrot",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 3265,
+      "strictValid": true,
+      "imageBytes": 208621
+    },
+    {
+      "kind": "recognition",
+      "file": "p03.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "apple",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 4330,
+      "strictValid": true,
+      "imageBytes": 111577
+    },
+    {
+      "kind": "recognition",
+      "file": "p04.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "pickle",
+          "category": "canned_jarred",
+          "confidence": 0.95
+        },
+        {
+          "name": "salsa",
+          "category": "canned_jarred",
+          "confidence": 0.95
+        },
+        {
+          "name": "hot sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "barbecue sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "soy sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mustard",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mayonnaise",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "ketchup",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "ranch dressing",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "milk",
+          "category": "dairy",
+          "confidence": 0.95
+        },
+        {
+          "name": "coffee creamer",
+          "category": "dairy",
+          "confidence": 0.95
+        },
+        {
+          "name": "yogurt",
+          "category": "dairy",
+          "confidence": 0.95
+        },
+        {
+          "name": "eggs",
+          "category": "eggs",
+          "confidence": 0.95
+        },
+        {
+          "name": "juice",
+          "category": "beverages",
+          "confidence": 0.9
+        },
+        {
+          "name": "iced tea",
+          "category": "beverages",
+          "confidence": 0.9
+        }
+      ],
+      "latencyMs": 4860,
+      "strictValid": true,
+      "imageBytes": 148445
+    },
+    {
+      "kind": "recognition",
+      "file": "p05.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "banana",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 6192,
+      "strictValid": true,
+      "imageBytes": 102532
+    },
+    {
+      "kind": "recognition",
+      "file": "p06.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "garlic",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 3312,
+      "strictValid": true,
+      "imageBytes": 83944
+    },
+    {
+      "kind": "recipes",
+      "run": 0,
+      "ok": true,
+      "count": 3,
+      "rejected": [],
+      "latencyMs": 9112,
+      "strictValid": true,
+      "recipes": [
+        {
+          "title": "Spinach and Tomato Scrambled Eggs",
+          "rationale": "Uses your expiring spinach and tomatoes.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "tomato",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "spinach",
+            "tomato"
+          ],
+          "usesExpiring": [
+            "spinach",
+            "tomato"
+          ],
+          "missingIngredients": [
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "butter",
+              "substitute": "oil"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and roughly chop the spinach.",
+            "Crack the eggs into a bowl and whisk them.",
+            "Heat butter in a pan over medium heat.",
+            "Add the tomato and spinach, cooking until soft.",
+            "Pour in the eggs and stir gently until scrambled and set."
+          ],
+          "id": "b01baba9-856e-4acf-978a-7828287bb3d2",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Creamy Tomato Spinach Soup",
+          "rationale": "Uses your expiring tomatoes.",
+          "estimatedMinutes": 20,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "3",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "2 handfuls",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "0.5 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "flour",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "flour"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "flour",
+              "substitute": "cornstarch"
+            }
+          ],
+          "steps": [
+            "Chop the tomatoes and cook them in a pot until tender.",
+            "Blend the cooked tomatoes until smooth.",
+            "Return the tomato mixture to the pot and stir in the milk and flour.",
+            "Add the spinach and simmer until wilted and thickened."
+          ],
+          "id": "8a1b969c-8442-4fc7-a060-d681fd349ce8",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spinach Omelette with Milk",
+          "rationale": "Uses your expiring spinach.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "salt",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "spinach"
+          ],
+          "missingIngredients": [
+            "salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "salt",
+              "substitute": "soy sauce"
+            }
+          ],
+          "steps": [
+            "Whisk the eggs, milk, and salt together in a bowl.",
+            "Chop the spinach finely.",
+            "Pour the egg mixture into a heated greased pan.",
+            "Add the spinach on top and fold the omelette when the edges are set."
+          ],
+          "id": "073fdca3-cc6f-4beb-ae05-f226de714b2f",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "kind": "recipes",
+      "run": 1,
+      "ok": true,
+      "count": 3,
+      "rejected": [],
+      "latencyMs": 6410,
+      "strictValid": true,
+      "recipes": [
+        {
+          "title": "Tomato and Spinach Scrambled Eggs",
+          "rationale": "Uses your expiring tomato and spinach alongside eggs and milk.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "1 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "egg",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "butter",
+              "quantity": "1 teaspoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "egg",
+            "milk"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "butter",
+              "substitute": "oil"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and roughly tear the spinach.",
+            "Whisk the eggs and milk together in a bowl.",
+            "Melt the butter in a pan over medium heat.",
+            "Add the tomato and spinach, cooking until the spinach is wilted.",
+            "Pour in the egg mixture and stir gently until scrambled and fully cooked."
+          ],
+          "id": "77765484-e99c-4ba9-9170-ec39abe40e74",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spinach and Tomato Omelette",
+          "rationale": "Uses your expiring spinach and tomato for a quick meal.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "tomato",
+              "quantity": "half",
+              "fromInventory": true
+            },
+            {
+              "name": "oil",
+              "quantity": "1 tsp",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "spinach",
+            "tomato"
+          ],
+          "usesExpiring": [
+            "spinach",
+            "tomato"
+          ],
+          "missingIngredients": [
+            "oil"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "oil",
+              "substitute": "butter"
+            }
+          ],
+          "steps": [
+            "Beat the eggs in a small bowl.",
+            "Heat oil in a pan over medium heat.",
+            "Add chopped tomatoes and spinach to the pan until softened.",
+            "Pour the beaten eggs over the vegetables.",
+            "Cook until the edges set, then fold in half and serve."
+          ],
+          "id": "47b03ce9-6096-48b8-9e38-3760aa312617",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Creamy Tomato Spinach Milk Soup",
+          "rationale": "Uses your expiring tomato and spinach with milk as a base.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "flour",
+              "quantity": "1 tbsp",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "flour"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "flour",
+              "substitute": "cornstarch"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and place it in a small pot to cook down.",
+            "Stir in the flour to thicken the tomato base slightly.",
+            "Pour in the milk slowly while stirring.",
+            "Add the spinach and simmer until wilted and warm."
+          ],
+          "id": "915d70f8-a2d7-4b5b-981c-be94aeb223f6",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "kind": "recipes",
+      "run": 2,
+      "ok": true,
+      "count": 3,
+      "rejected": [],
+      "latencyMs": 3657,
+      "strictValid": true,
+      "recipes": [
+        {
+          "title": "Tomato and Spinach Scrambled Eggs",
+          "rationale": "Uses your expiring tomatoes and spinach.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "tomato",
+              "quantity": "1 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "tomato",
+            "spinach"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "butter",
+              "substitute": "oil"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and spinach.",
+            "Crack the eggs into a bowl and whisk them well.",
+            "Melt the butter in a pan over medium heat.",
+            "Add the tomato and spinach to the pan and cook for two minutes.",
+            "Pour in the eggs, stir continuously until cooked, and serve."
+          ],
+          "id": "d29b473c-50ec-452c-a42b-12aabab781ee",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Simple Spinach Omelette",
+          "rationale": "Uses your expiring spinach.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "salt",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "spinach"
+          ],
+          "missingIngredients": [
+            "salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "salt",
+              "substitute": "soy sauce"
+            }
+          ],
+          "steps": [
+            "Whisk the eggs, milk, and salt together in a bowl.",
+            "Heat a pan over medium heat with a little oil or butter.",
+            "Add the spinach to the pan until it wilts.",
+            "Pour the egg mixture over the spinach and cook until the edges are set.",
+            "Fold the omelette in half and slide it onto a plate."
+          ],
+          "id": "5b6d732e-6e4c-407c-8386-457db470d726",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Tomato Milk Broth with Egg",
+          "rationale": "Uses your expiring tomatoes.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1/2 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "egg",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "water",
+              "quantity": "1 cup",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "milk",
+            "egg"
+          ],
+          "usesExpiring": [
+            "tomato"
+          ],
+          "missingIngredients": [
+            "water"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "water",
+              "substitute": "vegetable broth"
+            }
+          ],
+          "steps": [
+            "Chop the tomatoes into small pieces.",
+            "Boil the water and tomatoes in a pot until the tomatoes soften.",
+            "Stir in the milk and bring to a gentle simmer.",
+            "Crack the egg directly into the liquid without stirring immediately.",
+            "Simmer until the egg is cooked to your liking and serve."
+          ],
+          "id": "69b3e74c-c03c-4ce9-ab75-a7f086e65cb2",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            },
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "kind": "recipes",
+      "run": 3,
+      "ok": true,
+      "count": 3,
+      "rejected": [],
+      "latencyMs": 5026,
+      "strictValid": true,
+      "recipes": [
+        {
+          "title": "Tomato and Spinach Scrambled Eggs",
+          "rationale": "Uses your expiring tomato and spinach with fresh eggs.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "tomato",
+              "quantity": "1 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "tomato",
+            "spinach"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "butter",
+              "substitute": "vegetable oil"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and roughly tear the spinach.",
+            "Crack the eggs into a bowl and whisk them briefly.",
+            "Melt butter in a pan over medium heat.",
+            "Add tomatoes and spinach to the pan until softened.",
+            "Pour in the eggs and stir gently until cooked through."
+          ],
+          "id": "7a764ae1-6d65-4b87-8de2-63b4c0651321",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Tomato and Spinach Soup",
+          "rationale": "Uses your expiring tomato and spinach with milk.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "2 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "half cup",
+              "fromInventory": true
+            },
+            {
+              "name": "vegetable broth",
+              "quantity": "1 cup",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "vegetable broth"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "vegetable broth",
+              "substitute": "water and bouillon cube"
+            }
+          ],
+          "steps": [
+            "Chop the tomatoes into small pieces.",
+            "Place tomatoes and vegetable broth in a pot and simmer until soft.",
+            "Stir in the spinach and milk.",
+            "Remove from heat and serve warm."
+          ],
+          "id": "438e9f2a-353c-4d8b-a4ec-7f79a303e82a",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Simple Spinach Omelette",
+          "rationale": "Uses your expiring spinach and milk for a quick meal.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "salt",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "spinach"
+          ],
+          "missingIngredients": [
+            "salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "salt",
+              "substitute": "soy sauce"
+            }
+          ],
+          "steps": [
+            "Whisk the eggs with milk and a pinch of salt.",
+            "Heat a small pan and add the spinach until it wilts.",
+            "Pour the egg mixture over the spinach.",
+            "Cook until the edges are set, then fold in half."
+          ],
+          "id": "9815c3cc-c34a-42dd-b442-0e8c294d3b01",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "kind": "recipes",
+      "run": 4,
+      "ok": true,
+      "count": 3,
+      "rejected": [],
+      "latencyMs": 4706,
+      "strictValid": true,
+      "recipes": [
+        {
+          "title": "Tomato and Spinach Scrambled Eggs",
+          "rationale": "Uses your expiring tomatoes and spinach.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "1 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "egg"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "butter",
+              "substitute": "oil"
+            }
+          ],
+          "steps": [
+            "Chop the tomato and spinach.",
+            "Crack the eggs into a bowl and whisk them.",
+            "Melt butter in a pan over medium heat.",
+            "Add the tomato and spinach to the pan and cook for 2 minutes.",
+            "Pour in the eggs and stir gently until scrambled and fully cooked."
+          ],
+          "id": "99c8a62b-f3ef-4fc3-b9ca-bd0677878416",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Creamy Spinach and Tomato Omelet",
+          "rationale": "Uses your expiring tomatoes and spinach along with milk.",
+          "estimatedMinutes": 12,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "egg",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "2 tablespoons",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "1 handful",
+              "fromInventory": true
+            },
+            {
+              "name": "tomato",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "salt",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "egg",
+            "milk",
+            "spinach",
+            "tomato"
+          ],
+          "usesExpiring": [
+            "spinach",
+            "tomato"
+          ],
+          "missingIngredients": [
+            "salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "salt",
+              "substitute": "soy sauce"
+            }
+          ],
+          "steps": [
+            "Whisk the eggs, milk, and salt together in a bowl.",
+            "Dice the tomato and chop the spinach.",
+            "Pour the egg mixture into a hot greased pan.",
+            "Add the spinach and tomato on top of the eggs.",
+            "Fold the omelet in half once the bottom is set and cook until done."
+          ],
+          "id": "4854fd72-7df4-4e70-8226-acd9beb56cb9",
+          "inventoryMatches": [
+            {
+              "name": "egg",
+              "itemId": "6df2a792-00ff-4944-990c-a4721f465aa5"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Simple Tomato Spinach Soup",
+          "rationale": "Uses your expiring tomatoes and spinach for a warm dish.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "tomato",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "spinach",
+              "quantity": "2 handfuls",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1/4 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "vegetable broth",
+              "quantity": "1 cup",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "tomato",
+            "spinach",
+            "milk"
+          ],
+          "usesExpiring": [
+            "tomato",
+            "spinach"
+          ],
+          "missingIngredients": [
+            "vegetable broth"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "vegetable broth",
+              "substitute": "water with bouillon cube"
+            }
+          ],
+          "steps": [
+            "Chop the tomatoes and spinach.",
+            "Bring the vegetable broth to a simmer in a small pot.",
+            "Add the tomatoes and cook until soft.",
+            "Stir in the spinach until wilted.",
+            "Remove from heat, stir in the milk, and serve."
+          ],
+          "id": "56c39042-edda-4123-9222-12b81dffe344",
+          "inventoryMatches": [
+            {
+              "name": "tomato",
+              "itemId": "72730408-aee8-4998-bbbc-a38458387c23"
+            },
+            {
+              "name": "spinach",
+              "itemId": "11f2d294-97ef-4eb9-bce8-5a45351d6a2a"
+            },
+            {
+              "name": "milk",
+              "itemId": "5ca29f86-a345-4e50-a8b7-6f458d3089c2"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    }
+  ]
+}

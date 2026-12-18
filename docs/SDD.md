@@ -58,10 +58,20 @@
 | ADR-012 | 紧急程度阈值：Expiring Soon = 距到期 ≤ 3 天 | 提案定义 | Accepted |
 | ADR-013 | 通知 ID 存储在设备本地（按 item id 映射），由客户端负责调度/重排/取消 | 本地通知只存在于设备上 | Proposed（PoC-5 后确认） |
 | ADR-014 | 紧急程度在后端计算并返回，同时客户端可按本地日期重算显示 | 一致的排序与测试；避免时区偏差 | Proposed |
-| ADR-015 | 仓库采用单仓库（monorepo）：`apps/mobile`、`apps/api`、`supabase/` | 单人开发便于同步类型与文档 | Proposed |
-| ADR-016 | 移动端与后端共享 Zod schema（`packages/shared`） | 端到端类型安全 | Proposed |
+| ADR-015 | 仓库采用单仓库（monorepo）：`apps/mobile`、`apps/api`、`supabase/`，两个应用各自独立 `package.json`（不用 npm workspaces） | 单人开发便于同步文档；独立依赖让 EAS 构建和 Render 部署互不影响 | Accepted（2026-12-18） |
+| ADR-016 | ~~共享 Zod schema 包 `packages/shared`~~ → 移动端在 `src/lib/types.ts` 手写镜像类型，以 `docs/API_SPEC.md` 为契约 | 共享包需要 workspace 与 Metro 配置，增加复杂度；类型数量少，手工同步成本低 | Rejected（2026-12-18），由本条说明替代 |
+| ADR-017 | 认证做成可插拔 `AuthVerifier` 接口；在安全负责人交付 Supabase JWT 校验前，仅开发环境使用 `dev.<userId>` 令牌，生产环境拒绝启动 | 账号与数据访问安全由专业人员独立交付；业务模块可先开发和测试 | Accepted |
+| ADR-018 | AI 通过 `AiProvider` 接口调用；无密钥时使用 `MockProvider`，所有响应带 `source:"mock"`，App 显示 “Demo AI data” 横幅 | 外部依赖未就绪时推进独立模块，同时避免模拟数据被误当成真实结果 | Accepted |
+| ADR-019 | AI 输出分两级校验：严格 schema（用于统计有效率）与宽松 schema（未知类别映射为 other，用于可用结果）；每次调用写入 JSONL 日志（含失败） | 评估时分别报告“原始有效率”和“校验后可用率”，不丢弃失败 | Accepted |
+| ADR-020 | 数据访问经 `Repository` 接口；开发使用内存实现（可选 JSON 文件持久化），Supabase 实现待安全交付后接入 | 解耦业务与存储；单元测试无需数据库 | Accepted |
+| ADR-021 | 到期日为纯日历日期；“今天”按用户资料中的 IANA 时区计算（App 登录时同步设备时区） | 避免 UTC 与本地日期差一天的问题 | Accepted |
+| ADR-022 | 饮食/过敏规则检查采用关键词表，分 violation（删除）与 uncertain（标记需核实）两级 | 可解释、可测试；明确其局限，不作安全保证 | Accepted |
+| ADR-023 | 表单 UI 使用 NativeWind（Tailwind 3.4）样式；日期输入用 YYYY-MM-DD 文本框 + 快捷按钮，不引入额外日期选择器依赖 | 保持依赖最少、Expo Go 可直接运行 | Accepted |
+| ADR-024 | 默认 Gemini 模型改为 `gemini-3.5-flash-lite`（仍可用 `GEMINI_MODEL` 配置；可选 `GEMINI_THINKING_LEVEL`） | 2026-12-18 PoC-4：`gemini-3.6-flash`/`3.5-flash`/`flash-latest` 高负载（503 或 >90 s 无响应），flash-lite 简单请求 1–2 s，11/11 调用合法且 < 10 s。见 [PoC-4 记录](test-records/poc/2026-12-18-poc-4-gemini.md) | Accepted（2026-12-18）；正式 AI 评估时再比较 flash 与 flash-lite 的准确率 |
+| ADR-025 | 发给模型的 JSON schema 去掉长度/数量/数值范围约束（`toModelSchema`），完整 Zod schema 仍在服务器端校验 | 完整食谱 schema 被 flash-lite 以 “too many states” 拒绝（400）；约束仍由 Zod 保证，ADR-008/019 不变 | Accepted（2026-12-18） |
+| ADR-026 | Android 通知频道创建失败时回退到默认频道，不阻塞提醒调度 | Expo Go（SDK 58，HONOR Android 15）中 `setNotificationChannelAsync` 抛出原生空指针；专用频道待 EAS dev build 复核 | Accepted（2026-12-18） |
 
-## 4. 数据模型（Proposed）
+## 4. 数据模型（实现见 `apps/api/src/repo/types.ts`，草稿 SQL 见 `supabase/migrations/0001_business_tables.sql`）
 
 | 表 | 主要字段 | 说明 |
 |---|---|---|
@@ -74,7 +84,7 @@
 
 Storage bucket：`ingredient-photos/{user_id}/{uuid}.jpg`（私有）。
 
-## 5. REST API（Proposed）
+## 5. REST API（已实现，完整契约见 `docs/API_SPEC.md`；下表为初稿，以 API_SPEC 为准）
 
 所有接口前缀 `/api/v1`，除 `/health` 外均需 `Authorization: Bearer <Supabase JWT>`。
 
@@ -137,3 +147,5 @@ RecipeResponse = { recipes: Recipe[] }
 | 版本 | 日期 | 修改 |
 |---|---|---|
 | 0.1 | 2026-12-18 | 依据 Proposal v0.3.0 初次整理；ADR-001–012 已定，ADR-013–016 待确认 |
+| 0.2 | 2026-12-18 | ADR-015 接受、ADR-016 否决；新增 ADR-017–023；数据模型与 API 指向实际实现 |
+| 0.3 | 2026-12-18 | 真机 PoC 与 PoC-4 后新增 ADR-024–026 |

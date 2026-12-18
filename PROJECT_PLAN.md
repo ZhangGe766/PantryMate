@@ -6,31 +6,39 @@
 
 > 规则：只有附带真实证据（提交哈希或 `docs/test-records/` 中的记录）的任务才能标记为 `[x]`。
 
-## 当前状态快照（2026-12-18）
+## 验收标准（2026-12-18 起）
 
-- GitHub 仓库 `ZhangGe766/PantryMate` 在本次提交前为空：尚无代码、无 PoC 记录。
-- 按计划，第 1–3 周应完成 PoC-1 至 PoC-5，截止 2026-12-21；SRS/SDD 截止 2026-12-28。
-- 仓库中没有 PoC 证据。若已在本地完成部分 PoC，请提交代码与记录后更新下表。
+项目说明更新：任务以答辩幻灯片 `PantryMate_Proposal_Defense.pptx` **第 9 页**为准。文件中的第 9 张幻灯片是 “08 · Evaluation Plan（页码 09/11）”，即四轨评估指标，与提案 §3.9 一致；因此本计划在每个工作包标题后注明对应的验收轨道（Track 1–4）。
+如你指的是标题编号为 “09 · Schedule & Limits” 的那一页（文件第 10 张），请告诉我，我再调整。
+另：第 8 页（PoC 计划）的门禁规则——五项 PoC 必须在真机通过后才开始第 4 周功能开发——继续适用。
+
+## 当前状态快照（2026-12-18，第 3 周）
+
+- 代码：`apps/api`（Express 5 + Zod 4）与 `apps/mobile`（Expo SDK 58 + Expo Router + NativeWind）已实现 F1–F6 的业务代码，提交 `594dbbe`。
+- 自动测试：后端 55/55 通过，行覆盖率 98.25 %；移动端类型检查通过、提醒规划 5/5；Android JS 包可编译；Web 预览主流程 16/16（模拟 AI）。见 [docs/TEST_RECORD.md](docs/TEST_RECORD.md)。
+- **2026-12-18 真机（HONOR REA-AN00 / Android 15 / Expo Go SDK 58）：PoC-1、PoC-3、PoC-5 通过**；PoC-4 真实 Gemini 调用通过；PoC-2 BLOCKED，门禁仍未通过，见 [docs/POC_REPORT.md](docs/POC_REPORT.md)。
+- 因门禁未过，第 4 周以后的代码是基于接口与测试替身先行编写的，状态标为 `[~]`，待真机/真实服务验证后才能标 `[x]`。
 
 ## 下一步（按顺序执行）
 
-1. 初始化 monorepo 骨架（`apps/mobile`、`apps/api`、`packages/shared`、`supabase/`）、`.gitignore`、`.env.example`、GitHub Actions（lint + test）。
-2. PoC-1 → PoC-5，每项写一份 `docs/test-records/poc/` 记录。
-3. PoC 后确认 SDD 中的 Proposed 决策（ADR-013–016）、数据模型和 API。
-4. 完成 Figma 线框图与 OpenAPI 规范。
+1. ~~你：用 Expo Go 在手机上完成 PoC-1、PoC-3、PoC-5~~ 已完成 2026-12-18，[真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md)。
+2. ~~提供 Gemini API key → 完成 PoC-4~~ 已完成 2026-12-18（[PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)）。正式 AI 评估仍需 50–60 张你自己拍摄并标注的真实照片。
+3. 安全负责人交付 Supabase Auth/JWT/RLS/Storage → 接入 verifier 与 Supabase repository → PoC-2。
+4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
+5. SRS/SDD 定稿（12-28）；Postman 契约套件；Maestro 5 条流程脚本（testID 已在 App 中）。
 
-## WP1 学习与 PoC（W1–W3，2026-12-01 — 2026-12-21）
+## WP1 学习与 PoC（W1–W3，2026-12-01 — 2026-12-21）　验收（第 8 页门禁）
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 学习 React Native / Expo、Supabase | [?] | — |
-| 仓库骨架与 CI | [ ] | — |
-| PoC-1 RN + Expo：真机启动、多 Tab 导航 | [?] | — |
-| PoC-2 Supabase：JWT 401/放行、RLS CRUD、Storage 上传 JPEG | [?] | — |
-| PoC-3 相机与条码：照片 < 1 MB、≥ 5 个真实条码 | [?] | — |
-| PoC-4 Gemini：结构化 JSON < 10 s、畸形输出降级 | [?] | — |
-| PoC-5 本地通知：后台触发、按 ID 取消 | [?] | — |
-| PoC 验证报告汇总 | [ ] | — |
+| 学习 React Native / Expo、Supabase | [?] | 由你确认 |
+| 仓库骨架与 CI（GitHub Actions：类型检查、测试、Android 打包） | [x] | `594dbbe`，`.github/workflows/ci.yml`（首次 CI 结果见 PR） |
+| PoC-1 RN + Expo：真机启动、多 Tab 导航 | [x] 2026-12-18 真机通过（Android 15；iOS 未测） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
+| PoC-2 Supabase：JWT 401/放行、RLS CRUD、Storage 上传 JPEG | [!] 等待安全交付 | [PoC 状态](docs/test-records/poc/2026-12-18-poc-status.md) |
+| PoC-3 相机与条码：照片 < 1 MB、≥ 5 个真实条码 | [x] 2026-12-18 真机通过：3/3 照片 65–82 KB，6/6 EAN-13 | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
+| PoC-4 Gemini：结构化 JSON < 10 s、畸形输出降级 | [x] 2026-12-18 真实调用通过：11/11 合法，最长 9.1 s，降级 502（网络样图；模型改 gemini-3.5-flash-lite，ADR-024） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md) |
+| PoC-5 本地通知：后台触发、按 ID 取消 | [x] 2026-12-18 真机通过：后台触发 2/2、取消 1/1（Expo Go 默认频道回退；专用频道待 EAS dev build 复核） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
+| PoC 验证报告汇总 | [~] | [docs/POC_REPORT.md](docs/POC_REPORT.md) |
 
 ## WP2 需求与设计（W2–W4，2026-12-08 — 2026-12-28）
 
@@ -38,64 +46,66 @@
 |---|---|---|
 | CLAUDE.md / SRS v0.1 / SDD v0.1 / PROJECT_PLAN 初稿 | [x] | 本次提交 |
 | SRS 定稿（导师审阅 Proposal v0.3.1 后同步） | [ ] | — |
-| SDD 定稿：PG schema、RLS 策略、OpenAPI/REST 规范 | [ ] | — |
+| SDD 定稿：PG schema、RLS 策略、OpenAPI/REST 规范 | [~] ADR-015–023、API 规范、草稿表结构已写；RLS 属安全交付 | [SDD](docs/SDD.md)、[API_SPEC](docs/API_SPEC.md)、`supabase/migrations/` |
+| 项目分析（目标、F1–F6、流程、实体、风险、外部条件） | [x] | [PROJECT_ANALYSIS](docs/PROJECT_ANALYSIS.md) |
+| 测试计划（对齐第 9 页四轨）与追踪矩阵 | [x] 计划已写（结果另记） | [TEST_PLAN](docs/TEST_PLAN.md)、[TRACEABILITY](docs/TRACEABILITY.md) |
 | Figma MVP 线框图 | [?] | — |
 
-## WP3 认证与后端（W4–W5，2026-12-22 — 2027-01-04）
+## WP3 认证与后端（W4–W5，2026-12-22 — 2027-01-04）　验收：第 9 页 Track 3
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| Express + TS 服务器、错误格式、健康检查 | [ ] | — |
-| Supabase JWT 中间件（401 测试） | [ ] | — |
-| 数据库迁移与 RLS 策略 | [ ] | — |
-| 饮食档案接口 + 移动端设置页（F1） | [ ] | — |
-| 移动端注册/登录/会话持久化（F1） | [ ] | — |
+| Express + TS 服务器、错误格式、健康检查 | [x] | `594dbbe`，单元记录 |
+| Supabase JWT 中间件（401 测试） | [!] 中间件插槽与 401 已测（开发令牌）；Supabase 校验器等待安全交付 | 单元记录 |
+| 数据库迁移与 RLS 策略 | [~] 业务表草稿；RLS 属安全交付 | `supabase/migrations/0001_business_tables.sql` |
+| 饮食档案接口 + 移动端设置页（F1） | [~] 自动测试 + Web 预览通过；真机 NOT RUN | 单元记录、Web 预览记录 |
+| 移动端注册/登录/会话持久化（F1） | [~] 开发模式登录可用；真实 Supabase Auth 等待安全交付 | Web 预览记录 |
 
-## WP4 库存管理（W5–W7，2026-12-29 — 2027-01-18）
-
-| 任务 | 状态 | 证据 |
-|---|---|---|
-| 库存 CRUD、存储区、数量、consumed/discarded（F2） | [ ] | — |
-| 紧急程度分组与排序看板（F3） | [ ] | — |
-| 条码扫描 + 缓存 + Open Food Facts（F2） | [ ] | — |
-| USDA 基准数据导入与建议接口（F3） | [ ] | — |
-
-## WP5 相机与 AI 识别（W8–W9，2027-01-19 — 2027-02-01）
+## WP4 库存管理（W5–W7，2026-12-29 — 2027-01-18）　验收：第 9 页 Track 3 / 4
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 拍照/相册、压缩、上传、Storage（F5） | [ ] | — |
-| Gemini Vision 识别 + Zod + 降级（F5） | [ ] | — |
-| 审核确认 UI（HITL）（F5） | [ ] | — |
+| 库存 CRUD、存储区、数量、consumed/discarded（F2） | [~] 自动测试 + Web 预览通过；真机 NOT RUN | 单元记录、Web 预览记录 |
+| 紧急程度分组与排序看板（F3） | [~] 含时区/当天/缺失日期处理；真机 NOT RUN | 同上 |
+| 条码扫描 + 缓存 + Open Food Facts（F2） | [~] 后端逻辑已测（替身）；真机扫码与实时 OFF NOT RUN | 单元记录 |
+| USDA 基准数据导入与建议接口（F3） | [~] 类别×存储区参考接口完成；数值未与 FoodKeeper 官方数据逐项核对 | `domain/shelfLife.ts` |
 
-## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）
+## WP5 相机与 AI 识别（W8–W9，2027-01-19 — 2027-02-01）　验收：第 9 页 Track 1
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 调度 / 编辑时重排 / 食用时取消（F4） | [ ] | — |
-| 提前天数设置与全量重排（F4） | [ ] | — |
+| 拍照/相册、压缩、上传、Storage（F5） | [~] 代码就绪；Storage 等待 PoC-2；真机 NOT RUN | — |
+| Gemini Vision 识别 + Zod + 降级（F5） | [~] 降级已测（替身）；真实 Gemini NOT RUN | 单元记录 |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；真机 NOT RUN | — |
+
+## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
+
+| 任务 | 状态 | 证据 |
+|---|---|---|
+| 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划逻辑 5/5；真机 NOT RUN | 移动端记录 |
+| 提前天数设置与全量重排（F4） | [~] 页面与 resync 完成；真机 NOT RUN | — |
 | 真机通知测试记录 | [ ] | — |
 
-## WP7 食谱推荐（W10–W12，2027-02-02 — 2027-02-22）
+## WP7 食谱推荐（W10–W12，2027-02-02 — 2027-02-22）　验收：第 9 页 Track 2
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 临期优先选择 UI 与照片转食谱（F6） | [ ] | — |
-| 提示词、Zod schema、饮食规则后检查（F6） | [ ] | — |
-| 替代建议、步骤、推荐理由展示（F6） | [ ] | — |
-| 收藏（F6） | [ ] | — |
+| 临期优先选择 UI 与照片转食谱（F6） | [~] 自动测试 + Web 预览（模拟 AI） | 单元记录、Web 预览记录 |
+| 提示词、Zod schema、饮食规则后检查（F6） | [~] 已测（替身）；真实 Gemini NOT RUN | 单元记录 |
+| 替代建议、步骤、推荐理由展示（F6） | [~] Web 预览（模拟 AI） | Web 预览记录 |
+| 收藏（F6） | [~] 自动测试 + Web 预览 | 同上 |
 
-## WP8 集成与测试（W13–W14，2027-02-23 — 2027-03-08）
+## WP8 集成与测试（W13–W14，2027-02-23 — 2027-03-08）　验收：第 9 页 Track 1–3
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 后端单元/API 测试覆盖率 ≥ 80% | [ ] | — |
+| 后端单元/API 测试覆盖率 ≥ 80% | [~] 当前 98.25 % 行覆盖（需在最终代码上复测） | 单元记录 |
 | Postman 契约测试 100%（含 401/400） | [ ] | — |
 | 5 条 Maestro E2E 流程 100% 通过 | [ ] | — |
 | AI 识别基准（50–60 张照片） | [ ] | — |
 | AI 食谱基准（25–30 个场景） | [ ] | — |
 
-## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）
+## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）　验收：第 9 页 Track 4
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
@@ -116,10 +126,14 @@
 
 | 日期 | 问题 | 影响 | 处理 |
 |---|---|---|---|
-| 2026-12-18 | PoC 完成情况在仓库中无证据，距 PoC 截止（12-21）仅剩 3 天 | 可能推迟 W4 开发 | 确认本地进度；优先完成 PoC-1、PoC-2、PoC-4 |
+| 2026-12-18 | PoC 完成情况在仓库中无证据，距 PoC 截止（12-21）仅剩 3 天 | 可能推迟 W4 开发 | 已建 Device checks 页面；等你用真机运行 |
+| 2026-12-18 | 账号与数据访问安全（Supabase Auth/JWT/RLS/Storage）由安全负责人独立交付，时间未知 | PoC-2、真实登录、云端持久化受阻 | 认证与存储已接口化；开发模式明确标注不安全 |
+| 2026-12-18 | 无 Gemini API key | PoC-4、AI 指标无法测量 | 已解决 2026-12-18：key 已配置（仅本机 .env），PoC-4 通过；Flash 模型高负载，改用 flash-lite（ADR-024） |
+| 2026-12-18 | 本开发容器无法访问 Open Food Facts 与 Expo 服务（网络白名单） | 无法在云端做实时 OFF 测试或 EAS 构建 | OFF 在你本机/真机流程中验证；EAS 构建需你的 Expo 账号 |
 
 ## 变更日志
 
 | 日期 | 变更 |
 |---|---|
 | 2026-12-18 | 创建 CLAUDE.md、docs/SRS.md、docs/SDD.md、PROJECT_PLAN.md |
+| 2026-12-18 | 新增 apps/api、apps/mobile、CI、草稿表结构；POC_REPORT、API_SPEC、TEST_PLAN、TEST_RECORD、TRACEABILITY、PROJECT_ANALYSIS；按答辩第 9 页对齐验收；SRS 0.2、SDD 0.2 |
