@@ -1,7 +1,7 @@
 # PantryMate 项目计划与进度
 
 - 周期：2026-12-01 至 2027-03-22（16 周）
-- 最后更新：2026-12-18（第 4–7 周已验证，开始第 8–10 周任务）
+- 最后更新：2026-12-19（合并食谱分支；用户要求先完成 App、测试暂缓）
 - 状态标记：`[ ]` 未开始 · `[~]` 进行中 · `[x]` 已完成（必须附证据）· `[!]` 阻塞 · `[?]` 状态未知，需确认
 
 > 规则：只有附带真实证据（提交哈希或 `docs/test-records/` 中的记录）的任务才能标记为 `[x]`。
@@ -21,6 +21,13 @@
 - 门禁已通过：第 4 周起的功能可在真机与真实服务上逐项验证；此前基于替身编写的 `[~]` 项需各自补真实记录后才能标 `[x]`。
 
 ## 下一步（按顺序执行）
+
+**2026-12-19：先完成 App，测试暂缓（用户决定）；分支 `claude/project-thread-f615d5`**
+- 已合并食谱分支 `claude/project-thread-29nwwr`（服务端食谱落地检查、全文饮食检查、违规时重新生成一次、照片入口带上临期库存、Gemini 503/429 退避一次、mince/noodles 误判修复），两条分支的 App 代码现已在同一分支。
+- 修复：Gemini 过载（503/429，退避重试后仍失败）原先报“AI 返回了无法使用的结果”，误导用户；改为新错误码 `AI_BUSY`（HTTP 503，三语“AI 服务当前繁忙，请稍后重试”），[API_SPEC](docs/API_SPEC.md) 已加。API 单元测试 107/107 通过（2026-12-19 本机，Node 22.16.0）；移动端类型检查通过、单元 45/45；真机 NOT RUN。
+- 已查“识别每张照片只返回 1 个候选”：后端对多物品照片会返回多个候选（PoC-4 记录：p01 返回 4 项、p04 返回 15 项），真机 4 张照片各 1 个候选更可能是照片只含一样食材；不是代码缺陷，未改代码。
+- Track 2 食谱基准第 3 次运行（2026-12-19 03:04，`pm-bench` 工作目录，提交 `e76563c`，真实 Gemini gemini-3.5-flash-lite）：**FAIL（不完整）** 15/28 场景有结果；失败 13 个全为服务端原因（8 次 503 高负载、5 次 15 s 超时）。已出结果部分：临期利用率 100 %、合规 100 %（0 违规）、落地率 100 %、JSON 有效率 100 %、平均延迟 5.8 s（达标）、p95 13.2 s（未达标）；实用性评分 NOT RUN。原始文件：[raw/2026-12-19/ai-benchmark](docs/test-records/raw/2026-12-19/ai-benchmark/)（正式记录待写）。重跑：双击 `桌面\Expo Go\run-recipe-bench.cmd`（不需要 Claude）。
+- App 剩余（需要你的账号，代码侧已配置）：Render 部署后端（`render.yaml`）、EAS 构建 Android APK（`apps/mobile/eas.json`）——完成后 App 不再依赖本机开发服务器。
 
 **界面三语（2026-12-18，分支 `claude/project-thread-f615d5`，叠在 PR 4 上）——用户批准的范围变更**
 - 用户要求界面增加中文、泰文、英文三种语言；提案 v0.3.0 原为“UI 仅英文”，已记为 ADR-034，SRS §2.2 已改（0.4）。
@@ -123,7 +130,7 @@
 |---|---|---|
 | 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；真机拍照 → 识别 → 审核 → 保存通过（B1–B4 口头确认，B5 数据库核对）；相册入口真机 NOT RUN（与拍照共用代码） | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 | Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`），第 4 次运行 13/14 验证修复通过（唯一失败为 Gemini 503） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
-| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存后每项一条（数据库核对）、B6 相册真机 NOT RUN；每张照片只返回 1 个候选，照片里实际有几样未记录，需补查 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存后每项一条（数据库核对）、B6 相册真机 NOT RUN；每张照片只返回 1 个候选：2026-12-19 已查，多物品照片会返回多个候选（PoC-4 p01 4 项、p04 15 项），非代码缺陷 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
 
@@ -150,7 +157,7 @@
 | Postman 契约测试 100%（含 401/400） | [~] 集合已建（34 请求，含识别 400/415/401），2026-12-18 本地内存 + 模拟 AI 通过 66/66，CI 每次运行；真实 Supabase + Gemini NOT RUN | [记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)、`postman/` |
 | 5 条 Maestro E2E 流程 100% 通过 | [ ] | — |
 | AI 识别基准（50–60 张照片） | [ ] 评分工具与标注指南已备（ADR-033）；需要你拍摄并标注照片 | [指南](docs/test-records/ai-benchmark/README.md) |
-| AI 食谱基准（25–30 个场景） | [ ] | — |
+| AI 食谱基准（25–30 个场景） | [ ] 28 个场景与评分工具已备（ADR-035）；真实 Gemini 运行 3 次均 FAIL（不完整，Gemini 503/超时），第 3 次 15/28 | [运行指南](docs/test-records/ai-benchmark/RECIPES.md)、[第 1 次记录](docs/test-records/ai-benchmark/2026-12-18-recipes-run1.md)、[第 3 次原始文件](docs/test-records/raw/2026-12-19/ai-benchmark/) |
 
 ## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）　验收：第 9 页 Track 4
 
@@ -185,6 +192,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-19 | 合并食谱分支 29nwwr；新增 `AI_BUSY`（Gemini 过载提示）；食谱基准第 3 次 FAIL 15/28（原始文件已存）；用户决定先完成 App、测试暂缓 |
 | 2026-12-18 | 用户批准的范围变更：界面英文/简体中文/泰文（ADR-034，SRS 0.4，SDD 0.9）；App 45/45，网页预览三语 36/36；真机与文案审阅待完成 |
 | 2026-12-18 | 第 8–10 周第二轮（按提案 docx）：确认页可编辑 USDA 天数/数量、识别基准评分工具（ADR-033）、Postman 契约入 CI、render.yaml、eas.json、技术栈对照表；SDD 0.8 |
 | 2026-12-18 | 第 8–10 周：F4/F5 审计修复 4 处缺陷、提醒对账（ADR-032，SDD 0.7）、`e2e:recognition` 脚本；自动测试 App 32/32、API 82/82 |
