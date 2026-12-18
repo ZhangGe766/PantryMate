@@ -1,0 +1,97 @@
+psql:0002_rls_and_storage.sql:36: NOTICE:  policy "profiles: own row" for relation "public.profiles" does not exist, skipping
+psql:0002_rls_and_storage.sql:43: NOTICE:  policy "inventory_items: own rows" for relation "public.inventory_items" does not exist, skipping
+psql:0002_rls_and_storage.sql:50: NOTICE:  policy "saved_recipes: read own" for relation "public.saved_recipes" does not exist, skipping
+psql:0002_rls_and_storage.sql:51: NOTICE:  policy "saved_recipes: add own" for relation "public.saved_recipes" does not exist, skipping
+psql:0002_rls_and_storage.sql:52: NOTICE:  policy "saved_recipes: delete own" for relation "public.saved_recipes" does not exist, skipping
+psql:0002_rls_and_storage.sql:61: NOTICE:  policy "barcode_cache: signed-in users read" for relation "public.barcode_cache" does not exist, skipping
+psql:0002_rls_and_storage.sql:74: NOTICE:  policy "photos: read own" for relation "storage.objects" does not exist, skipping
+psql:0002_rls_and_storage.sql:75: NOTICE:  policy "photos: upload own" for relation "storage.objects" does not exist, skipping
+psql:0002_rls_and_storage.sql:76: NOTICE:  policy "photos: delete own" for relation "storage.objects" does not exist, skipping
+MIGRATIONS_OK_TWICE
+INSERT 0 2
+SET
+              set_config              
+--------------------------------------
+ aaaaaaaa-0000-4000-8000-000000000001
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+        t         | count 
+------------------+-------
+ A sees own items |     1
+(1 row)
+
+              set_config              
+--------------------------------------
+ bbbbbbbb-0000-4000-8000-000000000002
+(1 row)
+
+             t             | count 
+---------------------------+-------
+ B sees A items (expect 0) |     0
+(1 row)
+
+              t              | count 
+-----------------------------+-------
+ B sees A profile (expect 0) |     0
+(1 row)
+
+              t              | count 
+-----------------------------+-------
+ B sees A recipes (expect 0) |     0
+(1 row)
+
+             t              | count 
+----------------------------+-------
+ B sees A photos (expect 0) |     0
+(1 row)
+
+              t               | count 
+------------------------------+-------
+ B updates A items (expect 0) |     0
+(1 row)
+
+              t               | count 
+------------------------------+-------
+ B deletes A items (expect 0) |     0
+(1 row)
+
+B inserts row claiming A (expect RLS error):
+psql:rls_test.sql:19: ERROR:  new row violates row-level security policy for table "inventory_items"
+B uploads into A folder (expect RLS error):
+psql:rls_test.sql:21: ERROR:  new row violates row-level security policy for table "objects"
+B writes barcode cache (expect permission error):
+psql:rls_test.sql:23: ERROR:  permission denied for table barcode_cache
+RESET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+anon reads items (expect permission error):
+psql:rls_test.sql:27: ERROR:  permission denied for table inventory_items
+RESET
+SET
+INSERT 0 1
+RESET
+SET
+              set_config              
+--------------------------------------
+ bbbbbbbb-0000-4000-8000-000000000002
+(1 row)
+
+                t                 | count 
+----------------------------------+-------
+ B reads barcode cache (expect 1) |     1
+(1 row)
+
+RESET
+          t          | name 
+---------------------+------
+ A item still intact | milk
+(1 row)
+

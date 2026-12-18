@@ -37,8 +37,8 @@ export interface SavedRecipe {
 
 /**
  * Data-access boundary. The dev build uses MemoryRepository (optionally persisted to a
- * JSON file). The Supabase/PostgreSQL implementation (supabase/migrations) plugs in here
- * once the security owner delivers Auth + RLS. Every method is scoped by userId.
+ * JSON file); DATA_BACKEND=supabase uses SupabaseRepository (repo/supabase.ts), where RLS
+ * also enforces the per-user scope. Every method is scoped by userId.
  */
 export interface Repository {
   getProfile(userId: string): Promise<Profile | null>;

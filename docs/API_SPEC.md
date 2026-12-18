@@ -3,7 +3,7 @@
 - Implementation: `apps/api/src/routes/index.ts`, schemas in `apps/api/src/schemas/index.ts` (the source of truth; this page mirrors commit 594dbbe).
 - Base path `/api/v1`. All routes except `GET /health` need `Authorization: Bearer <token>`.
   - Today: development tokens `dev.<userId>` (`AUTH_MODE=dev`, insecure, refused in production).
-  - Planned: Supabase JWT via the security owner's verifier (same header, no API change).
+  - `AUTH_MODE=supabase`: Supabase Auth access token, verified against the project's JWKS (ES256/RS256; `iss`, `aud`=`authenticated`, `exp`, `sub`). Same header; invalid/expired/forged → 401 `UNAUTHENTICATED`.
 - Error body: `{ "error": { "code": string, "message": string, "details"?: any } }`
 
 | Status | When |

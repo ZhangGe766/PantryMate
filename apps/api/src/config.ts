@@ -3,7 +3,11 @@ import { z } from 'zod';
 const EnvSchema = z.object({
   NODE_ENV: z.string().default('development'),
   PORT: z.coerce.number().int().default(4000),
-  AUTH_MODE: z.enum(['dev', 'external']).default('dev'),
+  AUTH_MODE: z.enum(['dev', 'supabase']).default('dev'),
+  DATA_BACKEND: z.enum(['memory', 'supabase']).default('memory'),
+  SUPABASE_URL: z.string().url().optional(),
+  SUPABASE_PUBLISHABLE_KEY: z.string().optional(),
+  SUPABASE_SECRET_KEY: z.string().optional(),
   AI_PROVIDER: z.enum(['gemini', 'mock']).default('mock'),
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
@@ -21,8 +25,16 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   if (env.AI_PROVIDER === 'gemini' && !env.GEMINI_API_KEY) {
     throw new Error('AI_PROVIDER=gemini requires GEMINI_API_KEY');
   }
-  if (env.NODE_ENV === 'production' && env.AUTH_MODE === 'dev') {
-    throw new Error('AUTH_MODE=dev is not allowed in production');
+  const needsSupabase = env.AUTH_MODE === 'supabase' || env.DATA_BACKEND === 'supabase';
+  if (needsSupabase && !env.SUPABASE_URL) throw new Error('AUTH_MODE/DATA_BACKEND=supabase requires SUPABASE_URL');
+  if (env.DATA_BACKEND === 'supabase' && !env.SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error('DATA_BACKEND=supabase requires SUPABASE_PUBLISHABLE_KEY');
+  }
+  if (env.DATA_BACKEND === 'supabase' && env.AUTH_MODE !== 'supabase') {
+    throw new Error('DATA_BACKEND=supabase needs AUTH_MODE=supabase (RLS needs real Supabase tokens)');
+  }
+  if (env.NODE_ENV === 'production' && (env.AUTH_MODE === 'dev' || env.DATA_BACKEND === 'memory')) {
+    throw new Error('AUTH_MODE=dev / DATA_BACKEND=memory are not allowed in production');
   }
   return env;
 }

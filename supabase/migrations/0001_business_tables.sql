@@ -1,10 +1,6 @@
--- PantryMate business tables (SDD §4). Draft — not yet applied to a Supabase project.
---
--- Scope note: account and data-access security (Supabase Auth configuration, RLS
--- policies, service-role handling) is delivered and tested by the security owner.
--- This file only defines the business columns that the API's Repository interface
--- (apps/api/src/repo/types.ts) needs. RLS enablement and policies are intentionally
--- NOT written here; they come with the security deliverable.
+-- PantryMate business tables (SDD §4).
+-- Run this file first, then 0002_rls_and_storage.sql (Supabase Dashboard → SQL Editor).
+-- This file only defines columns. Who may read/write which rows is in 0002.
 
 create type storage_zone as enum ('fridge', 'freezer', 'pantry');
 create type item_status as enum ('active', 'consumed', 'discarded');

@@ -4,8 +4,8 @@ Status key: **Auto** = covered by automated tests at 594dbbe · **Web** = exerci
 
 | Req | Implementation | Test / evidence | Status |
 |---|---|---|---|
-| FR-F1-01/02 register, login, persist | `mobile/src/lib/auth.tsx` (dev adapter), `app/login.tsx`, `app/register.tsx` | web smoke | Web; real Supabase Auth Blocked |
-| FR-F1-03 401 on invalid token | `api/src/auth/index.ts` | `api.inventory.test.ts` "auth boundary" | Auto (dev verifier); Supabase JWT Blocked |
+| FR-F1-01/02 register, login, persist | `mobile/src/lib/auth.tsx` (Supabase + dev adapters), `mobile/src/lib/supabase.ts`, `app/login.tsx`, `app/register.tsx` | web smoke; PoC-2 §7 phone steps | Web (dev); real Supabase Auth NOT RUN |
+| FR-F1-03 401 on invalid token | `api/src/auth/index.ts`, `api/src/auth/supabaseVerifier.ts` | `api.inventory.test.ts` "auth boundary", `supabaseAuth.test.ts`, `scripts/poc-supabase.ts` | Auto PASS (local keys); real project NOT RUN |
 | FR-F1-04/05 diet profile, Zod | `api/src/schemas` ProfileSchema, `app/settings/diet.tsx` | `api.inventory.test.ts` profile | Auto + Web |
 | FR-F1-06 profile as hard constraint | `api/src/services/recipes.ts` prompt + `domain/dietRules.ts` | `api.ai.test.ts`, `dietRules.test.ts` | Auto |
 | FR-F2-01/02/03 CRUD, zones, qty, consumed/discarded | `services/inventory.ts`, `app/item/*` | `api.inventory.test.ts`, web smoke | Auto + Web |
@@ -22,7 +22,7 @@ Status key: **Auto** = covered by automated tests at 594dbbe · **Web** = exerci
 | FR-F4-07 resync on new device | `profile.tsx` → `resyncAll` | — | Device: NOT RUN |
 | FR-F5-01 camera / library | `app/scan/photo.tsx` | PoC-3 | Device: NOT RUN |
 | FR-F5-02 compress < 1 MB, Sharp | `mobile/src/lib/image.ts`, `services/recognition.ts` | `api.ai.test.ts` (server side) | Server Auto; client Device: NOT RUN |
-| FR-F5-03 Storage + Gemini | `GeminiProvider`, `PhotoStore` slot | PoC-4 / PoC-2 | NOT RUN / Blocked |
+| FR-F5-03 Storage + Gemini | `GeminiProvider`, `supabasePhotoStore` | PoC-4 / PoC-2 | PoC-4 PASS / PoC-2 NOT RUN |
 | FR-F5-04 Zod + fallback | `services/aiCall.ts` | `api.ai.test.ts` | Auto (test doubles) |
 | FR-F5-05/06 review before save, zone + date | `app/scan/confirm.tsx` | web smoke (empty state only) | Partly Web; Device: NOT RUN |
 | FR-F5-07 confirmed items to recipes | confirm → `recipes/results` | `api.ai.test.ts` confirmedIngredients | Auto |

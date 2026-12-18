@@ -1,0 +1,37 @@
+﻿
+> pantrymate-api@0.1.0 poc:supabase
+> tsx scripts/poc-supabase.ts
+
+PoC-2 against https://ismodamhrjyszglxblui.supabase.co at 2026-12-18T14:58:52.417Z
+
+PASS  [auth] jwks-published — expected at least one asymmetric key (ES256/RS256); got keys: [ES256]
+PASS  [auth] two-test-accounts-sign-in — expected two different user ids; got A=z***@Gmail.com B=z***@outlook.com (distinct ids: true)
+PASS  [api-jwt] no-token — expected 401; got 401
+PASS  [api-jwt] tampered-signature — expected 401; got 401
+PASS  [api-jwt] publishable-key-as-token — expected 401; got 401
+PASS  [api-jwt] valid-token-A — expected 200; got 200 displayName=PoC A
+PASS  [api-crud] A-create-item — expected 201; got 201
+PASS  [api-crud] A-read-item — expected 200 + same name; got 200 PoC-2 milk
+PASS  [api-crud] A-update-item — expected 200 + quantity 2; got 200 quantity=2
+PASS  [api-isolation] B-list-does-not-contain-A-item — expected A item absent; got 200, 0 items, contains A item: false
+PASS  [api-isolation] B-read-A-item — expected 404; got 404
+PASS  [api-isolation] B-update-A-item — expected 404; got 404
+PASS  [api-isolation] B-delete-A-item — expected 404; got 404
+PASS  [api-isolation] B-profile-is-not-A-profile — expected B displayName ≠ "PoC A"; got 200 displayName=""
+PASS  [rls-direct] B-select-A-item — expected 0 rows; got 0 rows
+PASS  [rls-direct] B-update-A-item — expected 0 rows changed; got 0 rows
+PASS  [rls-direct] B-delete-A-item — expected 0 rows deleted; got 0 rows
+PASS  [rls-direct] B-insert-row-owned-by-A — expected RLS error; got error "new row violates row-level security policy for table "inventory_items""
+PASS  [rls-direct] B-select-A-profile — expected 0 rows; got 0 rows
+PASS  [rls-direct] B-write-barcode-cache — expected error (read-only for users); got error "new row violates row-level security policy for table "barcode_cache""
+PASS  [rls-direct] anon-select-items — expected error or 0 rows; got error "permission denied for table inventory_items"
+PASS  [rls-direct] A-item-unchanged-after-B-attempts — expected name + quantity unchanged; got {"name":"PoC-2 milk","quantity":2}
+PASS  [storage] A-upload-jpeg-own-folder — expected ok; got ok (2068 bytes)
+PASS  [storage] A-download-own — expected same bytes; got 2068 bytes
+PASS  [storage] B-download-A-photo — expected error; got error "Object not found"
+PASS  [storage] B-upload-into-A-folder — expected error; got error "new row violates row-level security policy"
+PASS  [storage] anon-download-A-photo — expected error; got error "Object not found"
+PASS  [storage] public-url-not-readable — expected HTTP 4xx; got HTTP 400
+PASS  [storage] api-recognition-stores-photo — expected photoPath under A folder; got 200 photoPath=<A id>/54a9b6f1-5402-4ea3-af13-8c355df94b2d.jpg
+
+29/29 checks passed. Raw results: apps/api/data/poc2-2026-12-18T14-59-05-781Z.json
