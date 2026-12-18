@@ -105,7 +105,8 @@ describe('AI recognition (F5)', () => {
 
     const bad = makeApp({ ai: new FakeProvider([new Error('503 high demand')]), photos });
     const r2 = await request(bad.app).post('/api/v1/recognitions').set(AUTH).attach('photo', await jpeg(), 'p.jpg');
-    expect(r2.status).toBe(502);
+    expect(r2.status).toBe(503);
+    expect(r2.body.error.code).toBe('AI_BUSY');
     expect(removed).toEqual([stored[1]]);
   });
 

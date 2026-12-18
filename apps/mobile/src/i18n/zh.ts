@@ -80,6 +80,7 @@ export const zh: Messages = {
     lookupFailed: '查询失败。',
     recognitionFailed: '识别失败。',
     api: {
+      AI_BUSY: 'AI 服务当前繁忙。请稍后重试，或手动输入食品。',
       AI_TIMEOUT: 'AI 服务响应超时。请重试，或手动输入食品。',
       AI_UNAVAILABLE: 'AI 服务返回了无法使用的结果。请重试，或手动输入食品。',
       LOOKUP_UNAVAILABLE: '商品查询服务暂不可用。请手动填写信息。',

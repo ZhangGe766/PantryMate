@@ -101,6 +101,7 @@ export const en = {
     recognitionFailed: 'Recognition failed.',
     /** By API error code (docs/API_SPEC.md). Codes not listed show the server's message. */
     api: {
+      AI_BUSY: 'The AI service is busy right now. Please try again in a moment or enter items manually.',
       AI_TIMEOUT: 'The AI service took too long. Please retry or enter items manually.',
       AI_UNAVAILABLE: 'The AI service returned an unusable answer. Please retry or enter items manually.',
       LOOKUP_UNAVAILABLE: 'Product lookup is unavailable. Enter the details manually.',
