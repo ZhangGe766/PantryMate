@@ -116,9 +116,9 @@
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；`e2e:recognition` 与真机流程 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
+| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；真机拍照 → 识别 → 审核 → 保存通过（B1–B4 口头确认，B5 数据库核对）；相册入口真机 NOT RUN（与拍照共用代码） | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 | Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`），第 4 次运行 13/14 验证修复通过（唯一失败为 Gemini 503） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
-| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存、B6 相册 NOT RUN；每张照片只返回 1 个候选，照片里实际有几样未记录，需补查 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存后每项一条（数据库核对）、B6 相册真机 NOT RUN；每张照片只返回 1 个候选，照片里实际有几样未记录，需补查 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
 
@@ -126,7 +126,7 @@
 |---|---|---|
 | 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划 5/5 + 调度器 19/19（替身，含与系统日程对账、并发、首次询问权限，ADR-032）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
 | 提前天数设置与全量重排（F4） | [~] 修复保存后用旧设置重排的缺陷；全量重排、新设备重建、退出清除已测（替身）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
-| 真机通知测试记录 | [ ] 步骤已备好，NOT RUN | [W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
+| 真机通知测试记录 | [ ] 2026-12-18 你选择不手动做 C1–C8；调度逻辑单元测试 38/38 通过（替身），真机 NOT RUN（PoC-5 已证明真机能触发与取消） | [W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 
 ## WP7 食谱推荐（W10–W12，2027-02-02 — 2027-02-22）　验收：第 9 页 Track 2
 
