@@ -1,0 +1,22 @@
+# Emulator only. B6: "Choose from library" uses the same recognition path as the camera.
+# Before running: adb push <photo> /sdcard/Pictures/ and media-scan it (see the test record).
+# Uses the real AI provider of the API the app points at.
+appId: host.exp.exponent
+---
+- runFlow: _open.yaml
+- tapOn: "Add"
+- tapOn:
+    id: add-photo
+- tapOn:
+    id: photo-library
+- extendedWaitUntil:
+    visible: "Photos|Albums|Select.*|Recent.*"
+    timeout: 20000
+- takeScreenshot: b6-picker
+- tapOn: "Photo taken on .*"
+# the app compresses the picked photo and sends it to /recognize, then opens the review screen
+- extendedWaitUntil:
+    visible:
+      id: confirm-add-row
+    timeout: 60000
+- takeScreenshot: b6-review-screen

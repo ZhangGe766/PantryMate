@@ -1,0 +1,34 @@
+# Part 1 of 10-reminders-c1-c7.yaml (split: the emulator connection drops on long sessions).
+appId: host.exp.exponent
+---
+- runFlow: _open.yaml
+
+# C1 + C2: first saved item asks for notification permission once; +2 reminders
+- runFlow:
+    file: _add-item.yaml
+    env: { NAME: "C2 Milk", DAYS: "5" }
+- extendedWaitUntil:
+    visible: "Allow"
+    timeout: 15000
+- takeScreenshot: c1-permission-prompt
+- tapOn: "Allow"
+- runFlow:
+    file: _count.yaml
+    env: { N: "2", SHOT: "c2-count-2" }
+
+# C3: change its expiry to +10 days; count unchanged
+- runFlow: _tabs.yaml
+- tapOn: "Inventory"
+- tapOn: "C2 Milk"
+- tapOn:
+    id: detail-edit
+- runFlow:
+    file: _date.yaml
+    env: { DAYS: "10" }
+- runFlow:
+    file: _set-expiry-and-save.yaml
+- assertNotVisible: "Allow"
+- runFlow:
+    file: _count.yaml
+    env: { N: "2", SHOT: "c3-count-still-2" }
+

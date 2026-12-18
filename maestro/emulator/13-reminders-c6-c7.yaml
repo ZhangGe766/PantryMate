@@ -1,0 +1,54 @@
+# Part 3 of 10-reminders-c1-c7.yaml. Continues the same signed-in account.
+appId: host.exp.exponent
+---
+- runFlow: _open.yaml
+
+# C6: delete C6 Bread -> 1
+- runFlow: _tabs.yaml
+- tapOn: "Inventory"
+- tapOn: "C6 Bread"
+- scrollUntilVisible:
+    element:
+      id: detail-delete
+- tapOn:
+    id: detail-delete
+- extendedWaitUntil:
+    visible: "Delete item\\?"
+    timeout: 10000
+- tapOn: "DELETE"
+- runFlow:
+    file: _count.yaml
+    env: { N: "1", SHOT: "c6-deleted-count-1" }
+
+# C7: sign out (clears reminders) and sign in again -> rebuilt to 1
+- runFlow: _tabs.yaml
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element:
+      id: profile-signout
+- tapOn:
+    id: profile-signout
+- extendedWaitUntil:
+    visible: "I already have an account"
+    timeout: 15000
+- tapOn: "I already have an account"
+- tapOn:
+    id: auth-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: auth-password
+- inputText: dev-only-123
+- hideKeyboard
+- tapOn:
+    id: auth-submit
+- extendedWaitUntil:
+    notVisible:
+      id: auth-submit
+    timeout: 20000
+- runFlow:
+    file: _count.yaml
+    env: { N: "1", SHOT: "c7-after-sign-in-count-1" }
+
+
+
+

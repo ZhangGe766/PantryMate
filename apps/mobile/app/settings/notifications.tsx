@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Linking, Switch, Text, View } from 'react-native';
 import { Button, Card, H2, Notice, P, Screen, Stepper } from '../../src/components/ui';
+import { useI18n } from '../../src/i18n';
 import { useProfile } from '../../src/lib/profile';
 import { requestPermission, scheduledCount } from '../../src/notifications/scheduler';
 
 export default function NotificationSettings() {
   const { profile, save, permission, refreshPermission, resyncReminders, loaded } = useProfile();
+  const { t } = useI18n();
+  const n = t.notif;
   const [lead, setLead] = useState(profile.notifyLeadDays);
   const [dayOf, setDayOf] = useState(profile.notifyOnExpiryDay);
   const [hour, setHour] = useState(profile.notifyHour);
@@ -30,9 +33,9 @@ export default function NotificationSettings() {
     await refreshPermission();
     if (p === 'granted') {
       const r = await resyncReminders();
-      setMsg(r ? `Reminders on. ${r.scheduled} reminder(s) scheduled.` : 'Reminders on, but the inventory could not be loaded. Reminders will be set up next time the app starts.');
+      setMsg(r ? n.onScheduled(r.scheduled) : n.onNoInventory);
     } else if (p === 'denied') {
-      setMsg('Notifications are blocked in system settings.');
+      setMsg(n.blockedMsg);
     }
   }
 
@@ -44,7 +47,7 @@ export default function NotificationSettings() {
       // one inside this handler, and using it would reschedule with the previous lead time.
       const saved = await save({ notifyLeadDays: lead, notifyOnExpiryDay: dayOf, notifyHour: hour });
       const r = await resyncReminders(saved);
-      setMsg(r ? `Saved. ${r.scheduled} reminder(s) scheduled on this phone.` : 'Saved, but reminders could not be updated (inventory not loaded). They will be updated next time the app starts.');
+      setMsg(r ? n.saved(r.scheduled) : n.savedNoInventory);
     } catch (e) {
       setMsg((e as Error).message);
     } finally {
@@ -55,31 +58,31 @@ export default function NotificationSettings() {
   return (
     <Screen>
       <Card className="gap-2">
-        <H2>Permission</H2>
-        <P muted>{permission === 'granted' ? 'Allowed' : permission === 'denied' ? 'Blocked in system settings' : 'Not allowed yet'}</P>
-        {permission === 'undetermined' ? <Button testID="notif-enable" title="Turn on reminders" onPress={enable} /> : null}
-        {permission === 'denied' ? <Button title="Open system settings" variant="secondary" onPress={() => Linking.openSettings()} /> : null}
-        <P muted className="text-sm">Without permission the app still shows the expiry dashboard; you just won't get alerts.</P>
+        <H2>{n.permission}</H2>
+        <P muted>{permission === 'granted' ? n.allowed : permission === 'denied' ? n.blocked : n.notYet}</P>
+        {permission === 'undetermined' ? <Button testID="notif-enable" title={n.turnOn} onPress={enable} /> : null}
+        {permission === 'denied' ? <Button title={n.openSettings} variant="secondary" onPress={() => Linking.openSettings()} /> : null}
+        <P muted className="text-sm">{n.withoutPermission}</P>
       </Card>
       <Card className="gap-3">
-        <H2>When to remind me</H2>
+        <H2>{n.when}</H2>
         <View className="flex-row items-center justify-between">
-          <Text className="flex-1 text-ink">Days before expiry</Text>
+          <Text className="flex-1 text-ink">{n.daysBefore}</Text>
           <Stepper testID="notif-lead" value={lead} onChange={setLead} min={0} max={7} />
         </View>
         <View className="flex-row items-center justify-between">
-          <Text className="flex-1 text-ink">Also on the expiry day</Text>
+          <Text className="flex-1 text-ink">{n.onDay}</Text>
           <Switch value={dayOf} onValueChange={setDayOf} />
         </View>
         <View className="flex-row items-center justify-between">
-          <Text className="flex-1 text-ink">Time of day</Text>
+          <Text className="flex-1 text-ink">{n.time}</Text>
           <Stepper value={hour} onChange={setHour} min={6} max={21} />
         </View>
-        <P muted className="text-sm">At {hour}:00. Reminders are scheduled on this phone only; changing these settings updates all of them.</P>
+        <P muted className="text-sm">{n.atHour(hour)}</P>
       </Card>
       {msg ? <Notice>{msg}</Notice> : null}
-      <Button testID="notif-save" title="Save" onPress={submit} loading={busy || !loaded} />
-      {count != null ? <P muted className="text-sm">{count} reminder(s) currently scheduled on this phone.</P> : null}
+      <Button testID="notif-save" title={t.common.save} onPress={submit} loading={busy || !loaded} />
+      {count != null ? <P muted className="text-sm">{n.count(count)}</P> : null}
     </Screen>
   );
 }

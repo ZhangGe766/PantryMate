@@ -1,0 +1,19 @@
+# Replace the expiry field with output.date and press the form's save button.
+appId: host.exp.exponent
+---
+- scrollUntilVisible:
+    element:
+      id: item-expiry
+    visibilityPercentage: 50
+- tapOn:
+    id: item-expiry
+- eraseText: 12
+- inputText: ${output.date}
+- tapOn: "Expiry date \\(YYYY-MM-DD\\)"   # tap a label to close the keyboard
+- scrollUntilVisible:
+    element:
+      id: item-save
+    visibilityPercentage: 50
+- tapOn:
+    id: item-save
+

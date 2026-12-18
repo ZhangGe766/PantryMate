@@ -1,0 +1,7 @@
+# Sets output.date to local today + DAYS as YYYY-MM-DD.
+appId: host.exp.exponent
+---
+- runScript:
+    file: _date.js
+    env:
+      DAYS: ${DAYS}

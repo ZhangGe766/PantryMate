@@ -1,0 +1,29 @@
+# Emulator only: Expo Go + local API in dev-auth / memory mode (no real account, no Supabase).
+appId: host.exp.exponent
+---
+- openLink: exp://10.0.2.2:8082
+- extendedWaitUntil:
+    visible: "Continue|I already have an account|Go home"
+    timeout: 120000
+- runFlow:
+    file: _dismiss-dev-menu.yaml
+- runFlow:
+    file: _dismiss-dev-menu.yaml
+- extendedWaitUntil:
+    visible: "I already have an account"
+    timeout: 20000
+- tapOn: "I already have an account"
+- tapOn:
+    id: auth-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: auth-password
+- inputText: dev-only-123
+- hideKeyboard
+- tapOn:
+    id: auth-submit
+- extendedWaitUntil:
+    notVisible:
+      id: auth-submit
+    timeout: 20000
+- takeScreenshot: maestro/emulator/out/00-signed-in

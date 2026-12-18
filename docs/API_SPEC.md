@@ -15,6 +15,7 @@
 | 413 / 415 | Upload larger than 8 MB / not an image |
 | 429 | AI rate limit (default 10 requests per minute per user) |
 | 502 | Open Food Facts unavailable (`LOOKUP_UNAVAILABLE`, keeps `details.barcode`); AI unusable after one retry (`AI_UNAVAILABLE`) |
+| 503 | AI provider overloaded (HTTP 503/429 from Gemini after one back-off retry) (`AI_BUSY`) |
 | 504 | AI timeout (`AI_TIMEOUT`, default 15 s) |
 
 ## Health

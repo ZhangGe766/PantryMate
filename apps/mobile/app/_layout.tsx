@@ -2,6 +2,7 @@ import '../global.css';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { LocaleProvider, useI18n } from '../src/i18n';
 import { AuthProvider } from '../src/lib/auth';
 import { ProfileProvider } from '../src/lib/profile';
 import { configureNotifications } from '../src/notifications/scheduler';
@@ -12,6 +13,16 @@ export { ErrorBoundary } from 'expo-router';
 
 export default function RootLayout() {
   return (
+    <LocaleProvider>
+      <Screens />
+    </LocaleProvider>
+  );
+}
+
+function Screens() {
+  const { t } = useI18n();
+  const n = t.nav;
+  return (
     <SafeAreaProvider>
       <AuthProvider>
         <ProfileProvider>
@@ -19,20 +30,21 @@ export default function RootLayout() {
           <Stack screenOptions={{ headerTintColor: '#1F5A38', headerTitleStyle: { fontWeight: '600' }, contentStyle: { backgroundColor: '#fff' } }}>
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="welcome" options={{ headerShown: false }} />
-            <Stack.Screen name="login" options={{ title: 'Log in' }} />
-            <Stack.Screen name="register" options={{ title: 'Create account' }} />
+            <Stack.Screen name="login" options={{ title: n.login }} />
+            <Stack.Screen name="register" options={{ title: n.register }} />
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="item/new" options={{ title: 'Add item' }} />
-            <Stack.Screen name="item/[id]" options={{ title: 'Item' }} />
-            <Stack.Screen name="scan/barcode" options={{ title: 'Scan barcode' }} />
-            <Stack.Screen name="scan/photo" options={{ title: 'Recognise ingredients' }} />
-            <Stack.Screen name="scan/confirm" options={{ title: 'Review ingredients' }} />
-            <Stack.Screen name="recipes/results" options={{ title: 'Recipe ideas' }} />
-            <Stack.Screen name="recipes/detail" options={{ title: 'Recipe' }} />
-            <Stack.Screen name="recipes/favorites" options={{ title: 'Saved recipes' }} />
-            <Stack.Screen name="settings/diet" options={{ title: 'Dietary preferences' }} />
-            <Stack.Screen name="settings/notifications" options={{ title: 'Reminders' }} />
-            <Stack.Screen name="settings/poc" options={{ title: 'Device checks (PoC)' }} />
+            <Stack.Screen name="item/new" options={{ title: n.addItem }} />
+            <Stack.Screen name="item/[id]" options={{ title: n.item }} />
+            <Stack.Screen name="scan/barcode" options={{ title: n.scanBarcode }} />
+            <Stack.Screen name="scan/photo" options={{ title: n.recognise }} />
+            <Stack.Screen name="scan/confirm" options={{ title: n.review }} />
+            <Stack.Screen name="recipes/results" options={{ title: n.recipeIdeas }} />
+            <Stack.Screen name="recipes/detail" options={{ title: n.recipe }} />
+            <Stack.Screen name="recipes/favorites" options={{ title: n.savedRecipes }} />
+            <Stack.Screen name="settings/diet" options={{ title: n.diet }} />
+            <Stack.Screen name="settings/notifications" options={{ title: n.reminders }} />
+            <Stack.Screen name="settings/poc" options={{ title: n.poc }} />
+            <Stack.Screen name="settings/language" options={{ title: n.language }} />
           </Stack>
         </ProfileProvider>
       </AuthProvider>

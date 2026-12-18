@@ -1,0 +1,13 @@
+# Open Settings > Reminders and check the scheduled count equals N.
+appId: host.exp.exponent
+---
+- runFlow: _tabs.yaml
+- tapOn: "Settings"
+- tapOn:
+    id: profile-reminders
+- extendedWaitUntil:
+    visible: "${N} reminder\\(s\\) currently scheduled on this phone\\."
+    timeout: 15000
+- takeScreenshot: ${SHOT}
+- pressKey: back
+

@@ -58,7 +58,7 @@ const add = (name: string, category: 'vegetables' | 'dairy' | 'eggs', days: numb
 const ids = [(await add('tomato', 'vegetables', 1)).id, (await add('spinach', 'vegetables', 2)).id, (await add('egg', 'eggs', 10)).id, (await add('milk', 'dairy', 5)).id];
 for (let i = 0; i < runs; i++) {
   try {
-    const r = await recipes.generate('poc', { itemIds: ids, confirmedIngredients: [], count: 3 });
+    const r = await recipes.generate('poc', { itemIds: ids, confirmedIngredients: [], count: 3, includeExpiringInventory: false });
     results.push({ kind: 'recipes', run: i, ok: true, count: r.recipes.length, rejected: r.rejected, latencyMs: r.latencyMs, strictValid: r.strictValid, recipes: r.recipes });
   } catch (e) {
     results.push({ kind: 'recipes', run: i, ok: false, error: String((e as Error).message) });
@@ -69,7 +69,7 @@ for (let i = 0; i < runs; i++) {
 const broken: AiProvider = { name: 'mock', model: 'broken', recognize: async () => '{"items": [', generate: async () => 'not json' };
 let fallback = 'not triggered';
 try {
-  await new RecipeService(broken, log, 5000, inventory, profiles).generate('poc', { itemIds: ids, confirmedIngredients: [], count: 1 });
+  await new RecipeService(broken, log, 5000, inventory, profiles).generate('poc', { itemIds: ids, confirmedIngredients: [], count: 1, includeExpiringInventory: false });
 } catch (e) {
   fallback = `handled: ${(e as { status?: number }).status} ${(e as Error).message}`;
 }

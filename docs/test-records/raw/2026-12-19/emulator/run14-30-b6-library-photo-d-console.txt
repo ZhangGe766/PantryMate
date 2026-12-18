@@ -1,0 +1,33 @@
+Running on pm35
+ > Flow 30-b6-library-photo
+Run _open.yaml...
+  Launch app "host.exp.exponent"... COMPLETED
+  Open exp://10.0.2.2:8082... COMPLETED
+  Assert that "Continue|Go home|Inventory|¿â´æ" is visible... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _tabs.yaml...
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)...
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)... SKIPPED
+    Run flow when "Inventory" is not visible...
+    Run flow when "Inventory" is not visible... SKIPPED
+  Run _tabs.yaml... COMPLETED
+Run _open.yaml... COMPLETED
+Tap on "Add"... COMPLETED
+Tap on id: add-photo... COMPLETED
+Tap on id: photo-library... COMPLETED
+Assert that "Photos|Albums|Select.*|Recent.*" is visible... COMPLETED
+Take screenshot b6-picker... COMPLETED
+Tap on "Photo taken on .*"... COMPLETED
+Assert that id: confirm-add-row is visible... COMPLETED
+Take screenshot b6-review-screen... COMPLETED

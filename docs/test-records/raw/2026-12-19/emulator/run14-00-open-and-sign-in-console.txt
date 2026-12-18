@@ -1,0 +1,28 @@
+Running on pm35
+ > Flow 00-open-and-sign-in
+Open exp://10.0.2.2:8082... COMPLETED
+Assert that "Continue|I already have an account|Go home" is visible... COMPLETED
+Run _dismiss-dev-menu.yaml...
+  Run flow when "Continue" is visible...
+    Tap on "Continue"... COMPLETED
+  Run flow when "Continue" is visible... COMPLETED
+  Run flow when "Go home" is visible...
+    Press Back key... COMPLETED
+  Run flow when "Go home" is visible... COMPLETED
+Run _dismiss-dev-menu.yaml... COMPLETED
+Run _dismiss-dev-menu.yaml...
+  Run flow when "Continue" is visible...
+  Run flow when "Continue" is visible... SKIPPED
+  Run flow when "Go home" is visible...
+  Run flow when "Go home" is visible... SKIPPED
+Run _dismiss-dev-menu.yaml... COMPLETED
+Assert that "I already have an account" is visible... COMPLETED
+Tap on "I already have an account"... COMPLETED
+Tap on id: auth-email... COMPLETED
+Input text ${EMAIL}... COMPLETED
+Tap on id: auth-password... COMPLETED
+Input text dev-only-123... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on id: auth-submit... COMPLETED
+Assert that id: auth-submit is not visible... COMPLETED
+Take screenshot maestro/emulator/out/00-signed-in... COMPLETED

@@ -1,0 +1,22 @@
+# Go back until the bottom tab bar is visible, then make sure the UI is in English
+# (the flows match English labels; see the emulator test record for why this guard exists).
+appId: host.exp.exponent
+---
+- repeat:
+    times: 3
+    while:
+      notVisible: "Inventory|库存|คลัง.*"
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      notVisible: "Inventory"
+    commands:
+      - takeScreenshot: unexpected-language
+      - tapOn:
+          point: "90%,95%"
+      - tapOn:
+          id: settings-lang-en
+      - extendedWaitUntil:
+          visible: "Inventory"
+          timeout: 10000

@@ -16,6 +16,11 @@ export interface AiCallOptions<TStrict, TLenient> {
   countOf: (v: TLenient) => number;
 }
 
+/** Provider overload (HTTP 503 "high demand" / 429 quota), as opposed to a bad answer. */
+function isOverload(error: string): boolean {
+  return error.startsWith('provider_error') && /\b(503|429)\b|UNAVAILABLE|RESOURCE_EXHAUSTED/.test(error);
+}
+
 /** Strip ```json fences that some models add despite JSON mode. */
 export function extractJson(text: string): unknown {
   const trimmed = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -45,6 +50,12 @@ export async function callAi<TStrict, TLenient>(o: AiCallOptions<TStrict, TLenie
       const isTimeout = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
       lastError = isTimeout ? 'timeout' : `provider_error: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300);
       if (isTimeout) break;
+      // Overload (HTTP 503 "high demand", 429): wait briefly before the retry instead of
+      // retrying at once. 2026-12-18 recipe benchmark run 1: 28/44 calls failed with 503.
+      if (attempts < maxAttempts && isOverload(lastError)) {
+        const wait = Math.min(1000, (o.timeoutMs - (performance.now() - started)) / 4);
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      }
       continue;
     }
     let json: unknown;
@@ -76,6 +87,10 @@ export async function callAi<TStrict, TLenient>(o: AiCallOptions<TStrict, TLenie
   });
   if (lastError === 'timeout') {
     throw new AppError(504, 'AI_TIMEOUT', 'The AI service took too long. Please retry or enter items manually.');
+  }
+  // Overload is not a bad answer: say "busy" so the user retries later (2026-12-19 run 3: 8/13 failures were 503).
+  if (isOverload(lastError)) {
+    throw new AppError(503, 'AI_BUSY', 'The AI service is busy right now. Please try again in a moment or enter items manually.', { reason: lastError });
   }
   throw new AppError(502, 'AI_UNAVAILABLE', 'The AI service returned an unusable answer. Please retry or enter items manually.', { reason: lastError });
 }

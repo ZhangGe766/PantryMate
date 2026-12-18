@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Button, Card, Chip, ChipRow, DemoAiBanner, Empty, Field, FoodCheckNote, Notice, P, Screen, Stepper } from '../../src/components/ui';
 import { api } from '../../src/lib/api';
-import { isIsoDate, prettyDate, todayIso } from '../../src/lib/dates';
+import { useI18n } from '../../src/i18n';
+import { isIsoDate, todayIso } from '../../src/lib/dates';
 import { drafts } from '../../src/lib/drafts';
-import { CATEGORY_LABEL, ZONE_LABEL } from '../../src/lib/labels';
 import { reminderSettings, useProfile } from '../../src/lib/profile';
 import { applyReference, editIdentity, newRow, setDate, setDays, validateRows, type ReviewRow } from '../../src/lib/reviewRows';
 import { CATEGORIES, ZONES } from '../../src/lib/types';
@@ -19,6 +19,8 @@ import { remindersForNewItem } from '../../src/notifications/scheduler';
  */
 export default function ConfirmScreen() {
   const { profile, refreshPermission } = useProfile();
+  const { t, date } = useI18n();
+  const c = t.confirm;
   const draft = drafts.recognition;
   const [rows, setRows] = useState<ReviewRow[]>(() => (draft?.candidates ?? []).map((c) => newRow({ name: c.name, category: c.category, confidence: c.confidence })));
   const [mode, setMode] = useState<'review' | 'store'>('review');
@@ -60,7 +62,7 @@ export default function ConfirmScreen() {
   }
 
   async function saveAll() {
-    if (problems.length) return setError(`Still missing — ${problems.join('; ')}`);
+    if (problems.length) return setError(c.stillMissing(problems.join(c.listSep)));
     setBusy('save');
     setError(null);
     let saved = 0;
@@ -77,27 +79,28 @@ export default function ConfirmScreen() {
       drafts.recognition = null;
       router.dismissTo('/(tabs)/inventory');
     } catch (e) {
-      setError(`${saved ? `${saved} item(s) saved. ` : ''}${(e as Error).message}`);
+      setError(`${saved ? c.savedSome(saved) : ''}${(e as Error).message}`);
     } finally {
       setBusy(null);
     }
   }
 
   function findRecipes() {
-    drafts.recipeRequest = { confirmedIngredients: ready.map((r) => ({ name: r.name.trim(), category: r.category })) };
+    // Flow C: photo ingredients are combined with the user's own Expiring Soon stock (server side).
+    drafts.recipeRequest = { confirmedIngredients: ready.map((r) => ({ name: r.name.trim(), category: r.category })), includeExpiringInventory: true };
     router.push('/recipes/results');
   }
 
   return (
     <Screen>
       <DemoAiBanner source={draft?.source} />
-      {draft ? <P muted className="text-sm">Analysed in {(draft.latencyMs / 1000).toFixed(1)} s · photo {(draft.imageBytes / 1024).toFixed(0)} KB</P> : null}
+      {draft ? <P muted className="text-sm">{c.analysed((draft.latencyMs / 1000).toFixed(1), (draft.imageBytes / 1024).toFixed(0))}</P> : null}
       {rows.length === 0 ? (
-        <Empty title="No ingredients recognised" body="Try another photo with better light, or add items yourself." action={<Button title="Retake photo" onPress={() => router.replace('/scan/photo')} />} />
+        <Empty title={c.noneTitle} body={c.noneBody} action={<Button title={c.retake} onPress={() => router.replace('/scan/photo')} />} />
       ) : mode === 'review' ? (
-        <Notice>Step 1 of 2 · Check each suggestion. Edit names, fix categories, remove wrong items or add missing ones.</Notice>
+        <Notice>{c.step1}</Notice>
       ) : (
-        <Notice>Step 2 of 2 · Set where each item is stored, how much, and its expiry date. Use the printed date, or a storage reference you can adjust.</Notice>
+        <Notice>{c.step2}</Notice>
       )}
 
       {rows.map((r) => (
@@ -105,70 +108,70 @@ export default function ConfirmScreen() {
           <View className="flex-row items-end gap-2">
             <View className="flex-1">
               <Field
-                label={r.confidence != null ? `Ingredient (AI confidence ${Math.round(r.confidence * 100)}%)` : 'Ingredient'}
+                label={r.confidence != null ? c.ingredientConfidence(Math.round(r.confidence * 100)) : c.ingredient}
                 value={r.name}
                 onChangeText={(v) => patch(r.key, (x) => editIdentity(x, { name: v }))}
               />
             </View>
-            <Pressable accessibilityLabel={`Remove ${r.name}`} onPress={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} className="h-12 items-center justify-center rounded-xl bg-expired-bg px-3">
-              <Text className="font-semibold text-expired">Remove</Text>
+            <Pressable accessibilityLabel={c.removeA11y(r.name)} onPress={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} className="h-12 items-center justify-center rounded-xl bg-expired-bg px-3">
+              <Text className="font-semibold text-expired">{c.remove}</Text>
             </Pressable>
           </View>
-          {r.confidence != null && r.confidence < 0.6 ? <Text className="text-sm text-expired">Low confidence — please double-check this one.</Text> : null}
+          {r.confidence != null && r.confidence < 0.6 ? <Text className="text-sm text-expired">{c.lowConfidence}</Text> : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
-            {CATEGORIES.map((c) => <Chip key={c} label={CATEGORY_LABEL[c]} selected={r.category === c} onPress={() => patch(r.key, (x) => editIdentity(x, { category: c }))} />)}
+            {CATEGORIES.map((cat) => <Chip key={cat} label={t.category[cat]} selected={r.category === cat} onPress={() => patch(r.key, (x) => editIdentity(x, { category: cat }))} />)}
           </ScrollView>
 
           {mode === 'store' ? (
             <>
               <ChipRow>
-                {ZONES.map((z) => <Chip key={z} testID={`confirm-zone-${z}`} label={ZONE_LABEL[z]} selected={r.zone === z} onPress={() => patch(r.key, (x) => editIdentity(x, { zone: z }))} />)}
+                {ZONES.map((z) => <Chip key={z} testID={`confirm-zone-${z}`} label={t.zone[z]} selected={r.zone === z} onPress={() => patch(r.key, (x) => editIdentity(x, { zone: z }))} />)}
               </ChipRow>
               <View className="flex-row items-end gap-4">
                 <View className="gap-1">
-                  <Text className="text-sm font-medium text-ink-muted">Quantity</Text>
+                  <Text className="text-sm font-medium text-ink-muted">{t.itemForm.quantity}</Text>
                   <Stepper value={r.quantity} onChange={(q) => patch(r.key, (x) => ({ ...x, quantity: q }))} step={r.quantity < 1 || !Number.isInteger(r.quantity) ? 0.5 : 1} min={0.5} />
                 </View>
                 <View className="flex-1">
-                  <Field label="Unit" value={r.unit} onChangeText={(v) => patch(r.key, (x) => ({ ...x, unit: v }))} placeholder="pcs, g, L" />
+                  <Field label={t.itemForm.unit} value={r.unit} onChangeText={(v) => patch(r.key, (x) => ({ ...x, unit: v }))} placeholder={t.itemForm.unitPlaceholder} />
                 </View>
               </View>
 
               {r.source === 'reference' && r.days != null ? (
                 <View className="flex-row items-center justify-between">
-                  <Text className="flex-1 text-ink">Storage time (days, editable)</Text>
+                  <Text className="flex-1 text-ink">{c.storageDays}</Text>
                   <Stepper testID="confirm-days" value={r.days} onChange={(d) => patch(r.key, (x) => setDays(x, d, today))} min={0} max={3650} />
                 </View>
               ) : null}
               <Field
-                label={r.source === 'reference' ? 'Expiry date (from storage reference, please check)' : 'Expiry date — printed on package (YYYY-MM-DD)'}
+                label={r.source === 'reference' ? c.expiryFromRef : c.expiryPrinted}
                 value={r.expiryDate}
                 onChangeText={(v) => patch(r.key, (x) => setDate(x, v))}
                 placeholder={today}
                 keyboardType="numbers-and-punctuation"
               />
-              {isIsoDate(r.expiryDate) ? <P muted className="text-sm">{prettyDate(r.expiryDate)}</P> : null}
-              <Button title="Storage reference for this item" variant="ghost" onPress={() => referenceOne(r)} loading={busy === `ref-${r.key}`} />
+              {isIsoDate(r.expiryDate) ? <P muted className="text-sm">{date(r.expiryDate)}</P> : null}
+              <Button title={c.refOne} variant="ghost" onPress={() => referenceOne(r)} loading={busy === `ref-${r.key}`} />
               {r.refNote ? <Notice>{r.refNote}</Notice> : null}
             </>
           ) : null}
         </Card>
       ))}
-      <Button testID="confirm-add-row" title="+ Add an ingredient" variant="ghost" onPress={() => setRows((rs) => [...rs, newRow()])} />
+      <Button testID="confirm-add-row" title={c.addRow} variant="ghost" onPress={() => setRows((rs) => [...rs, newRow()])} />
 
       {error ? <Notice tone="warn">{error}</Notice> : null}
       {ready.length > 0 && mode === 'review' ? (
         <>
-          <Button testID="confirm-to-inventory" title={`Add ${ready.length} to inventory`} onPress={() => setMode('store')} />
-          <Button testID="confirm-to-recipes" title="Find recipes with these" variant="secondary" onPress={findRecipes} />
+          <Button testID="confirm-to-inventory" title={c.toInventory(ready.length)} onPress={() => setMode('store')} />
+          <Button testID="confirm-to-recipes" title={c.toRecipes} variant="secondary" onPress={findRecipes} />
         </>
       ) : null}
       {ready.length > 0 && mode === 'store' ? (
         <>
-          <Button testID="confirm-reference-all" title="Suggest dates from storage reference" variant="secondary" onPress={referenceAll} loading={busy === 'ref'} />
-          <P muted className="text-sm">The AI never guesses expiry dates. Storage references (USDA FoodKeeper) are guidance; you confirm the final date.</P>
-          <Button testID="confirm-save" title={`Confirm & save ${ready.length} item(s)`} onPress={saveAll} loading={busy === 'save'} />
-          <Button title="Back to review" variant="ghost" onPress={() => setMode('review')} />
+          <Button testID="confirm-reference-all" title={c.refAll} variant="secondary" onPress={referenceAll} loading={busy === 'ref'} />
+          <P muted className="text-sm">{t.safety.aiNoDates}</P>
+          <Button testID="confirm-save" title={c.save(ready.length)} onPress={saveAll} loading={busy === 'save'} />
+          <Button title={c.back} variant="ghost" onPress={() => setMode('review')} />
         </>
       ) : null}
       <FoodCheckNote />

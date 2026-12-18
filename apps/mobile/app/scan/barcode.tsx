@@ -5,6 +5,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { Button, Loading, Notice, P, Screen } from '../../src/components/ui';
 import { api, ApiError } from '../../src/lib/api';
 import { ScanConfirmer } from '../../src/lib/barcode';
+import { useI18n } from '../../src/i18n';
 
 const TYPES = ['ean13', 'ean8', 'upc_a', 'upc_e'] as const;
 
@@ -17,6 +18,8 @@ type State =
 export default function BarcodeScreen() {
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const poc = mode === 'poc';
+  const { t } = useI18n();
+  const b = t.barcode;
   const [permission, requestPermission] = useCameraPermissions();
   const [state, setState] = useState<State>({ kind: 'scanning' });
   const [log, setLog] = useState<{ t: string; type: string; data: string }[]>([]);
@@ -47,7 +50,7 @@ export default function BarcodeScreen() {
         setState({ kind: 'notFound', code });
       }
     } catch (e) {
-      setState({ kind: 'failed', code, message: e instanceof ApiError ? e.message : 'Lookup failed.' });
+      setState({ kind: 'failed', code, message: e instanceof ApiError ? e.message : t.errors.lookupFailed });
     }
   }
 
@@ -62,9 +65,9 @@ export default function BarcodeScreen() {
   if (!permission.granted) {
     return (
       <Screen>
-        <P>PantryMate needs the camera to read barcodes. Photos are not taken in this mode.</P>
-        <Button title="Allow camera" onPress={requestPermission} />
-        <Button title="Enter item manually" variant="ghost" onPress={() => router.replace('/item/new')} />
+        <P>{b.cameraNeeded}</P>
+        <Button title={b.allowCamera} onPress={requestPermission} />
+        <Button title={b.enterItemManually} variant="ghost" onPress={() => router.replace('/item/new')} />
       </Screen>
     );
   }
@@ -77,31 +80,31 @@ export default function BarcodeScreen() {
         <View className="flex-1 bg-white" />
       )}
       <View className="gap-3 bg-white p-4 pb-8">
-        {state.kind === 'scanning' && !poc ? <P muted>Point the camera at the barcode on the package.</P> : null}
-        {state.kind === 'looking' ? <Loading label={`Looking up ${state.code}…`} /> : null}
+        {state.kind === 'scanning' && !poc ? <P muted>{b.point}</P> : null}
+        {state.kind === 'looking' ? <Loading label={b.lookingUp(state.code)} /> : null}
         {state.kind === 'notFound' ? (
           <>
-            <Notice>No product found for {state.code}. You can enter it manually; the barcode is kept.</Notice>
-            <Button testID="barcode-manual" title="Enter manually" onPress={() => manual(state.code)} />
-            <Button title="Scan again" variant="ghost" onPress={again} />
+            <Notice>{b.notFound(state.code)}</Notice>
+            <Button testID="barcode-manual" title={b.enterManually} onPress={() => manual(state.code)} />
+            <Button title={b.scanAgain} variant="ghost" onPress={again} />
           </>
         ) : null}
         {state.kind === 'failed' ? (
           <>
             <Notice tone="warn">{state.message}</Notice>
-            <Button title="Try again" onPress={again} />
-            <Button testID="barcode-manual" title="Enter manually" variant="secondary" onPress={() => manual(state.code)} />
+            <Button title={t.common.tryAgain} onPress={again} />
+            <Button testID="barcode-manual" title={b.enterManually} variant="secondary" onPress={() => manual(state.code)} />
           </>
         ) : null}
         {poc ? (
           <ScrollView style={{ maxHeight: 220 }}>
-            <Text className="font-semibold text-ink">PoC-3 decoded barcodes: {log.length}</Text>
+            <Text className="font-semibold text-ink">{b.pocDecoded(log.length)}</Text>
             {log.map((x) => (
               <Text key={x.data} className="font-mono text-sm text-ink">{x.t}  {x.type}  {x.data}</Text>
             ))}
           </ScrollView>
         ) : null}
-        {state.kind === 'scanning' ? <Button title="Enter manually instead" variant="ghost" onPress={() => router.replace('/item/new')} /> : null}
+        {state.kind === 'scanning' ? <Button title={b.enterInstead} variant="ghost" onPress={() => router.replace('/item/new')} /> : null}
       </View>
     </View>
   );

@@ -1,3 +1,5 @@
+import { formatDate } from '../i18n/core';
+
 /** Local calendar helpers. Expiry dates are plain YYYY-MM-DD calendar dates. */
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -36,9 +38,7 @@ export function deviceTimeZone(): string {
   }
 }
 
+/** Date in the current UI language (see i18n/core formatDate). Components use useI18n().date. */
 export function prettyDate(iso: string): string {
-  if (!isIsoDate(iso)) return iso;
-  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${d} ${months[m - 1]} ${y}`;
+  return formatDate(iso);
 }

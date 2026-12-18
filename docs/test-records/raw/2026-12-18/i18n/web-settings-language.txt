@@ -1,0 +1,7 @@
+OK   register
+OK   settings tab labelled 设置
+OK   switch to ไทย in settings
+OK   switch to English in settings
+OK   choice kept after reload
+OK   more options page
+page errors: 0

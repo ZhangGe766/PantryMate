@@ -1,0 +1,19 @@
+# Add an item by hand: NAME, DAYS (expiry = today + DAYS).
+appId: host.exp.exponent
+---
+- runFlow: _tabs.yaml
+- tapOn: "Add"
+- tapOn:
+    id: add-manual
+- tapOn:
+    id: item-name
+- inputText: ${NAME}
+- tapOn: "Category"
+- runFlow:
+    file: _date.yaml
+    env:
+      DAYS: ${DAYS}
+- runFlow:
+    file: _set-expiry-and-save.yaml
+
+

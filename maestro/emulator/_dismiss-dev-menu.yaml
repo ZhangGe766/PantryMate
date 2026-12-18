@@ -1,0 +1,14 @@
+# Expo Go shows its developer menu on first open; close it.
+# (conditional runFlow instead of an optional tap, so no "warned" step is recorded)
+appId: host.exp.exponent
+---
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      visible: "Go home"
+    commands:
+      - pressKey: back

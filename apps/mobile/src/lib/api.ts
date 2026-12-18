@@ -1,4 +1,5 @@
 import { File } from 'expo-file-system';
+import { apiErrorText } from '../i18n/core';
 import { API_URL } from './config';
 import type {
   BarcodeProduct, BarcodeSource, Dashboard, Item, ItemInput, Profile, RecognitionResponse, Recipe, RecipeResponse, SavedRecipe, ShelfLifeReference,
@@ -34,7 +35,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
     res = await fetch(`${API_URL}${path}`, { ...init, headers, signal: controller.signal });
   } catch (e) {
     console.warn(`[api] ${init.method ?? 'GET'} ${path} failed: ${(e as Error)?.message ?? String(e)}`);
-    throw new ApiError(0, 'NETWORK', 'Cannot reach the PantryMate server. Check your connection and try again.');
+    throw new ApiError(0, 'NETWORK', apiErrorText('NETWORK', undefined));
   } finally {
     clearTimeout(timer);
   }
@@ -43,7 +44,9 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
   if (!res.ok && !(res.status === 404 && body && body.found === false)) {
     if (res.status === 401) onUnauthorized();
     const e = body?.error ?? {};
-    throw new ApiError(res.status, e.code ?? 'HTTP_' + res.status, e.message ?? 'Something went wrong', e.details);
+    const code: string = e.code ?? 'HTTP_' + res.status;
+    // Known codes are shown in the UI language; others fall back to the server's message.
+    throw new ApiError(res.status, code, apiErrorText(code, e.message), e.details);
   }
   return body as T;
 }
@@ -80,8 +83,9 @@ export const api = {
     fd.append('photo', new File(photoUri) as unknown as Blob, 'photo.jpg');
     return request<RecognitionResponse>('/api/v1/recognitions', { method: 'POST', body: fd, timeoutMs: 30_000 });
   },
-  generateRecipes: (body: { itemIds?: string[]; confirmedIngredients?: { name: string; category?: string }[]; count?: number }) =>
-    request<RecipeResponse>('/api/v1/recipes/generate', { ...json('POST', body), timeoutMs: 30_000 }),
+  // 40 s: the server may ask the model twice (15 s each) when every idea broke a diet rule (FR-F6-05).
+  generateRecipes: (body: { itemIds?: string[]; confirmedIngredients?: { name: string; category?: string }[]; includeExpiringInventory?: boolean; count?: number }) =>
+    request<RecipeResponse>('/api/v1/recipes/generate', { ...json('POST', body), timeoutMs: 40_000 }),
   listSaved: () => request<{ items: SavedRecipe[] }>('/api/v1/recipes/saved'),
   saveRecipe: (recipe: Recipe) => request<SavedRecipe>('/api/v1/recipes/saved', json('POST', { recipe })),
   unsaveRecipe: (id: string) => request<void>(`/api/v1/recipes/saved/${id}`, { method: 'DELETE' }),

@@ -16,6 +16,7 @@
     "e2e:inventory": "tsx scripts/e2e-inventory.ts",
     "e2e:recognition": "tsx scripts/e2e-recognition.ts",
     "bench:recognition": "tsx scripts/bench-recognition.ts",
+    "bench:recipes": "tsx scripts/bench-recipes.ts",
     "token": "tsx scripts/print-token.ts",
     "contract": "npx --yes newman@6 run ../../postman/PantryMate.postman_collection.json --working-dir ../../postman"
   },

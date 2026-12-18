@@ -1,0 +1,71 @@
+Running on pm35
+ > Flow 20-c8-test-notification
+Swipe from (50%,0%) to (50%,70%) in 400 ms... COMPLETED
+Run flow when "Clear all" is visible...
+Run flow when "Clear all" is visible... SKIPPED
+Press Back key... COMPLETED
+Assert that "PantryMate test reminder" is not visible... COMPLETED
+Run _open.yaml...
+  Open exp://10.0.2.2:8082... COMPLETED
+  Assert that "Continue|Go home|Inventory|¿â´æ|Device checks \(PoC\)|Reminders|Add item" is visible... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _tabs.yaml...
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)...
+      Press Back key... COMPLETED
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)... COMPLETED
+    Run flow when "Inventory" is not visible...
+    Run flow when "Inventory" is not visible... SKIPPED
+  Run _tabs.yaml... COMPLETED
+Run _open.yaml... COMPLETED
+Tap on "Settings"... COMPLETED
+Tap on "Device checks"... COMPLETED
+Scrolling DOWN until "Schedule test in 15 s" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Schedule test in 15 s"... COMPLETED
+Assert that ".*Scheduled test .*" is visible... COMPLETED
+Take screenshot c8-scheduled-15s... COMPLETED
+Press Home key... COMPLETED
+Swipe from (50%,0%) to (50%,70%) in 400 ms... COMPLETED
+Assert that "PantryMate test reminder" is visible... COMPLETED
+Take screenshot c8-fired-in-background... COMPLETED
+Press Back key... COMPLETED
+Run _open.yaml...
+  Open exp://10.0.2.2:8082... COMPLETED
+  Assert that "Continue|Go home|Inventory|¿â´æ|Device checks \(PoC\)|Reminders|Add item" is visible... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _dismiss-dev-menu.yaml...
+    Run flow when "Continue" is visible...
+    Run flow when "Continue" is visible... SKIPPED
+    Run flow when "Go home" is visible...
+    Run flow when "Go home" is visible... SKIPPED
+  Run _dismiss-dev-menu.yaml... COMPLETED
+  Run _tabs.yaml...
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)...
+      Press Back key... COMPLETED
+    Repeat while "Inventory|¿â´æ|????.*" is not visible (up to 3 times)... COMPLETED
+    Run flow when "Inventory" is not visible...
+    Run flow when "Inventory" is not visible... SKIPPED
+  Run _tabs.yaml... COMPLETED
+Run _open.yaml... COMPLETED
+Tap on "Settings"... COMPLETED
+Tap on "Device checks"... COMPLETED
+Scrolling DOWN until "Schedule test in 60 s" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Schedule test in 60 s"... COMPLETED
+Tap on "Cancel last scheduled test"... COMPLETED
+Assert that ".*Cancelled .*still scheduled: no \(PASS\)" is visible... COMPLETED
+Take screenshot c8-cancelled... COMPLETED

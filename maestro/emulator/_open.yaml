@@ -1,0 +1,14 @@
+# Cold-start the app in Expo Go (session is kept) and close the developer menu if it shows.
+appId: host.exp.exponent
+---
+- launchApp:
+    stopApp: true
+- openLink: exp://10.0.2.2:8082
+- extendedWaitUntil:
+    visible: "Continue|Go home|Inventory|库存"
+    timeout: 120000
+- runFlow:
+    file: _dismiss-dev-menu.yaml
+- runFlow:
+    file: _dismiss-dev-menu.yaml
+- runFlow: _tabs.yaml

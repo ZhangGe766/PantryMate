@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { api } from '../lib/api';
-import { addDaysIso, isIsoDate, prettyDate, todayIso } from '../lib/dates';
-import { CATEGORY_LABEL, ZONE_LABEL } from '../lib/labels';
+import { useI18n } from '../i18n';
+import { shelfNote } from '../lib/reviewRows';
+import { addDaysIso, isIsoDate, todayIso } from '../lib/dates';
 import { CATEGORIES, ZONES, type Category, type ExpirySource, type ItemInput, type Zone } from '../lib/types';
 import { Button, Chip, ChipRow, Field, Notice, P, Stepper } from './ui';
 
-const SOURCE_LABEL: Record<ExpirySource, string> = { printed: 'Printed on package', reference: 'Storage reference', manual: 'My estimate' };
+const SOURCES: ExpirySource[] = ['printed', 'reference', 'manual'];
 
 export function ItemForm({
   initial, submitLabel, onSubmit, testIDPrefix = 'item',
@@ -16,6 +17,8 @@ export function ItemForm({
   onSubmit: (v: ItemInput) => Promise<void>;
   testIDPrefix?: string;
 }) {
+  const { t, date } = useI18n();
+  const f = t.itemForm;
   const [name, setName] = useState(initial.name ?? '');
   const [category, setCategory] = useState<Category>(initial.category ?? 'other');
   const [zone, setZone] = useState<Zone>(initial.zone ?? 'fridge');
@@ -39,7 +42,7 @@ export function ItemForm({
         setExpiryDate(ref.suggestedExpiryDate);
         setSource('reference');
       }
-      setRefNote(ref.note);
+      setRefNote(shelfNote(ref, zone));
     } catch (e) {
       setRefNote((e as Error).message);
     } finally {
@@ -55,10 +58,10 @@ export function ItemForm({
 
   async function submit() {
     const e: Record<string, string> = {};
-    if (!name.trim()) e.name = 'Enter a name';
-    if (!isIsoDate(expiryDate)) e.expiryDate = 'Enter a date as YYYY-MM-DD';
-    if (!unit.trim()) e.unit = 'Enter a unit';
-    if (quantity <= 0) e.quantity = 'Quantity must be more than 0';
+    if (!name.trim()) e.name = f.errName;
+    if (!isIsoDate(expiryDate)) e.expiryDate = f.errDate;
+    if (!unit.trim()) e.unit = f.errUnit;
+    if (quantity <= 0) e.quantity = f.errQty;
     setErrors(e);
     if (Object.keys(e).length) return;
     setSaving(true);
@@ -78,64 +81,64 @@ export function ItemForm({
   const today = todayIso();
   return (
     <View className="gap-4">
-      {initial.barcode ? <P muted>Barcode {initial.barcode}{initial.brand ? ` · ${initial.brand}` : ''}</P> : null}
-      <Field testID={`${testIDPrefix}-name`} label="Name" value={name} onChangeText={setName} placeholder="e.g. Milk" error={errors.name} />
+      {initial.barcode ? <P muted>{f.barcode(initial.barcode, initial.brand)}</P> : null}
+      <Field testID={`${testIDPrefix}-name`} label={f.name} value={name} onChangeText={setName} placeholder={f.namePlaceholder} error={errors.name} />
 
       <View className="gap-2">
-        <Text className="text-sm font-medium text-ink-muted">Category</Text>
+        <Text className="text-sm font-medium text-ink-muted">{f.category}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
           {CATEGORIES.map((c) => (
-            <Chip key={c} testID={`cat-${c}`} label={CATEGORY_LABEL[c]} selected={category === c} onPress={() => setCategory(c)} />
+            <Chip key={c} testID={`cat-${c}`} label={t.category[c]} selected={category === c} onPress={() => setCategory(c)} />
           ))}
         </ScrollView>
       </View>
 
       <View className="gap-2">
-        <Text className="text-sm font-medium text-ink-muted">Storage</Text>
+        <Text className="text-sm font-medium text-ink-muted">{f.storage}</Text>
         <ChipRow>
           {ZONES.map((z) => (
-            <Chip key={z} testID={`zone-${z}`} label={ZONE_LABEL[z]} selected={zone === z} onPress={() => setZone(z)} />
+            <Chip key={z} testID={`zone-${z}`} label={t.zone[z]} selected={zone === z} onPress={() => setZone(z)} />
           ))}
         </ChipRow>
       </View>
 
       <View className="flex-row items-end gap-4">
         <View className="gap-1">
-          <Text className="text-sm font-medium text-ink-muted">Quantity</Text>
+          <Text className="text-sm font-medium text-ink-muted">{f.quantity}</Text>
           <Stepper testID={`${testIDPrefix}-qty`} value={quantity} onChange={setQuantity} step={quantity < 1 || !Number.isInteger(quantity) ? 0.5 : 1} min={0.5} />
           {errors.quantity ? <Text className="text-sm text-expired">{errors.quantity}</Text> : null}
         </View>
         <View className="flex-1">
-          <Field testID={`${testIDPrefix}-unit`} label="Unit" value={unit} onChangeText={setUnit} placeholder="pcs, g, L" error={errors.unit} />
+          <Field testID={`${testIDPrefix}-unit`} label={f.unit} value={unit} onChangeText={setUnit} placeholder={f.unitPlaceholder} error={errors.unit} />
         </View>
       </View>
 
       <View className="gap-2">
         <Field
           testID={`${testIDPrefix}-expiry`}
-          label="Expiry date (YYYY-MM-DD)"
+          label={f.expiry}
           value={expiryDate}
           onChangeText={(v) => setDate(v)}
           placeholder={today}
           keyboardType="numbers-and-punctuation"
           error={errors.expiryDate}
         />
-        {isIsoDate(expiryDate) ? <P muted className="text-sm">{prettyDate(expiryDate)}</P> : null}
+        {isIsoDate(expiryDate) ? <P muted className="text-sm">{date(expiryDate)}</P> : null}
         <ChipRow>
-          <Chip label="Today" onPress={() => setDate(today, 'manual')} />
-          <Chip label="+3 days" onPress={() => setDate(addDaysIso(today, 3), 'manual')} />
-          <Chip label="+1 week" onPress={() => setDate(addDaysIso(today, 7), 'manual')} />
-          <Chip label="+1 month" onPress={() => setDate(addDaysIso(today, 30), 'manual')} />
+          <Chip label={f.today} onPress={() => setDate(today, 'manual')} />
+          <Chip label={f.plus3} onPress={() => setDate(addDaysIso(today, 3), 'manual')} />
+          <Chip label={f.plus1w} onPress={() => setDate(addDaysIso(today, 7), 'manual')} />
+          <Chip label={f.plus1m} onPress={() => setDate(addDaysIso(today, 30), 'manual')} />
         </ChipRow>
-        <Button testID={`${testIDPrefix}-use-reference`} title="Suggest from storage reference" variant="secondary" onPress={useReference} loading={refLoading} />
+        <Button testID={`${testIDPrefix}-use-reference`} title={f.suggest} variant="secondary" onPress={useReference} loading={refLoading} />
         {refNote ? <Notice>{refNote}</Notice> : null}
-        <Text className="text-sm font-medium text-ink-muted">Where does this date come from?</Text>
+        <Text className="text-sm font-medium text-ink-muted">{f.sourceQuestion}</Text>
         <ChipRow>
-          {(Object.keys(SOURCE_LABEL) as ExpirySource[]).map((s) => (
-            <Chip key={s} label={SOURCE_LABEL[s]} selected={source === s} onPress={() => setSource(s)} />
+          {SOURCES.map((s) => (
+            <Chip key={s} label={t.source[s]} selected={source === s} onPress={() => setSource(s)} />
           ))}
         </ChipRow>
-        <P muted className="text-sm">You confirm the final date. Storage references are guidance, not a food-safety guarantee.</P>
+        <P muted className="text-sm">{t.safety.referenceGuidance}</P>
       </View>
 
       {submitError ? <Notice tone="warn">{submitError}</Notice> : null}
