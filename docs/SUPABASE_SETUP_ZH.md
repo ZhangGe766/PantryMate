@@ -17,7 +17,7 @@
 ```
 cd C:\dev\PantryMate
 git fetch origin
-git checkout claude/project-thread-zzfw8s-poc2
+git checkout claude/project-thread-zzfw8s
 git pull
 cd apps\api
 npm install
