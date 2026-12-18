@@ -67,6 +67,9 @@
 | ADR-021 | 到期日为纯日历日期；“今天”按用户资料中的 IANA 时区计算（App 登录时同步设备时区） | 避免 UTC 与本地日期差一天的问题 | Accepted |
 | ADR-022 | 饮食/过敏规则检查采用关键词表，分 violation（删除）与 uncertain（标记需核实）两级 | 可解释、可测试；明确其局限，不作安全保证 | Accepted |
 | ADR-023 | 表单 UI 使用 NativeWind（Tailwind 3.4）样式；日期输入用 YYYY-MM-DD 文本框 + 快捷按钮，不引入额外日期选择器依赖 | 保持依赖最少、Expo Go 可直接运行 | Accepted |
+| ADR-024 | 默认 Gemini 模型改为 `gemini-3.5-flash-lite`（仍可用 `GEMINI_MODEL` 配置；可选 `GEMINI_THINKING_LEVEL`） | 2026-12-18 PoC-4：`gemini-3.6-flash`/`3.5-flash`/`flash-latest` 高负载（503 或 >90 s 无响应），flash-lite 简单请求 1–2 s，11/11 调用合法且 < 10 s。见 [PoC-4 记录](test-records/poc/2026-12-18-poc-4-gemini.md) | Accepted（2026-12-18）；正式 AI 评估时再比较 flash 与 flash-lite 的准确率 |
+| ADR-025 | 发给模型的 JSON schema 去掉长度/数量/数值范围约束（`toModelSchema`），完整 Zod schema 仍在服务器端校验 | 完整食谱 schema 被 flash-lite 以 “too many states” 拒绝（400）；约束仍由 Zod 保证，ADR-008/019 不变 | Accepted（2026-12-18） |
+| ADR-026 | Android 通知频道创建失败时回退到默认频道，不阻塞提醒调度 | Expo Go（SDK 58，HONOR Android 15）中 `setNotificationChannelAsync` 抛出原生空指针；专用频道待 EAS dev build 复核 | Accepted（2026-12-18） |
 
 ## 4. 数据模型（实现见 `apps/api/src/repo/types.ts`，草稿 SQL 见 `supabase/migrations/0001_business_tables.sql`）
 
@@ -145,3 +148,4 @@ RecipeResponse = { recipes: Recipe[] }
 |---|---|---|
 | 0.1 | 2026-12-18 | 依据 Proposal v0.3.0 初次整理；ADR-001–012 已定，ADR-013–016 待确认 |
 | 0.2 | 2026-12-18 | ADR-015 接受、ADR-016 否决；新增 ADR-017–023；数据模型与 API 指向实际实现 |
+| 0.3 | 2026-12-18 | 真机 PoC 与 PoC-4 后新增 ADR-024–026 |

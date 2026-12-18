@@ -6,7 +6,7 @@ const EnvSchema = z.object({
   AUTH_MODE: z.enum(['dev', 'external']).default('dev'),
   AI_PROVIDER: z.enum(['gemini', 'mock']).default('mock'),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-3.6-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   AI_TIMEOUT_MS: z.coerce.number().int().min(1000).default(15000),
   DATA_FILE: z.string().optional(),
   AI_LOG_FILE: z.string().optional(),

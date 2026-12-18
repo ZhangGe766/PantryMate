@@ -1,0 +1,22 @@
+﻿{
+  "date": "2026-12-18T13:39:06.549Z",
+  "model": "gemini-3.6-flash",
+  "today": "2026-12-18",
+  "recognition": {
+    "calls": 0,
+    "meanMs": null,
+    "p95Ms": null,
+    "maxMs": null
+  },
+  "recipes": {
+    "calls": 5,
+    "meanMs": 15008,
+    "p95Ms": 15014,
+    "maxMs": 15014
+  },
+  "geminiCalls": 5,
+  "usable": 0,
+  "strictValid": 0,
+  "fallback": "handled: 502 The AI service returned an unusable answer. Please retry or enter items manually."
+}
+Raw results: data/poc4-1797601146550.json

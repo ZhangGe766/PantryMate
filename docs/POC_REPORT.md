@@ -11,12 +11,12 @@ Record: [test-records/poc/2026-12-18-poc-1-3-5-device.md](test-records/poc/2026-
 | PoC-1 RN + Expo | **PASS** | Booted in Expo Go, dev account created, tabs and Device checks open, API ping ok | iOS not tested |
 | PoC-2 Supabase | BLOCKED | — | Security owner's Supabase Auth/JWT verifier, RLS policies, Storage bucket |
 | PoC-3 Camera & barcode | **PASS** | 3/3 photos 2.2–2.3 MB → 65–82 KB (260–302 ms); 6/6 EAN-13 food barcodes decoded, digits match | UPC-A not tested |
-| PoC-4 Gemini | NOT RUN (no key) | Fallback logic unit-tested with test doubles | `GEMINI_API_KEY`; 5–10 sample kitchen photos |
+| PoC-4 Gemini | **PASS** | 11/11 real calls schema-valid; recognition mean 4.3 s, recipes max 9.1 s; malformed output → 502. [Record](test-records/poc/2026-12-18-poc-4-gemini.md) | Used web sample photos (Wikimedia Commons), not real kitchen photos; model switched to gemini-3.5-flash-lite because Flash models were overloaded (ADR-024) |
 | PoC-5 Local notifications | **PASS** | 2/2 alerts fired in background; cancel by ID 1/1 | Runs on Expo Go's default channel because creating the `expiry-reminders` channel crashes in Expo Go on this phone (handled by fallback); re-check in an EAS dev build |
 
 Three defects were found and fixed during the run (log placement, notification-channel crash, 0-byte file size); see the record.
 
-**Gate: not passed yet** — 3 of 5 PoCs pass on a physical phone; PoC-2 (blocked on security deliverable) and PoC-4 (needs Gemini key) remain.
+**Gate: not passed yet** — 4 of 5 PoCs pass (PoC-1/3/5 on a physical phone, PoC-4 with real Gemini calls); PoC-2 remains blocked on the security deliverable.
 
 ## Earlier status (2026-12-18, commit 594dbbe, before device run)
 

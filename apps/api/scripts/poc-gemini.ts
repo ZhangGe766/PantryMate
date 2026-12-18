@@ -21,7 +21,7 @@ import { RecognitionService } from '../src/services/recognition.js';
 import { RecipeService } from '../src/services/recipes.js';
 
 const key = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL ?? 'gemini-3.6-flash';
+const model = process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite';
 const dir = process.argv[2];
 const runs = Number(process.argv[3] ?? 5);
 if (!key || !dir) {

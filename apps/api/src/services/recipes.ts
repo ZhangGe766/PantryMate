@@ -1,3 +1,4 @@
+import { toModelSchema } from '../ai/modelSchema.js';
 import { z } from 'zod';
 import type { AiProvider } from '../ai/provider.js';
 import { checkIngredients } from '../domain/dietRules.js';
@@ -8,7 +9,7 @@ import { AiRecipeResponseSchema, type AiRecipe, type Profile, type Recipe, type 
 import { callAi } from './aiCall.js';
 import type { InventoryService, ItemView, ProfileService } from './inventory.js';
 
-const RESPONSE_SCHEMA = z.toJSONSchema(AiRecipeResponseSchema);
+const RESPONSE_SCHEMA = toModelSchema(AiRecipeResponseSchema);
 
 const LABEL: Record<string, string> = {
   peanuts: 'peanuts', tree_nuts: 'tree nuts', dairy: 'dairy/milk products', eggs: 'eggs', gluten: 'gluten (wheat, barley, rye)',

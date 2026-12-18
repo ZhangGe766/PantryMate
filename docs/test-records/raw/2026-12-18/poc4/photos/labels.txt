@@ -1,0 +1,6 @@
+p01.jpg: egg, parsley, salt, black pepper
+p02.jpg: carrot
+p03.jpg: apple
+p04.jpg: milk, almond milk, egg, english muffin, spinach, soy sauce, hot sauce, ketchup, mustard, mayonnaise, salad dressing, pickles
+p05.jpg: banana
+p06.jpg: garlic

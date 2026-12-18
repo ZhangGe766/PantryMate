@@ -1,3 +1,4 @@
+import { toModelSchema } from '../ai/modelSchema.js';
 import sharp from 'sharp';
 import { z } from 'zod';
 import type { AiProvider } from '../ai/provider.js';
@@ -23,7 +24,7 @@ Rules:
 - Ignore non-food objects. If no food is visible, return {"items": []}.
 Respond with JSON only: {"items":[{"name":string,"category":string,"confidence":number}]}`;
 
-const RESPONSE_SCHEMA = z.toJSONSchema(RecognitionStrictSchema);
+const RESPONSE_SCHEMA = toModelSchema(RecognitionStrictSchema);
 
 /** Normalise any upload to an upright JPEG ≤ 1024 px on the long side (FR-F5-02). */
 export async function normaliseImage(input: Buffer): Promise<Buffer> {

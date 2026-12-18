@@ -1,0 +1,372 @@
+{
+  "summary": {
+    "date": "2026-12-18T13:49:26.997Z",
+    "model": "gemini-3.5-flash-lite",
+    "today": "2026-12-18",
+    "recognition": {
+      "calls": 6,
+      "meanMs": 4612,
+      "p95Ms": 5573,
+      "maxMs": 5573
+    },
+    "recipes": {
+      "calls": 5,
+      "meanMs": 4318,
+      "p95Ms": 4768,
+      "maxMs": 4768
+    },
+    "geminiCalls": 11,
+    "usable": 6,
+    "strictValid": 6,
+    "fallback": "handled: 502 The AI service returned an unusable answer. Please retry or enter items manually."
+  },
+  "logs": [
+    {
+      "ts": "2026-12-18T13:48:43.032Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5573,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 4
+    },
+    {
+      "ts": "2026-12-18T13:48:48.222Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5087,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:48:53.477Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5229,
+      "attempts": 2,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:48:56.545Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3038,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 13
+    },
+    {
+      "ts": "2026-12-18T13:49:00.382Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3787,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:49:05.391Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4960,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T13:49:09.748Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4342,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":400,\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested),"
+    },
+    {
+      "ts": "2026-12-18T13:49:13.867Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4119,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":400,\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested),"
+    },
+    {
+      "ts": "2026-12-18T13:49:18.635Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4768,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":400,\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested),"
+    },
+    {
+      "ts": "2026-12-18T13:49:22.666Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4030,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":400,\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested),"
+    },
+    {
+      "ts": "2026-12-18T13:49:26.996Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4330,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":400,\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested),"
+    },
+    {
+      "ts": "2026-12-18T13:49:26.997Z",
+      "kind": "recipes",
+      "provider": "mock",
+      "model": "broken",
+      "latencyMs": 0,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "invalid_json"
+    }
+  ],
+  "results": [
+    {
+      "kind": "recognition",
+      "file": "p01.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "egg",
+          "category": "eggs",
+          "confidence": 0.99
+        },
+        {
+          "name": "black peppercorn",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "salt",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "parsley",
+          "category": "vegetables",
+          "confidence": 0.98
+        }
+      ],
+      "latencyMs": 5573,
+      "strictValid": true,
+      "imageBytes": 179910
+    },
+    {
+      "kind": "recognition",
+      "file": "p02.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "carrot",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 5087,
+      "strictValid": true,
+      "imageBytes": 208621
+    },
+    {
+      "kind": "recognition",
+      "file": "p03.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "apple",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 5229,
+      "strictValid": true,
+      "imageBytes": 111577
+    },
+    {
+      "kind": "recognition",
+      "file": "p04.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "pickle",
+          "category": "canned_jarred",
+          "confidence": 0.95
+        },
+        {
+          "name": "hot sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "soy sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "ketchup",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mustard",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mayonnaise",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "milk",
+          "category": "dairy",
+          "confidence": 0.95
+        },
+        {
+          "name": "coffee creamer",
+          "category": "dairy",
+          "confidence": 0.9
+        },
+        {
+          "name": "yogurt",
+          "category": "dairy",
+          "confidence": 0.9
+        },
+        {
+          "name": "egg",
+          "category": "eggs",
+          "confidence": 0.9
+        },
+        {
+          "name": "salsa",
+          "category": "canned_jarred",
+          "confidence": 0.9
+        },
+        {
+          "name": "barbecue sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "salad dressing",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        }
+      ],
+      "latencyMs": 3038,
+      "strictValid": true,
+      "imageBytes": 148445
+    },
+    {
+      "kind": "recognition",
+      "file": "p05.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "banana",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 3787,
+      "strictValid": true,
+      "imageBytes": 102532
+    },
+    {
+      "kind": "recognition",
+      "file": "p06.jpg",
+      "ok": true,
+      "items": [
+        {
+          "name": "garlic",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "latencyMs": 4960,
+      "strictValid": true,
+      "imageBytes": 83944
+    },
+    {
+      "kind": "recipes",
+      "run": 0,
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 1,
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 2,
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 3,
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually."
+    },
+    {
+      "kind": "recipes",
+      "run": 4,
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually."
+    }
+  ]
+}
