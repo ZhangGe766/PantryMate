@@ -8,7 +8,7 @@ import { isIsoDate } from '../../src/lib/dates';
 import { CATEGORY_LABEL, ZONE_LABEL } from '../../src/lib/labels';
 import { reminderSettings, useProfile } from '../../src/lib/profile';
 import { CATEGORIES, ZONES, type Category, type ExpirySource, type Zone } from '../../src/lib/types';
-import { syncItem } from '../../src/notifications/scheduler';
+import { remindersForNewItem } from '../../src/notifications/scheduler';
 
 interface Row {
   key: string;
@@ -25,7 +25,7 @@ const newRow = (p: Partial<Row> = {}): Row => ({ key: String(++seq), name: '', c
 
 /** Human-in-the-loop review (F5): nothing is saved or used until the user confirms here. */
 export default function ConfirmScreen() {
-  const { profile } = useProfile();
+  const { profile, refreshPermission } = useProfile();
   const draft = drafts.recognition;
   const [rows, setRows] = useState<Row[]>(() =>
     (draft?.candidates ?? []).map((c) => newRow({ name: c.name, category: c.category, confidence: c.confidence, zone: c.category === 'grains_pasta' || c.category === 'canned_jarred' || c.category === 'snacks' ? 'pantry' : 'fridge' })),
@@ -43,7 +43,8 @@ export default function ConfirmScreen() {
       const next = await Promise.all(
         rows.map(async (r) => {
           if (r.expiryDate) return r;
-          const ref = await api.shelfLife(r.category, r.zone).catch(() => null);
+          // Name-aware: FoodKeeper product match first, category estimate otherwise (ADR-030).
+          const ref = await api.shelfLife(r.category, r.zone, r.name).catch(() => null);
           return ref?.suggestedExpiryDate ? { ...r, expiryDate: ref.suggestedExpiryDate, source: 'reference' as const } : r;
         }),
       );
@@ -58,15 +59,21 @@ export default function ConfirmScreen() {
     if (missing.length) return setError(`Enter an expiry date (YYYY-MM-DD) for: ${missing.map((m) => m.name).join(', ')}`);
     setBusy(true);
     setError(null);
+    let saved = 0;
     try {
       for (const r of valid) {
         const item = await api.createItem({ name: r.name.trim(), category: r.category, zone: r.zone, quantity: 1, unit: 'pcs', expiryDate: r.expiryDate, expirySource: r.source });
-        await syncItem(item, reminderSettings(profile)).catch(() => undefined);
+        // Drop the row as soon as it is stored, so pressing save again after an error
+        // does not create the same item twice.
+        setRows((rs) => rs.filter((x) => x.key !== r.key));
+        saved += 1;
+        await remindersForNewItem(item, reminderSettings(profile));
       }
+      await refreshPermission();
       drafts.recognition = null;
       router.dismissTo('/(tabs)/inventory');
     } catch (e) {
-      setError((e as Error).message);
+      setError(`${saved ? `${saved} item(s) saved. ` : ''}${(e as Error).message}`);
     } finally {
       setBusy(false);
     }
@@ -103,7 +110,15 @@ export default function ConfirmScreen() {
           {mode === 'store' ? (
             <>
               <ChipRow>
-                {ZONES.map((z) => <Chip key={z} label={ZONE_LABEL[z]} selected={r.zone === z} onPress={() => update(r.key, { zone: z })} />)}
+                {ZONES.map((z) => (
+                  <Chip
+                    key={z}
+                    label={ZONE_LABEL[z]}
+                    selected={r.zone === z}
+                    // A storage-reference date depends on the zone, so clear it when the zone changes.
+                    onPress={() => update(r.key, r.source === 'reference' && r.zone !== z ? { zone: z, expiryDate: '', source: 'manual' } : { zone: z })}
+                  />
+                ))}
               </ChipRow>
               <Field
                 label={r.source === 'reference' ? 'Expiry date (storage reference, please check)' : 'Expiry date (YYYY-MM-DD)'}

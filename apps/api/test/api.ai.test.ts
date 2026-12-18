@@ -76,6 +76,17 @@ describe('AI recognition (F5)', () => {
     expect(slow.logs[0]).toMatchObject({ usable: false, error: 'timeout' });
   });
 
+  it('never passes freshness or expiry judgements through, and writes nothing to inventory (FR-F5-05, FR-F5-08)', async () => {
+    const out = { items: [{ name: 'milk', category: 'dairy', confidence: 0.9, expiryDate: '2026-12-20', fresh: true, safeToEat: 'yes' }] };
+    const { app } = makeApp({ ai: new FakeProvider([JSON.stringify(out)]) });
+    const res = await request(app).post('/api/v1/recognitions').set(AUTH).attach('photo', await jpeg(), 'p.jpg');
+    expect(res.status).toBe(200);
+    expect(res.body.items).toEqual([{ name: 'milk', category: 'dairy', confidence: 0.9 }]);
+    expect(JSON.stringify(res.body)).not.toMatch(/expiryDate|fresh|safe/i);
+    const inv = await request(app).get('/api/v1/items?status=all').set(AUTH);
+    expect(inv.body.items).toEqual([]);
+  });
+
   it('rejects missing, non-image and corrupt uploads', async () => {
     const { app } = makeApp();
     expect((await request(app).post('/api/v1/recognitions').set(AUTH)).status).toBe(400);
