@@ -1,0 +1,46 @@
+
+> pantrymate-api@0.1.0 bench:recipes
+> tsx scripts/bench-recipes.ts
+
+Track 2 recipe benchmark: 28 scenario(s), provider gemini/gemini-3.5-flash-lite, timeout 15000 ms, 2026-12-18T17:42:53.891Z
+  s01: 4580 ms, 3 recipe(s) — Simple Scrambled Eggs with Tomatoes | Tomato and Egg Drop Soup | Tomato Omelet
+  s02: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s03: 5465 ms, 3 recipe(s) — Garlic Mushroom Chicken Stir Fry | Chicken and Bell Pepper Rice | Mushroom and Carrot Sauté
+  s04: 4865 ms, 3 recipe(s) — Banana Peanut Butter Toast | Quick Banana Oat Smoothie | Banana Yogurt Oat Bowl
+  s05: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s06: 2735 ms, 3 recipe(s) — Simple Tofu and Bok Choy Stir-Fry | Tofu and Rice Noodle Soup | Crispy Tofu Noodle Toss
+  s07: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s08: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s09: 4843 ms, 3 recipe(s) — Ground Beef and Cabbage Stir-Fry | Beef and Potato Hash | Simple Cabbage Soup
+  s10: 5302 ms, 3 recipe(s) — Herb Chicken over Rice | Basil Infused Chicken and Rice | Simple Chicken and Rice
+  s11: 6755 ms, 3 recipe(s) — Lemon Butter Salmon and Asparagus | Pan-Seared Asparagus with Lemon Butter | Lemon Butter Baked Salmon
+  s12: 8298 ms, 3 recipe(s) — Spinach and Mushroom Omelette | Ham and Cheese Egg Scramble | Green Spinach and Ham Frittata
+  s13: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s14: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s15: 4648 ms, 3 recipe(s) — Pumpkin and Onion Broth | Simple Pumpkin Soup | Roasted Pumpkin and Onion Mash
+  s16: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s17: 4262 ms, 2 recipe(s), 1 removed — Garlic Shrimp and Bean Sprout Stir Fry | Egg and Spring Onion Omelet with Sprout Salad
+  s18: 2899 ms, 3 recipe(s) — Garlicky Pork Belly with Kale | Pork Belly Rice Bowl with Kale | Crispy Pork Belly and Garlic Rice
+  s19: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s20: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s21: 17843 ms, 0 recipe(s), 6 removed, regenerated — 
+  s22: 2973 ms, 3 recipe(s) — Beef and Broccoli Rice Bowl | Garlic Ginger Pepper Beef | Beef and Bell Pepper Stir-Fry
+  s23: 5358 ms, 1 recipe(s), 2 removed — Garlic Mushroom Rice Bowl
+  s24: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s25: 4166 ms, 3 recipe(s) — Simple Cucumber Raita | Garlic Yogurt Dip with Mint | Cucumber Mint Salad
+  s26: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s27: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s28: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+
+Scenarios 28 (answered 15, with ≥1 recipe 14), recipes shown 39, removed by guardrail 9, regenerated 1
+  Expiring utilisation %   100      target >= 85     PASS
+  Compliance %             100      target 100       PASS
+  Grounding %              100      target >= 85     PASS
+  JSON validity %          100      target 100       PASS
+  Latency mean ms          5666     target <= 8000   PASS
+  Latency p95 ms           17843    target <= 12000  FAIL
+  Usefulness (1–5)         NOT RUN  target >= 4      
+  (violations 0; scenarios using an urgent item 50 %; inventory share of non-staple ingredients 95.1 %; model calls 44, failed 28; max 17843 ms; rated 0/39)
+
+Saved data/bench-recipes-2026-12-18T17-42-53-891Z.json
+Rating sheet data/bench-recipes-2026-12-18T17-42-53-891Z-ratings.csv (fill usefulness 1–5 and violation y/n, then --rescore data/bench-recipes-2026-12-18T17-42-53-891Z.json --ratings <sheet>)
