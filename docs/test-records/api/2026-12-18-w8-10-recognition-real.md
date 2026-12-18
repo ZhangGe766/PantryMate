@@ -49,3 +49,11 @@ the latency target is at risk with the current model settings.
    the test account's folder). Fixed in `450c9bb`: a failed recognition deletes its photo; `e2e:recognition`
    now also checks the folder count is unchanged. Not yet re-run on the real project (NOT RUN). The 4 orphan
    files from these runs are still in the test account's `ingredient-photos` folder.
+
+## Run 4 — after `450c9bb` (parallel upload + delete photo on failure), commit `ee2036b`
+
+- Date: 2026-12-18 16:48 UTC, same PC, model, project and photos. Raw: [run 4](../raw/2026-12-18/w8-10/e2e-recognition-run4-output.txt), [JSON](../raw/2026-12-18/w8-10/e2e-recognition-2026-12-18T16-48-11-594Z.json)
+- Result: **FAIL 13/14.** Contract 3/3; recognition 5/6 (p04 → Gemini HTTP 503 "high demand", app returned 502 AI_UNAVAILABLE); HITL, owner download, confirm (egg 21 d, parsley 2 d → 201, on dashboard), cleanup: PASS.
+- **Orphan-photo fix verified:** new check `no-orphan-photos` PASS — folder count returned to 4 after the failed p04 call, i.e. the failed recognition left no file. The 4 files are the leftovers from runs 1 and 3 (before the fix).
+- Gemini calls: 6, usable 5, strict-valid 5/5; usable latency mean 5,801 ms, p95/max 8,652 ms (upload no longer adds to each request).
+- The no-reference date path of the fixed script was not exercised again (first candidates egg and parsley both have references) — still NOT RUN.

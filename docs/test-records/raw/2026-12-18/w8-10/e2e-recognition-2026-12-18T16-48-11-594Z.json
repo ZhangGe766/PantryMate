@@ -1,0 +1,353 @@
+{
+  "startedAt": "2026-12-18T16:48:11.594Z",
+  "model": "gemini-3.5-flash-lite",
+  "supabaseProjectHost": "ismodamhrjyszglxblui.supabase.co",
+  "account": "z***@Gmail.com",
+  "photoDir": "../../docs/test-records/raw/2026-12-18/poc4/photos",
+  "node": "v22.16.0",
+  "passed": 13,
+  "total": 14,
+  "latency": {
+    "calls": 6,
+    "meanMs": 5801,
+    "p95Ms": 8652,
+    "maxMs": 8652
+  },
+  "checks": [
+    {
+      "id": "no-token-401",
+      "group": "contract",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "id": "no-file-400",
+      "group": "contract",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "not-an-image-415",
+      "group": "contract",
+      "expect": "415",
+      "actual": "415",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "id": "p01.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 4 item(s) [egg/eggs, parsley/vegetables, salt/condiments_sauces, peppercorn/condiments_sauces] 6268 ms 176 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 6330
+    },
+    {
+      "id": "p02.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [carrot/vegetables] 7233 ms 204 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 7347
+    },
+    {
+      "id": "p03.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [apple/fruits] 5493 ms 109 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 5562
+    },
+    {
+      "id": "p04.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "502 0 item(s) [] undefined ms NaN KB strict=undefined photo=NOT stored {\"code\":\"AI_UNAVAILABLE\",\"message\":\"The AI service returned an unusable answer. Please retry or enter items manually.\",\"details\":{\"reason\":\"provider_error: {\\\"error\\\":{\\\"code\\\":503,\\\"message\\\":\\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\\"status\\\":\\\"UNAVAILABLE\\\"}}\"}}",
+      "pass": false,
+      "ms": 9294
+    },
+    {
+      "id": "p05.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [banana/fruits] 1685 ms 100 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 1739
+    },
+    {
+      "id": "p06.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [garlic/vegetables] 5477 ms 82 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 5528
+    },
+    {
+      "id": "recognition-writes-no-items",
+      "group": "hitl",
+      "expect": "item count unchanged (1)",
+      "actual": "1",
+      "pass": true,
+      "ms": 551
+    },
+    {
+      "id": "photo-readable-by-owner",
+      "group": "storage",
+      "expect": "download OK, JPEG, same size as reported",
+      "actual": "179910 bytes jpeg=true",
+      "pass": true,
+      "ms": 1709
+    },
+    {
+      "id": "confirmed-candidates-saved",
+      "group": "confirm",
+      "expect": "201 for each confirmed item, expiry from storage reference, on the dashboard",
+      "actual": "egg:200/21d→201 parsley:200/2d→201 onDashboard=true",
+      "pass": true,
+      "ms": 1795
+    },
+    {
+      "id": "test-data-removed",
+      "group": "cleanup",
+      "expect": "0 [E2E-AI] items, 5 photo(s) removed",
+      "actual": "0 items left, 5/5 photos removed",
+      "pass": true,
+      "ms": 558
+    },
+    {
+      "id": "no-orphan-photos",
+      "group": "cleanup",
+      "expect": "photo count back to 4 (failed recognitions delete their photo)",
+      "actual": "4",
+      "pass": true,
+      "ms": 345
+    }
+  ],
+  "photos": [
+    {
+      "file": "p01.jpg",
+      "status": 200,
+      "latencyMs": 6268,
+      "strictValid": true,
+      "imageBytes": 179910,
+      "photoPath": "<user>/b9a71bdb-2fc8-43ed-b965-e3f952e04829.jpg",
+      "items": [
+        {
+          "name": "egg",
+          "category": "eggs",
+          "confidence": 0.99
+        },
+        {
+          "name": "parsley",
+          "category": "vegetables",
+          "confidence": 0.95
+        },
+        {
+          "name": "salt",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "peppercorn",
+          "category": "condiments_sauces",
+          "confidence": 0.92
+        }
+      ],
+      "expected": [
+        "egg",
+        "parsley",
+        "salt",
+        "black pepper"
+      ],
+      "hits": [
+        "egg",
+        "parsley",
+        "salt"
+      ]
+    },
+    {
+      "file": "p02.jpg",
+      "status": 200,
+      "latencyMs": 7233,
+      "strictValid": true,
+      "imageBytes": 208621,
+      "photoPath": "<user>/b2663020-1de9-4bf6-a7be-0f9af2a96645.jpg",
+      "items": [
+        {
+          "name": "carrot",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "carrot"
+      ],
+      "hits": [
+        "carrot"
+      ]
+    },
+    {
+      "file": "p03.jpg",
+      "status": 200,
+      "latencyMs": 5493,
+      "strictValid": true,
+      "imageBytes": 111577,
+      "photoPath": "<user>/96534bd4-c83b-4f4d-87cf-cbb9a4156cb1.jpg",
+      "items": [
+        {
+          "name": "apple",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "apple"
+      ],
+      "hits": [
+        "apple"
+      ]
+    },
+    {
+      "file": "p04.jpg",
+      "status": 0,
+      "photoPath": null,
+      "items": [],
+      "expected": [
+        "milk",
+        "almond milk",
+        "egg",
+        "english muffin",
+        "spinach",
+        "soy sauce",
+        "hot sauce",
+        "ketchup",
+        "mustard",
+        "mayonnaise",
+        "salad dressing",
+        "pickle"
+      ],
+      "hits": []
+    },
+    {
+      "file": "p05.jpg",
+      "status": 200,
+      "latencyMs": 1685,
+      "strictValid": true,
+      "imageBytes": 102532,
+      "photoPath": "<user>/4ce04528-fab5-421e-9c3e-ba62c65d1ca7.jpg",
+      "items": [
+        {
+          "name": "banana",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "banana"
+      ],
+      "hits": [
+        "banana"
+      ]
+    },
+    {
+      "file": "p06.jpg",
+      "status": 200,
+      "latencyMs": 5477,
+      "strictValid": true,
+      "imageBytes": 83944,
+      "photoPath": "<user>/177fa4ed-5fcd-4ae7-ae6f-0321859917e3.jpg",
+      "items": [
+        {
+          "name": "garlic",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "garlic"
+      ],
+      "hits": [
+        "garlic"
+      ]
+    }
+  ],
+  "aiLogs": [
+    {
+      "ts": "2026-12-18T16:48:21.233Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6268,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 4
+    },
+    {
+      "ts": "2026-12-18T16:48:28.583Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7233,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:48:34.144Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5493,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:48:42.864Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8652,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T16:48:45.182Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 1685,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:48:50.711Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5477,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    }
+  ]
+}
