@@ -10,11 +10,11 @@ Status key: **Auto** = covered by automated tests at 594dbbe · **Web** = exerci
 | FR-F1-06 profile as hard constraint | `api/src/services/recipes.ts` prompt + `domain/dietRules.ts` | `api.ai.test.ts`, `dietRules.test.ts` | Auto |
 | FR-F2-01/02/03 CRUD, zones, qty, consumed/discarded | `services/inventory.ts`, `app/item/*` | `api.inventory.test.ts`, web smoke | Auto + Web |
 | FR-F2-04 live barcode scan | `app/scan/barcode.tsx` | PoC-3 | Device: NOT RUN |
-| FR-F2-05 cache → Open Food Facts | `services/barcode.ts` | `api.barcode.test.ts` (test doubles) | Auto; live OFF NOT RUN |
-| FR-F2-06 not found → manual with barcode | `services/barcode.ts`, `app/scan/barcode.tsx` | `api.barcode.test.ts` | Auto |
+| FR-F2-05 own items → cache → Open Food Facts | `services/barcode.ts` (ADR-029) | `api.barcode.test.ts`; `scripts/e2e-inventory.ts` | Auto; **live OFF PASS 2026-12-18** (memory backend, 7 real codes); real Supabase run NOT RUN |
+| FR-F2-06 not found → manual with barcode, found again on rescan | `services/barcode.ts`, `app/scan/barcode.tsx`, `app/item/new.tsx` | `api.barcode.test.ts`; `e2e-inventory.ts` | Auto + live smoke |
 | FR-F2-07 own data only | repo scoped by userId | `api.inventory.test.ts` "isolates users" | Auto (app level); RLS Blocked |
 | FR-F3-01 confirmed expiry required | `ItemCreateSchema.expiryDate` | validation test | Auto |
-| FR-F3-02 editable reference | `domain/shelfLife.ts`, ItemForm "Suggest from storage reference" | `shelfLife.test.ts`, web smoke | Auto + Web; values not yet checked against FoodKeeper dataset |
+| FR-F3-02 editable reference | `domain/shelfLife.ts`, `domain/foodkeeper.ts`, `foodkeeper-products.json` (USDA FoodKeeper v128), ItemForm "Suggest from storage reference" | `shelfLife.test.ts` (incl. table hash), `api.inventory.test.ts` | Auto; data imported from official file 2026-12-18 (ADR-030); device NOT RUN |
 | FR-F3-03/04 urgency, colours, sort, zone filter | `domain/urgency.ts`, `ItemRow`, `inventory.tsx` | `urgency.test.ts`, web smoke | Auto + Web |
 | FR-F3-05 ≤ 2 taps | Home is the dashboard (0 taps) | web smoke | Web |
 | FR-F3-06 user time zone, today, missing date | `localDate`, `classifyExpiry` | `urgency.test.ts`, time-zone API test | Auto |
