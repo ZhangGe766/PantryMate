@@ -60,3 +60,9 @@ The tester did not run C1–C8 on the phone. What was checked instead:
 Unit run: `cd apps/mobile && npx vitest run --reporter=verbose` at `f26dbef` on the Windows PC — 38/38 PASS ([raw](../raw/2026-12-18/w8-10/mobile-vitest-verbose-f26dbef.txt)). These tests replace `expo-notifications` with a fake, so they prove the scheduling logic, not that Android delivers the reminders.
 
 No Android emulator, SDK or Maestro is installed on the PC, so the C steps were not automated on a device.
+
+**Addendum 2026-12-19:** the sentence above was true when this record was written. An Android
+emulator and Maestro were installed afterwards, and C1–C8 and B6 were run on the emulator:
+[2026-12-19-emulator-reminders-b6.md](2026-12-19-emulator-reminders-b6.md) (all PASS on the
+emulator; C8 test notifications arrived about 11–12 s late). Those are emulator results; the phone
+rows above stay as they are.

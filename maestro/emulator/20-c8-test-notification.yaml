@@ -1,0 +1,48 @@
+# Emulator only. C8 / PoC-5 style check: a 15 s test notification fires while the app is in the
+# background, and a scheduled one can be cancelled. Continues the signed-in account
+# (notification permission already granted in 11-reminders-c1-c3.yaml).
+appId: host.exp.exponent
+---
+# start with an empty notification shade so the check below can only see the new notification
+- swipe:
+    start: "50%,0%"
+    end: "50%,70%"
+- runFlow:
+    when:
+      visible: "Clear all"
+    commands:
+      - tapOn: "Clear all"
+- pressKey: back
+- assertNotVisible: "PantryMate test reminder"
+- runFlow: _open.yaml
+- tapOn: "Settings"
+- tapOn: "Device checks"
+- scrollUntilVisible:
+    element: "Schedule test in 15 s"
+- tapOn: "Schedule test in 15 s"
+- extendedWaitUntil:
+    visible: ".*Scheduled test .*"
+    timeout: 10000
+- takeScreenshot: c8-scheduled-15s
+- pressKey: home
+- swipe:                       # open the notification shade
+    start: "50%,0%"
+    end: "50%,70%"
+- extendedWaitUntil:
+    visible: "PantryMate test reminder"
+    timeout: 40000
+- takeScreenshot: c8-fired-in-background
+- pressKey: back
+# cancel path: schedule 60 s, cancel it, the app checks the OS list
+- runFlow: _open.yaml
+- tapOn: "Settings"
+- tapOn: "Device checks"
+- scrollUntilVisible:
+    element: "Schedule test in 60 s"
+- tapOn: "Schedule test in 60 s"
+- tapOn: "Cancel last scheduled test"
+- extendedWaitUntil:
+    visible: ".*Cancelled .*still scheduled: no \\(PASS\\)"
+    timeout: 10000
+- takeScreenshot: c8-cancelled
+

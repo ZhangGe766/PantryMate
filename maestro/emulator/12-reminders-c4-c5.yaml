@@ -1,0 +1,43 @@
+# Part 2 of 10-reminders-c1-c7.yaml. Continues the same signed-in account.
+appId: host.exp.exponent
+---
+- runFlow: _open.yaml
+
+# C4: lead 0 -> one reminder per item
+- runFlow: _tabs.yaml
+- tapOn: "Settings"
+- tapOn:
+    id: profile-reminders
+- tapOn: "Decrease"
+- tapOn: "Decrease"
+- tapOn: "Decrease"
+- tapOn:
+    id: notif-save
+- extendedWaitUntil:
+    visible: "Saved\\. 1 reminder\\(s\\) scheduled on this phone\\."
+    timeout: 15000
+- assertVisible: "1 reminder\\(s\\) currently scheduled on this phone\\."
+- takeScreenshot: c4-lead-0-count-1
+- pressKey: back
+
+# two more items -> 3
+- runFlow:
+    file: _add-item.yaml
+    env: { NAME: "C6 Bread", DAYS: "6" }
+- runFlow:
+    file: _add-item.yaml
+    env: { NAME: "C7 Eggs", DAYS: "7" }
+- runFlow:
+    file: _count.yaml
+    env: { N: "3", SHOT: "c4b-three-items-count-3" }
+
+# C5: mark C2 Milk used up -> 2
+- runFlow: _tabs.yaml
+- tapOn: "Inventory"
+- tapOn: "C2 Milk"
+- tapOn:
+    id: detail-consumed
+- runFlow:
+    file: _count.yaml
+    env: { N: "2", SHOT: "c5-consumed-count-2" }
+
