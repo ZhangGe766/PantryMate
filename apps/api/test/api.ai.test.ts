@@ -173,10 +173,12 @@ describe('AI recipes (F6)', () => {
     expect(ai.prompts[0]).toMatch(/peanuts/);
     expect(ai.prompts[0]).toMatch(/halal/);
     const titles = res.body.recipes.map((r: { title: string }) => r.title);
-    expect(titles).toEqual(['Chicken salad', 'Plain tomato salad']);
+    // Ranked: same expiring use, fewer things to buy first.
+    expect(titles).toEqual(['Plain tomato salad', 'Chicken salad']);
     expect(res.body.rejectedCount).toBe(2);
-    expect(res.body.recipes[0]).toMatchObject({ needsVerification: true });
-    expect(res.body.recipes[0].verificationNotes[0]).toMatch(/chicken breast/);
+    expect(res.body.regenerated).toBe(false);
+    expect(res.body.recipes[1]).toMatchObject({ needsVerification: true });
+    expect(res.body.recipes[1].verificationNotes[0]).toMatch(/chicken breast/);
   });
 
   it('accepts confirmed photo ingredients without inventory', async () => {
@@ -195,6 +197,93 @@ describe('AI recipes (F6)', () => {
     expect((await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.old] })).body.error.code).toBe('NO_USABLE_INGREDIENTS');
     const empty = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato] });
     expect(empty.body.recipes).toEqual([]);
+  });
+
+  it('grounds ingredients on the server: model claims do not decide inventory use or expiring use', async () => {
+    const ai = new FakeProvider([
+      JSON.stringify({
+        recipes: [
+          recipeJson({
+            ingredients: [
+              { name: 'spinach', quantity: '1 cup', fromInventory: false },
+              { name: 'eggplant', quantity: '1', fromInventory: true },
+              { name: 'salt', quantity: 'pinch', fromInventory: false },
+            ],
+            usesInventory: ['eggplant'],
+            usesExpiring: ['eggplant'],
+            missingIngredients: [],
+          }),
+        ],
+      }),
+    ]);
+    const { app, ids } = await seeded(ai);
+    const res = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato, ids.spinach] });
+    const r = res.body.recipes[0];
+    expect(r.ingredients.map((i: { fromInventory: boolean }) => i.fromInventory)).toEqual([true, false, false]);
+    expect(r.usesInventory).toEqual(['Spinach']);
+    expect(r.usesExpiring).toEqual([]); // Spinach is not expiring; the model's claim is ignored
+    expect(r.missingIngredients).toEqual(['eggplant']); // claimed from inventory but not owned; salt is a staple
+    expect(r.inventoryMatches).toEqual([{ name: 'Spinach', itemId: ids.spinach, ingredient: 'spinach' }]);
+  });
+
+  it('rejects a recipe whose steps or title break a constraint', async () => {
+    const ai = new FakeProvider([
+      JSON.stringify({
+        recipes: [
+          recipeJson({ title: 'Tomato bake', steps: ['Chop tomatoes', 'Top with grated cheese and bake'] }),
+          recipeJson({ title: 'Cheesy tomato toast' }),
+          recipeJson({ title: 'Tomato soup' }),
+        ],
+      }),
+    ]);
+    const { app, ids } = await seeded(ai, { allergies: ['dairy'] });
+    const res = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato] });
+    expect(res.body.recipes.map((r: { title: string }) => r.title)).toEqual(['Tomato soup']);
+    expect(res.body.rejected[0].reasons[0]).toMatch(/dairy allergy/);
+  });
+
+  it('asks the model once more when every suggestion broke a constraint (FR-F6-05)', async () => {
+    const ai = new FakeProvider([
+      JSON.stringify({ recipes: [recipeJson({ title: 'Bacon tomato pasta', missingIngredients: ['bacon'] })] }),
+      JSON.stringify({ recipes: [recipeJson({ title: 'Tomato salad' })] }),
+    ]);
+    const { app, ids, logs } = await seeded(ai, { diets: ['halal'] });
+    const res = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato] });
+    expect(res.body.regenerated).toBe(true);
+    expect(res.body.recipes.map((r: { title: string }) => r.title)).toEqual(['Tomato salad']);
+    expect(res.body.rejectedCount).toBe(1);
+    expect(ai.prompts[1]).toMatch(/previous suggestions were removed.*bacon \(halal diet\)/);
+    expect(logs.filter((l) => l.kind === 'recipes')).toHaveLength(2);
+  });
+
+  it('returns an empty result, not an error, when the retry also breaks the rules or fails', async () => {
+    const bad = JSON.stringify({ recipes: [recipeJson({ title: 'Ham toast', missingIngredients: ['ham'] })] });
+    const { app, ids } = await seeded(new FakeProvider([bad, bad]), { diets: ['halal'] });
+    const res = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [ids.tomato] });
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ recipes: [], regenerated: true, rejectedCount: 2 });
+    const failing = await seeded(new FakeProvider([bad, new Error('503')]), { diets: ['halal'] });
+    const res2 = await request(failing.app).post('/api/v1/recipes/generate').set(AUTH).send({ itemIds: [failing.ids.tomato] });
+    expect(res2.status).toBe(200);
+    expect(res2.body).toMatchObject({ recipes: [], regenerated: true, rejectedCount: 1 });
+  });
+
+  it('photo entry also uses the expiring inventory; items that conflict with the profile are not sent', async () => {
+    const ai = new FakeProvider([JSON.stringify({ recipes: [recipeJson()] })]);
+    const { app } = await seeded(ai, { diets: ['vegetarian'] });
+    const res = await request(app)
+      .post('/api/v1/recipes/generate')
+      .set(AUTH)
+      .send({ confirmedIngredients: [{ name: 'egg' }, { name: 'bacon' }], includeExpiringInventory: true });
+    expect(res.status).toBe(200);
+    expect(res.body.addedExpiring).toEqual(['Tomatoes']);
+    expect(res.body.excludedConflicts).toEqual(['bacon']);
+    expect(ai.prompts[0]).toMatch(/- Tomatoes \(EXPIRING in 1 day\(s\)\)\n- egg \(on hand\)/);
+    expect(ai.prompts[0]).not.toMatch(/bacon \(/);
+    expect(res.body.recipes[0].usesExpiring).toEqual(['Tomatoes']);
+    const only = await request(app).post('/api/v1/recipes/generate').set(AUTH).send({ confirmedIngredients: [{ name: 'bacon' }] });
+    expect(only.status).toBe(400);
+    expect(only.body.error.message).toMatch(/conflict with your allergies or diet/);
   });
 
   it('saves, lists and removes favourites', async () => {

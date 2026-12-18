@@ -37,7 +37,9 @@ export default function Results() {
       {data ? (
         <>
           <DemoAiBanner source={data.source} />
+          {data.addedExpiring?.length ? <Notice>Also using your items expiring soon: {data.addedExpiring.join(', ')}</Notice> : null}
           {data.excludedExpired.length ? <Notice tone="warn">Not used because expired: {data.excludedExpired.join(', ')}</Notice> : null}
+          {data.excludedConflicts?.length ? <Notice tone="warn">Not used because they conflict with your allergies or diet: {data.excludedConflicts.join(', ')}</Notice> : null}
           {data.recipes.length === 0 ? (
             <Empty title="No suitable recipes this time" body={data.rejectedCount ? 'Some ideas were removed because they did not fit your dietary settings.' : 'Try selecting different ingredients.'} action={<Button title="Try again" onPress={run} />} />
           ) : null}

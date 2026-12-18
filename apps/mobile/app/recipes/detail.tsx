@@ -37,6 +37,10 @@ export default function RecipeDetail() {
       <Text className="text-2xl font-bold text-ink">{r.title}</Text>
       <Text className="text-base text-brand-dark">{r.rationale}</Text>
       <P muted>{r.estimatedMinutes} min · serves {r.servings}</P>
+      {r.usesInventory.length ? (
+        <Text testID="recipe-uses-inventory" className="text-ink">From your inventory: {r.usesInventory.join(', ')}</Text>
+      ) : null}
+      {r.usesExpiring.length ? <Text className="font-semibold text-soon">Uses expiring: {r.usesExpiring.join(', ')}</Text> : null}
       {r.needsVerification ? (
         <Notice tone="warn">Please verify before cooking:{'\n'}{r.verificationNotes.join('\n')}</Notice>
       ) : null}
@@ -46,7 +50,8 @@ export default function RecipeDetail() {
       <Card className="gap-2">
         <H2>Ingredients</H2>
         {r.ingredients.map((i) => {
-          const fromInv = r.inventoryMatches.some((m) => m.name.toLowerCase().includes(i.name.toLowerCase()) || i.name.toLowerCase().includes(m.name.toLowerCase()));
+          // fromInventory is decided by the server (ADR-034), not by the AI.
+          const fromInv = i.fromInventory;
           const missing = r.missingIngredients.some((m) => m.toLowerCase() === i.name.toLowerCase());
           return (
             <View key={i.name} className="flex-row justify-between gap-2">

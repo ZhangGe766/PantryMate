@@ -90,7 +90,8 @@ export interface Recipe {
   missingIngredients: string[];
   substitutions: { ingredient: string; substitute: string }[];
   steps: string[];
-  inventoryMatches: { name: string; itemId: string }[];
+  /** Server-side mapping of recipe ingredients to the user's items (ADR-034). */
+  inventoryMatches: { name: string; itemId: string; ingredient?: string }[];
   needsVerification: boolean;
   verificationNotes: string[];
   source: 'gemini' | 'mock';
@@ -99,7 +100,13 @@ export interface Recipe {
 export interface RecipeResponse {
   recipes: Recipe[];
   rejectedCount: number;
+  /** True when every first idea broke a diet rule and the server asked once more. */
+  regenerated?: boolean;
   excludedExpired: string[];
+  /** Selected/photo items that conflict with the user's allergies or diet; not sent to the AI. */
+  excludedConflicts?: string[];
+  /** Photo entry: the user's Expiring Soon items that were added automatically. */
+  addedExpiring?: string[];
   source: 'gemini' | 'mock';
   latencyMs: number;
   disclaimer: string;
