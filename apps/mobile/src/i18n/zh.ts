@@ -36,7 +36,7 @@ export const zh: Messages = {
     language: '语言',
   },
 
-  tabs: { home: '首页', inventory: '库存', add: '添加', recipes: '食谱', profile: '我的' },
+  tabs: { home: '首页', inventory: '库存', add: '添加', recipes: '食谱', profile: '设置' },
 
   zone: { fridge: '冷藏室', freezer: '冷冻室', pantry: '储物柜' },
   category: {
@@ -157,6 +157,9 @@ export const zh: Messages = {
   },
 
   profile: {
+    account: '账号',
+    settings: '设置',
+    languageMore: '跟随手机设置等更多选项',
     devSignIn: '开发模式登录（安全账号待接入）',
     diet: '饮食偏好',
     noAllergen: (a) => `不含${a}`,

@@ -53,7 +53,7 @@ export const en = {
     language: 'Language',
   },
 
-  tabs: { home: 'Home', inventory: 'Inventory', add: 'Add', recipes: 'Recipes', profile: 'Profile' },
+  tabs: { home: 'Home', inventory: 'Inventory', add: 'Add', recipes: 'Recipes', profile: 'Settings' },
 
   zone: ZONE,
   category: {
@@ -178,6 +178,9 @@ export const en = {
   },
 
   profile: {
+    account: 'Account',
+    settings: 'Settings',
+    languageMore: 'Follow phone setting and more',
     devSignIn: 'Development sign-in (secure accounts pending)',
     diet: 'Dietary preferences',
     noAllergen: (allergen: string) => `No ${allergen.toLowerCase()}`,

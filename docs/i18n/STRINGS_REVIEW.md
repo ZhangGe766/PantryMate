@@ -1,6 +1,6 @@
 # UI strings for review: English / 简体中文 / ไทย
 
-Generated from `apps/mobile/src/i18n/{en,zh,th}.ts` (322 rows). Text with numbers or names shows a sample (2 days, 9:00, "Milk").
+Generated from `apps/mobile/src/i18n/{en,zh,th}.ts` (325 rows). Text with numbers or names shows a sample (2 days, 9:00, "Milk").
 Please mark any Chinese or Thai line that reads wrongly; the food-safety lines are under `safety.*`, `shelfNote` and `reminder.*`.
 
 | Key | English | 简体中文 | ไทย |
@@ -33,7 +33,7 @@ Please mark any Chinese or Thai line that reads wrongly; the food-safety lines a
 | `tabs.inventory` | Inventory | 库存 | คลัง |
 | `tabs.add` | Add | 添加 | เพิ่ม |
 | `tabs.recipes` | Recipes | 食谱 | สูตรอาหาร |
-| `tabs.profile` | Profile | 我的 | โปรไฟล์ |
+| `tabs.profile` | Settings | 设置 | ตั้งค่า |
 | `zone.fridge` | Fridge | 冷藏室 | ตู้เย็น |
 | `zone.freezer` | Freezer | 冷冻室 | ช่องแช่แข็ง |
 | `zone.pantry` | Pantry | 储物柜 | ตู้กับข้าว |
@@ -157,6 +157,9 @@ Please mark any Chinese or Thai line that reads wrongly; the food-safety lines a
 | `add.barcode.1` | Packaged food: fill in name and brand automatically. | 包装食品：自动填写名称和品牌。 | อาหารบรรจุหีบห่อ: เติมชื่อและยี่ห้อให้อัตโนมัติ |
 | `add.photo.0` | Recognise from a photo | 拍照识别 | ระบุจากรูปถ่าย |
 | `add.photo.1` | AI suggests ingredient names. You review every item. | AI 建议食材名称，每一项都由你核对。 | AI แนะนำชื่อวัตถุดิบ คุณตรวจสอบทุกรายการ |
+| `profile.account` | Account | 账号 | บัญชี |
+| `profile.settings` | Settings | 设置 | ตั้งค่า |
+| `profile.languageMore` | Follow phone setting and more | 跟随手机设置等更多选项 | ตามการตั้งค่าโทรศัพท์และตัวเลือกอื่น |
 | `profile.devSignIn` | Development sign-in (secure accounts pending) | 开发模式登录（安全账号待接入） | เข้าสู่ระบบโหมดพัฒนา (รอระบบบัญชีที่ปลอดภัย) |
 | `profile.diet` | Dietary preferences | 饮食偏好 | ข้อจำกัดด้านอาหาร |
 | `profile.noAllergen(…)` | No milk | 不含2 | ไม่มี2 |

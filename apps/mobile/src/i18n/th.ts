@@ -36,7 +36,7 @@ export const th: Messages = {
     language: 'ภาษา',
   },
 
-  tabs: { home: 'หน้าแรก', inventory: 'คลัง', add: 'เพิ่ม', recipes: 'สูตรอาหาร', profile: 'โปรไฟล์' },
+  tabs: { home: 'หน้าแรก', inventory: 'คลัง', add: 'เพิ่ม', recipes: 'สูตรอาหาร', profile: 'ตั้งค่า' },
 
   zone: { fridge: 'ตู้เย็น', freezer: 'ช่องแช่แข็ง', pantry: 'ตู้กับข้าว' },
   category: {
@@ -157,6 +157,9 @@ export const th: Messages = {
   },
 
   profile: {
+    account: 'บัญชี',
+    settings: 'ตั้งค่า',
+    languageMore: 'ตามการตั้งค่าโทรศัพท์และตัวเลือกอื่น',
     devSignIn: 'เข้าสู่ระบบโหมดพัฒนา (รอระบบบัญชีที่ปลอดภัย)',
     diet: 'ข้อจำกัดด้านอาหาร',
     noAllergen: (a) => `ไม่มี${a}`,

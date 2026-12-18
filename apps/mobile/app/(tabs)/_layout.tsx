@@ -19,7 +19,7 @@ export default function TabLayout() {
       <Tabs.Screen name="inventory" options={{ title: t.tabs.inventory, tabBarIcon: icon({ ios: 'list.bullet', android: 'list', web: 'list' }) }} />
       <Tabs.Screen name="add" options={{ title: t.tabs.add, tabBarIcon: icon({ ios: 'plus.circle', android: 'add_circle', web: 'add_circle' }) }} />
       <Tabs.Screen name="recipes" options={{ title: t.tabs.recipes, tabBarIcon: icon({ ios: 'fork.knife', android: 'restaurant', web: 'restaurant' }) }} />
-      <Tabs.Screen name="profile" options={{ title: t.tabs.profile, tabBarIcon: icon({ ios: 'person.crop.circle', android: 'person', web: 'person' }) }} />
+      <Tabs.Screen name="profile" options={{ title: t.tabs.profile, tabBarIcon: icon({ ios: 'gearshape', android: 'settings', web: 'settings' }) }} />
     </Tabs>
   );
 }

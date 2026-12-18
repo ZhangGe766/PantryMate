@@ -22,6 +22,11 @@ New checks: zh/th have exactly the en keys; no text is empty or contains `undefi
 - Leftover-English scan of the zh/th page texts: only expected English remained — mock recipe content (English by design), the names "English"/"PantryMate"/"USDA FoodKeeper"/"AI", item names typed in English, the email address, the default unit "pcs", and "App" in a Chinese sentence.
 - Failure history (kept): run 1 FAIL at "inventory" in all three languages — the script's reference item (Milk) gets FoodKeeper's "use the package date" instruction, so no date was filled and the form correctly refused to save (script assumption, not an app defect; switched to Tomatoes). Run 2 FAIL at "en recipes" — the script clicked the first text containing "Demo", which in English is the demo-data banner (script defect; now clicks the first recipe card). Run 3 PASS 36/36.
 
+## 5. Follow-up: language switch inside Settings — PASS 6/6, 0 page errors (web preview, not a device test)
+User request (same day): put the language switch in Settings. The fifth tab is now **Settings / 设置 / ตั้งค่า** with a gear icon; its "⚙ Settings" section starts with a Language card ("Language · 语言 · ภาษา", readable whatever language is active) with English / 简体中文 / ไทย chips that switch at once, plus a link to the full page (follow phone setting).
+- Typecheck PASS; mobile tests 45/45 PASS (no logic change).
+- Script [settings.cjs](../raw/2026-12-18/i18n/settings.cjs), browser locale zh-CN: register → Settings tab found by its label 设置 → switch to ไทย → switch to English → reload keeps English → "more options" page → back to follow phone (Chinese). Output [web-settings-language.txt](../raw/2026-12-18/i18n/web-settings-language.txt); screenshots `screens/settings-{zh,th,en}.png`.
+
 ## Not covered (NOT RUN)
 - Real phone (Expo Go, Android): language follows the phone setting, Thai/Chinese rendering, notification text in each language after switching. Steps for the tester are in PROJECT_PLAN.
 - Native review of the Chinese and Thai text: list for review in [docs/i18n/STRINGS_REVIEW.md](../../i18n/STRINGS_REVIEW.md).
