@@ -1,0 +1,444 @@
+{
+  "startedAt": "2026-12-18T16:37:58.105Z",
+  "model": "gemini-3.5-flash-lite",
+  "supabaseProjectHost": "ismodamhrjyszglxblui.supabase.co",
+  "account": "z***@Gmail.com",
+  "photoDir": "../../docs/test-records/raw/2026-12-18/poc4/photos",
+  "node": "v22.16.0",
+  "passed": 12,
+  "total": 13,
+  "latency": {
+    "calls": 6,
+    "meanMs": 5449,
+    "p95Ms": 8152,
+    "maxMs": 8152
+  },
+  "checks": [
+    {
+      "id": "no-token-401",
+      "group": "contract",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "no-file-400",
+      "group": "contract",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "id": "not-an-image-415",
+      "group": "contract",
+      "expect": "415",
+      "actual": "415",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "p01.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 4 item(s) [egg/eggs, salt/other, peppercorn/condiments_sauces, parsley/vegetables] 6522 ms 176 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 7594
+    },
+    {
+      "id": "p02.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [carrot/vegetables] 1224 ms 204 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 3140
+    },
+    {
+      "id": "p03.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [apple/fruits] 7841 ms 109 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 8559
+    },
+    {
+      "id": "p04.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 17 item(s) [pickles/canned_jarred, peppers/canned_jarred, hot sauce/condiments_sauces, soy sauce/condiments_sauces, bbq sauce/condiments_sauces, ketchup/condiments_sauces, mustard/condiments_sauces, mayonnaise/condiments_sauces, milk/dairy, creamer/dairy, sour cream/dairy, yogurt/dairy, eggs/eggs, juice/beverages, tea/beverages, salsa/canned_jarred, dressing/condiments_sauces] 8152 ms 145 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 9611
+    },
+    {
+      "id": "p05.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [banana/fruits] 7833 ms 100 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 8835
+    },
+    {
+      "id": "p06.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [garlic/vegetables] 1120 ms 82 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 2016
+    },
+    {
+      "id": "recognition-writes-no-items",
+      "group": "hitl",
+      "expect": "item count unchanged (1)",
+      "actual": "1",
+      "pass": true,
+      "ms": 630
+    },
+    {
+      "id": "photo-readable-by-owner",
+      "group": "storage",
+      "expect": "download OK, JPEG, same size as reported",
+      "actual": "179910 bytes jpeg=true",
+      "pass": true,
+      "ms": 1778
+    },
+    {
+      "id": "confirmed-candidates-saved",
+      "group": "confirm",
+      "expect": "201 for each confirmed item, expiry from storage reference, on the dashboard",
+      "actual": "egg:200/21d→201 salt:200/nulld→400 onDashboard=true",
+      "pass": false,
+      "ms": 1383
+    },
+    {
+      "id": "test-data-removed",
+      "group": "cleanup",
+      "expect": "0 [E2E-AI] items, 6 photo(s) removed",
+      "actual": "0 items left, 6/6 photos removed",
+      "pass": true,
+      "ms": 521
+    }
+  ],
+  "photos": [
+    {
+      "file": "p01.jpg",
+      "status": 200,
+      "latencyMs": 6522,
+      "strictValid": true,
+      "imageBytes": 179910,
+      "photoPath": "<user>/45c750be-040e-452b-bc7f-b338e2377f53.jpg",
+      "items": [
+        {
+          "name": "egg",
+          "category": "eggs",
+          "confidence": 0.99
+        },
+        {
+          "name": "salt",
+          "category": "other",
+          "confidence": 0.9
+        },
+        {
+          "name": "peppercorn",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "parsley",
+          "category": "vegetables",
+          "confidence": 0.95
+        }
+      ],
+      "expected": [
+        "egg",
+        "parsley",
+        "salt",
+        "black pepper"
+      ],
+      "hits": [
+        "egg",
+        "parsley",
+        "salt"
+      ]
+    },
+    {
+      "file": "p02.jpg",
+      "status": 200,
+      "latencyMs": 1224,
+      "strictValid": true,
+      "imageBytes": 208621,
+      "photoPath": "<user>/d980a3be-a9d2-4375-ac22-b44395fa3681.jpg",
+      "items": [
+        {
+          "name": "carrot",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "carrot"
+      ],
+      "hits": [
+        "carrot"
+      ]
+    },
+    {
+      "file": "p03.jpg",
+      "status": 200,
+      "latencyMs": 7841,
+      "strictValid": true,
+      "imageBytes": 111577,
+      "photoPath": "<user>/da5d0f8b-aead-49f7-8246-af2e10521d9e.jpg",
+      "items": [
+        {
+          "name": "apple",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "apple"
+      ],
+      "hits": [
+        "apple"
+      ]
+    },
+    {
+      "file": "p04.jpg",
+      "status": 200,
+      "latencyMs": 8152,
+      "strictValid": true,
+      "imageBytes": 148445,
+      "photoPath": "<user>/ed3d92dd-1d12-4794-ac04-0083898ca2cb.jpg",
+      "items": [
+        {
+          "name": "pickles",
+          "category": "canned_jarred",
+          "confidence": 0.95
+        },
+        {
+          "name": "peppers",
+          "category": "canned_jarred",
+          "confidence": 0.9
+        },
+        {
+          "name": "hot sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "soy sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "bbq sauce",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "ketchup",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mustard",
+          "category": "condiments_sauces",
+          "confidence": 0.95
+        },
+        {
+          "name": "mayonnaise",
+          "category": "condiments_sauces",
+          "confidence": 0.9
+        },
+        {
+          "name": "milk",
+          "category": "dairy",
+          "confidence": 0.95
+        },
+        {
+          "name": "creamer",
+          "category": "dairy",
+          "confidence": 0.9
+        },
+        {
+          "name": "sour cream",
+          "category": "dairy",
+          "confidence": 0.9
+        },
+        {
+          "name": "yogurt",
+          "category": "dairy",
+          "confidence": 0.9
+        },
+        {
+          "name": "eggs",
+          "category": "eggs",
+          "confidence": 0.9
+        },
+        {
+          "name": "juice",
+          "category": "beverages",
+          "confidence": 0.85
+        },
+        {
+          "name": "tea",
+          "category": "beverages",
+          "confidence": 0.85
+        },
+        {
+          "name": "salsa",
+          "category": "canned_jarred",
+          "confidence": 0.9
+        },
+        {
+          "name": "dressing",
+          "category": "condiments_sauces",
+          "confidence": 0.85
+        }
+      ],
+      "expected": [
+        "milk",
+        "almond milk",
+        "egg",
+        "english muffin",
+        "spinach",
+        "soy sauce",
+        "hot sauce",
+        "ketchup",
+        "mustard",
+        "mayonnaise",
+        "salad dressing",
+        "pickle"
+      ],
+      "hits": [
+        "milk",
+        "almond milk",
+        "egg",
+        "soy sauce",
+        "hot sauce",
+        "ketchup",
+        "mustard",
+        "mayonnaise",
+        "salad dressing",
+        "pickle"
+      ]
+    },
+    {
+      "file": "p05.jpg",
+      "status": 200,
+      "latencyMs": 7833,
+      "strictValid": true,
+      "imageBytes": 102532,
+      "photoPath": "<user>/6bc61241-92fd-455c-8ef9-ded13b4b35da.jpg",
+      "items": [
+        {
+          "name": "banana",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "banana"
+      ],
+      "hits": [
+        "banana"
+      ]
+    },
+    {
+      "file": "p06.jpg",
+      "status": 200,
+      "latencyMs": 1120,
+      "strictValid": true,
+      "imageBytes": 83944,
+      "photoPath": "<user>/e8eef4b9-db3e-4e10-b657-ec56ba143716.jpg",
+      "items": [
+        {
+          "name": "garlic",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "garlic"
+      ],
+      "hits": [
+        "garlic"
+      ]
+    }
+  ],
+  "aiLogs": [
+    {
+      "ts": "2026-12-18T16:38:07.282Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6522,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 4
+    },
+    {
+      "ts": "2026-12-18T16:38:10.425Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 1224,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:38:18.984Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7841,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:38:28.595Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8152,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 17
+    },
+    {
+      "ts": "2026-12-18T16:38:37.431Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7833,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:38:39.447Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 1120,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    }
+  ]
+}

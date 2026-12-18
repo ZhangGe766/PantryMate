@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { resyncAll, type PermissionState, getPermission } from '../notifications/scheduler';
+import { resyncAll, type PermissionState, type ResyncResult, getPermission } from '../notifications/scheduler';
 import type { ReminderSettings } from '../notifications/plan';
 import { api } from './api';
 import { useAuth } from './auth';
@@ -19,7 +19,7 @@ interface ProfileState {
   permission: PermissionState;
   refreshPermission(): Promise<void>;
   save(patch: Partial<Profile>): Promise<Profile>;
-  resyncReminders(): Promise<{ scheduled: number; cancelled: number } | null>;
+  resyncReminders(p?: Profile): Promise<ResyncResult | null>;
 }
 
 const Ctx = createContext<ProfileState | null>(null);
@@ -76,7 +76,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <Ctx.Provider value={{ profile, loaded, error, permission, refreshPermission, save, resyncReminders: () => resyncReminders() }}>
+    <Ctx.Provider value={{ profile, loaded, error, permission, refreshPermission, save, resyncReminders }}>
       {children}
     </Ctx.Provider>
   );

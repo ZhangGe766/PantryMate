@@ -1,0 +1,1077 @@
+{
+  "info": {
+    "_postman_id": "6d1f3a9e-8a8b-4f7e-9d65-0c5b2d0a7f11",
+    "name": "PantryMate API contract",
+    "description": "REST + auth contract suite (proposal Table 3.7, Track 3: 100% pass incl. 401/400). Run: npx newman run postman/PantryMate.postman_collection.json -e postman/<env>.json --working-dir postman. Variables: baseUrl, token (a dev token for AUTH_MODE=dev, or a real Supabase access token), photoPath, textPath.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 Auth contract (401)",
+      "item": [
+        {
+          "name": "health is public",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "no token → 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "malformed token → 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not-a-real-token"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "recognition without token → 401",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/recognitions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "{{photoPath}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Profile (F1)",
+      "item": [
+        {
+          "name": "get profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has reminder settings', () => pm.expect(pm.response.json()).to.have.property('notifyLeadDays'));",
+                  "pm.collectionVariables.set('origLead', pm.response.json().notifyLeadDays);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "unknown diet → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"diets\": [\"keto\"]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "lead days out of range → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"notifyLeadDays\": 99}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "set lead days 2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"notifyLeadDays\": 2}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('saved', () => pm.expect(pm.response.json().notifyLeadDays).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Inventory + dashboard (F2/F3)",
+      "item": [
+        {
+          "name": "missing name → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"category\": \"dairy\", \"zone\": \"fridge\", \"quantity\": 1, \"unit\": \"pcs\", \"expiryDate\": \"2027-01-01\", \"expirySource\": \"printed\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "bad date → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Milk\", \"category\": \"dairy\", \"zone\": \"fridge\", \"quantity\": 1, \"unit\": \"pcs\", \"expiryDate\": \"01/01/2027\", \"expirySource\": \"printed\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "create item → 201",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"[Postman] Milk\", \"category\": \"dairy\", \"zone\": \"fridge\", \"quantity\": 1, \"unit\": \"L\", \"expiryDate\": \"{{in2days}}\", \"expirySource\": \"printed\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test('active with id', () => { pm.expect(b.id).to.be.a('string'); pm.expect(b.status).to.eql('active'); });",
+                  "pm.collectionVariables.set('itemId', b.id);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date(Date.now() + 2*86400000); pm.collectionVariables.set('in2days', d.toISOString().slice(0,10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "get item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "dashboard groups it as expiring soon",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const it = b.items.find(i => i.id === pm.collectionVariables.get('itemId'));",
+                  "pm.test('listed', () => pm.expect(it).to.be.an('object'));",
+                  "pm.test('expiring_soon', () => pm.expect(it.urgency).to.eql('expiring_soon'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "edit expiry date",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"expiryDate\": \"{{in30days}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('fresh after +30d', () => pm.expect(pm.response.json().urgency).to.eql('fresh'));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('in30days', new Date(Date.now() + 30*86400000).toISOString().slice(0,10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid status → 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"eaten\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "mark consumed",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"consumed\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('consumed', () => pm.expect(pm.response.json().status).to.eql('consumed'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "consumed leaves the dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('not listed', () => pm.expect(pm.response.json().items.find(i => i.id === pm.collectionVariables.get('itemId'))).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "delete → 204",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "deleted → 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 Barcode + storage reference (F2/F3)",
+      "item": [
+        {
+          "name": "non-numeric barcode → 400",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/barcodes/abc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FoodKeeper reference for yogurt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/references/shelf-life?category=dairy&zone=fridge&name=greek%20yogurt"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('product match with days', () => { pm.expect(b.basis).to.eql('product'); pm.expect(b.days).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "unknown category → 400",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/references/shelf-life?category=rocks&zone=fridge"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 AI recognition (F5)",
+      "item": [
+        {
+          "name": "count items before recognition",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items?status=all"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('baselineCount', pm.response.json().items.length);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "no photo → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recognitions",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error.code).to.eql('PHOTO_REQUIRED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "not an image → 415",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recognitions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "{{textPath}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 415', () => pm.response.to.have.status(415));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "photo → candidates that need confirmation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recognitions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": "{{photoPath}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('requires confirmation', () => pm.expect(b.requiresConfirmation).to.eql(true));",
+                  "pm.test('items have only name/category/confidence', () => b.items.forEach(i => Object.keys(i).forEach(k => pm.expect(['name','category','confidence']).to.include(k))));",
+                  "pm.test('normalised image under 1 MB', () => pm.expect(b.imageBytes).to.be.below(1048576));",
+                  "pm.test('no freshness / safety fields', () => pm.expect(JSON.stringify(b)).not.to.match(/expiry|fresh|safe/i));",
+                  "pm.test('reports provider', () => pm.expect(['gemini','mock']).to.include(b.source));",
+                  "console.log('recognition source=' + b.source + ' latencyMs=' + b.latencyMs + ' items=' + b.items.map(i => i.name).join(','));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "recognition saved nothing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/items?status=all"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('no new items from recognition', () => pm.expect(pm.response.json().items.length).to.eql(Number(pm.collectionVariables.get('baselineCount'))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 Recipes + favorites (F6)",
+      "item": [
+        {
+          "name": "empty request → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "generate from confirmed ingredients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"confirmedIngredients\": [{\"name\": \"egg\"}, {\"name\": \"tomato\"}], \"count\": 1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('recipes array', () => pm.expect(b.recipes).to.be.an('array'));",
+                  "if (b.recipes.length) pm.collectionVariables.set('recipe', JSON.stringify(b.recipes[0]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "save favorite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/saved",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 or 200', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+                  "pm.collectionVariables.set('savedId', pm.response.json().id);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.update(JSON.stringify({ recipe: JSON.parse(pm.collectionVariables.get('recipe')) }));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "list favorites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/saved"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('contains saved', () => pm.expect(pm.response.json().items.map(i => i.id)).to.include(pm.collectionVariables.get('savedId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "remove favorite → 204",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/saved/{{savedId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "remove again → 404",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recipes/saved/{{savedId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('error body', () => pm.expect(pm.response.json().error).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "restore lead days",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.update(JSON.stringify({ notifyLeadDays: Number(pm.collectionVariables.get('origLead') || 3) }));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "savedId",
+      "value": ""
+    },
+    {
+      "key": "recipe",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+﻿
+> pantrymate-api@0.1.0 e2e:recognition
+> tsx scripts/e2e-recognition.ts
+
+W8–10 recognition flow: 6 photo(s) from ../../docs/test-records/raw/2026-12-18/poc4/photos, model gemini-3.5-flash-lite, Supabase ismodamhrjyszglxblui.supabase.co, 2026-12-18T16:48:11.594Z
+
+PASS  [contract] no-token-401 — expected 401; got 401 (8 ms)
+PASS  [contract] no-file-400 — expected 400; got 400 (4 ms)
+PASS  [contract] not-an-image-415 — expected 415; got 415 (8 ms)
+PASS  [recognition] p01.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 4 item(s) [egg/eggs, parsley/vegetables, salt/condiments_sauces, peppercorn/condiments_sauces] 6268 ms 176 KB strict=true photo=stored (6330 ms)
+PASS  [recognition] p02.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [carrot/vegetables] 7233 ms 204 KB strict=true photo=stored (7347 ms)
+PASS  [recognition] p03.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [apple/fruits] 5493 ms 109 KB strict=true photo=stored (5562 ms)
+FAIL  [recognition] p04.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 502 0 item(s) [] undefined ms NaN KB strict=undefined photo=NOT stored {"code":"AI_UNAVAILABLE","message":"The AI service returned an unusable answer. Please retry or enter items manually.","details":{"reason":"provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"}} (9294 ms)
+PASS  [recognition] p05.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [banana/fruits] 1685 ms 100 KB strict=true photo=stored (1739 ms)
+PASS  [recognition] p06.jpg — expected 200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields; got 200 1 item(s) [garlic/vegetables] 5477 ms 82 KB strict=true photo=stored (5528 ms)
+PASS  [hitl] recognition-writes-no-items — expected item count unchanged (1); got 1 (551 ms)
+PASS  [storage] photo-readable-by-owner — expected download OK, JPEG, same size as reported; got 179910 bytes jpeg=true (1709 ms)
+PASS  [confirm] confirmed-candidates-saved — expected 201 for each confirmed item, expiry from storage reference, on the dashboard; got egg:200/21d→201 parsley:200/2d→201 onDashboard=true (1795 ms)
+PASS  [cleanup] test-data-removed — expected 0 [E2E-AI] items, 5 photo(s) removed; got 0 items left, 5/5 photos removed (558 ms)
+PASS  [cleanup] no-orphan-photos — expected photo count back to 4 (failed recognitions delete their photo); got 4 (345 ms)
+
+RESULT: 13/14 checks passed
+Gemini recognition calls: 6, usable 5, strict-valid 5, mean 5801 ms, p95 8652 ms, max 8652 ms
+
+Name hits vs labels.txt (smoke indicator, not the benchmark):
+  p01.jpg: 3/4  got [egg, parsley, salt, peppercorn]
+  p02.jpg: 1/1  got [carrot]
+  p03.jpg: 1/1  got [apple]
+  p04.jpg: 0/12  got []
+  p05.jpg: 1/1  got [banana]
+  p06.jpg: 1/1  got [garlic]
+
+Saved data/e2e-recognition-2026-12-18T16-48-11-594Z.json

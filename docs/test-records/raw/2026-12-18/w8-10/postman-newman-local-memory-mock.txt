@@ -1,0 +1,203 @@
+newman
+
+PantryMate API contract
+
+❏ 1 Auth contract (401)
+↳ health is public
+  GET http://localhost:4000/health [200 OK, 348B, 21ms]
+  ✓  status 200
+
+↳ no token → 401
+  GET http://localhost:4000/api/v1/items [401 Unauthorized, 323B, 4ms]
+  ✓  status 401
+  ✓  error body
+
+↳ malformed token → 401
+  GET http://localhost:4000/api/v1/items [401 Unauthorized, 327B, 2ms]
+  ✓  status 401
+  ✓  error body
+
+↳ recognition without token → 401
+  POST http://localhost:4000/api/v1/recognitions (node:2823) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[401 Unauthorized, 323B, 5ms]
+  ✓  status 401
+  ✓  error body
+
+❏ 2 Profile (F1)
+↳ get profile
+  GET http://localhost:4000/api/v1/profile [200 OK, 374B, 5ms]
+  ✓  status 200
+  ✓  has reminder settings
+
+↳ unknown diet → 400
+  PUT http://localhost:4000/api/v1/profile [400 Bad Request, 452B, 16ms]
+  ✓  status 400
+  ✓  error body
+
+↳ lead days out of range → 400
+  PUT http://localhost:4000/api/v1/profile [400 Bad Request, 415B, 4ms]
+  ✓  status 400
+  ✓  error body
+
+↳ set lead days 2
+  PUT http://localhost:4000/api/v1/profile [200 OK, 374B, 24ms]
+  ✓  status 200
+  ✓  saved
+
+❏ 3 Inventory + dashboard (F2/F3)
+↳ missing name → 400
+  POST http://localhost:4000/api/v1/items [400 Bad Request, 420B, 6ms]
+  ✓  status 400
+  ✓  error body
+
+↳ bad date → 400
+  POST http://localhost:4000/api/v1/items [400 Bad Request, 417B, 4ms]
+  ✓  status 400
+  ✓  error body
+
+↳ create item → 201
+  POST http://localhost:4000/api/v1/items [201 Created, 589B, 4ms]
+  ✓  status 201
+  ✓  active with id
+
+↳ get item
+  GET http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [200 OK, 584B, 2ms]
+  ✓  status 200
+
+↳ dashboard groups it as expiring soon
+  GET http://localhost:4000/api/v1/items [200 OK, 706B, 3ms]
+  ✓  status 200
+  ✓  listed
+  ✓  expiring_soon
+
+↳ edit expiry date
+  PATCH http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [200 OK, 577B, 4ms]
+  ✓  status 200
+  ✓  fresh after +30d
+
+↳ invalid status → 400
+  PATCH http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [400 Bad Request, 441B, 2ms]
+  ✓  status 400
+  ✓  error body
+
+↳ mark consumed
+  PATCH http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [200 OK, 579B, 3ms]
+  ✓  status 200
+  ✓  consumed
+
+↳ consumed leaves the dashboard
+  GET http://localhost:4000/api/v1/items [200 OK, 367B, 2ms]
+  ✓  status 200
+  ✓  not listed
+
+↳ delete → 204
+  DELETE http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [204 No Content, 143B, 3ms]
+  ✓  status 204
+
+↳ deleted → 404
+  GET http://localhost:4000/api/v1/items/8bd02aa5-5370-476b-858b-2708b9576ffe [404 Not Found, 308B, 2ms]
+  ✓  status 404
+  ✓  error body
+
+❏ 4 Barcode + storage reference (F2/F3)
+↳ non-numeric barcode → 400
+  GET http://localhost:4000/api/v1/barcodes/abc [400 Bad Request, 329B, 2ms]
+  ✓  status 400
+  ✓  error body
+
+↳ FoodKeeper reference for yogurt
+  GET http://localhost:4000/api/v1/references/shelf-life?category=dairy&zone=fridge&name=greek%20yogurt [200 OK, 862B, 4ms]
+  ✓  status 200
+  ✓  product match with days
+
+↳ unknown category → 400
+  GET http://localhost:4000/api/v1/references/shelf-life?category=rocks&zone=fridge [400 Bad Request, 621B, 2ms]
+  ✓  status 400
+  ✓  error body
+
+❏ 5 AI recognition (F5)
+↳ count items before recognition
+  GET http://localhost:4000/api/v1/items?status=all [200 OK, 367B, 3ms]
+  ✓  status 200
+
+↳ no photo → 400
+  POST http://localhost:4000/api/v1/recognitions [400 Bad Request, 441B, 5ms]
+  ✓  status 400
+  ✓  error body
+
+↳ not an image → 415
+  POST http://localhost:4000/api/v1/recognitions [415 Unsupported Media Type, 456B, 6ms]
+  ✓  status 415
+  ✓  error body
+
+↳ photo → candidates that need confirmation
+  POST http://localhost:4000/api/v1/recognitions [200 OK, 663B, 38ms]
+  ✓  status 200
+  ✓  requires confirmation
+  ✓  items have only name/category/confidence
+  ✓  normalised image under 1 MB
+  ✓  no freshness / safety fields
+  ✓  reports provider
+  ┌
+  │ 'recognition source=mock latencyMs=3 items=tomato,spin
+  │ ach,milk'
+  └
+
+↳ recognition saved nothing
+  GET http://localhost:4000/api/v1/items?status=all [200 OK, 367B, 3ms]
+  ✓  status 200
+  ✓  no new items from recognition
+
+❏ 6 Recipes + favorites (F6)
+↳ empty request → 400
+  POST http://localhost:4000/api/v1/recipes/generate [400 Bad Request, 499B, 3ms]
+  ✓  status 400
+  ✓  error body
+
+↳ generate from confirmed ingredients
+  POST http://localhost:4000/api/v1/recipes/generate [200 OK, 1.42kB, 9ms]
+  ✓  status 200
+  ✓  recipes array
+
+↳ save favorite
+  POST http://localhost:4000/api/v1/recipes/saved [201 Created, 1.2kB, 4ms]
+  ✓  201 or 200
+
+↳ list favorites
+  GET http://localhost:4000/api/v1/recipes/saved [200 OK, 1.21kB, 2ms]
+  ✓  status 200
+  ✓  contains saved
+
+↳ remove favorite → 204
+  DELETE http://localhost:4000/api/v1/recipes/saved/50bc2bfe-0d2d-47d5-86d4-a4190978c96b [204 No Content, 143B, 2ms]
+  ✓  status 204
+
+↳ remove again → 404
+  DELETE http://localhost:4000/api/v1/recipes/saved/50bc2bfe-0d2d-47d5-86d4-a4190978c96b [404 Not Found, 316B, 2ms]
+  ✓  status 404
+  ✓  error body
+
+↳ restore lead days
+  PUT http://localhost:4000/api/v1/profile [200 OK, 374B, 3ms]
+  ✓  status 200
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              34 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              34 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               4 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              66 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 645ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 8.53kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 2ms, max: 38ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

@@ -1,7 +1,7 @@
 # PantryMate 项目计划与进度
 
 - 周期：2026-12-01 至 2027-03-22（16 周）
-- 最后更新：2026-12-18（第 3 周末，开始第 4–7 周任务）
+- 最后更新：2026-12-18（第 4–7 周已验证，开始第 8–10 周任务）
 - 状态标记：`[ ]` 未开始 · `[~]` 进行中 · `[x]` 已完成（必须附证据）· `[!]` 阻塞 · `[?]` 状态未知，需确认
 
 > 规则：只有附带真实证据（提交哈希或 `docs/test-records/` 中的记录）的任务才能标记为 `[x]`。
@@ -22,6 +22,15 @@
 
 ## 下一步（按顺序执行）
 
+**第 8–10 周（2026-12-18 起，分支 `claude/project-thread-tv06nx`，叠在 PR 3 上）**
+- 审计 F4/F5 对照 SRS，修复 4 处缺陷：设置页保存后用旧提前天数重排；通知权限只在设置页询问（FR-F4-01）；系统丢失的提醒不会补回；确认页未用 FoodKeeper 名称匹配、换存储区不清参考日期、部分失败后重试会重复入库（ADR-032）。
+- 自动测试通过：App 32/32（新增 19 项提醒调度测试）、API 82/82、Android 包可编译。[记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)
+- 新增 `npm run e2e:recognition`（真实 Gemini + Supabase：照片 → Storage → 识别 → 确认入库）。
+- 2026-12-18 第二轮（按提案 docx 对齐）：确认页按 Flow B 加入每项存储区、数量/单位、可编辑的 USDA FoodKeeper 保存天数与来源说明、低置信度提示；Track 1 识别基准评分工具 `bench:recognition`（ADR-033，可复算）；Postman 契约集合 34 请求/66 断言通过（本地内存 + 模拟 AI）并进入 CI；Render Blueprint、EAS APK 配置。App 38/38、API 87/87。[记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)
+- 2026-12-18 真实 `e2e:recognition` 3 次：FAIL 12/13、12/13、10/13（Gemini 超时/503；脚本缺陷已修 `7721f81`；失败时残留照片的产品缺陷已修 `450c9bb`）。[记录](docs/test-records/api/2026-12-18-w8-10-recognition-real.md)
+- 第 4 次运行（修复后）FAIL 13/14：残留照片修复已验证；唯一失败是 Gemini 503 高负载。
+- 剩余（NOT RUN）：对比 `GEMINI_THINKING_LEVEL=MINIMAL` 延迟；真机拍照识别确认流程；真机提醒检查。[步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)
+
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
 - 已完成：条码三级查询（ADR-029）、FoodKeeper 官方数据（ADR-030）、业务流程脚本 `npm run e2e:inventory`（内存库 + 实时 OFF 41/41）。
 - 2026-12-18 实测：真实 Supabase 上 `e2e:inventory` 41/41 通过；真机手动添加、储存参考通过（截图）；扫码首次误读 → 再扫失败，加两帧确认修复（ADR-031）后复测通过（测试者口头确认 + 数据库核对条码正确）。[记录](docs/test-records/api/2026-12-18-w4-7-inventory-flow-real-supabase.md)
@@ -33,6 +42,32 @@
 3. ~~创建 Supabase 项目并运行 PoC-2~~ 已完成 2026-12-18（[PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)）。
 4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
 5. SRS/SDD 定稿（12-28）；Postman 契约套件；Maestro 5 条流程脚本（testID 已在 App 中）。
+
+## 技术栈对照（提案 §2.2、表 3.5；2026-12-18）
+
+用户要求：提案中的技术栈能用即用；暂未使用的写明原因。
+
+| 技术 | 状态 | 说明 |
+|---|---|---|
+| React Native + Expo SDK + TypeScript | 使用中 | Expo SDK 58，`apps/mobile` |
+| Expo Router | 使用中 | `apps/mobile/app/` 文件路由 |
+| NativeWind | 使用中 | 所有页面用 `className` 样式 |
+| expo-camera / expo-image-picker | 使用中 | 扫码、拍照、相册 |
+| expo-notifications | 使用中 | 本地提醒（ADR-032） |
+| Node.js + Express + TypeScript | 使用中 | `apps/api` |
+| Multer + Sharp + Zod | 使用中 | 上传、压缩、输入与 AI 输出校验 |
+| Supabase PostgreSQL + RLS / Auth / Storage | 使用中 | PoC-2 实测；照片私有桶 |
+| Google Gemini Multimodal API | 使用中 | gemini-3.5-flash-lite（ADR-024），仅后端 |
+| Open Food Facts | 使用中 | 条码三级查询（ADR-029） |
+| USDA FoodKeeper | 使用中（偏差） | 提案表 3.5 写“基准存于 Supabase”；实际作为带 SHA-256 校验的版本化 JSON 随 API 部署（ADR-030），因为只读、无需按用户隔离，放代码里可追溯且少一次网络查询 |
+| GitHub Actions | 使用中（部分） | 类型检查、单元测试、Android 打包、Postman 契约；提案提到的 lint（ESLint）尚未加，暂以 TypeScript 严格检查代替，计划 W13 集成阶段补上 |
+| Vitest + Supertest | 使用中 | API 87、App 38 项 |
+| Postman | 使用中 | `postman/` 集合，newman 在 CI 运行 |
+| Render | 已配置，未部署 | `render.yaml`；部署需你的账号（WP9） |
+| Expo EAS | 已配置，未构建 | `apps/mobile/eas.json`；构建需你的 Expo 账号（WP9）。专用通知频道需 dev build 复核（PoC-5 限制） |
+| Maestro | 未使用 | 需要安装了 App 的模拟器或真机（EAS dev build）才能运行；`testID` 已在页面中。计划 WP8（W13–14）编写并运行 5 条核心流程，不提前写无法验证的脚本 |
+| Figma | 未知 | 线框图由你确认（WP2 `[?]`） |
+| Visual Studio Code / Git / GitHub | 使用中 | — |
 
 ## WP1 学习与 PoC（W1–W3，2026-12-01 — 2026-12-21）　验收（第 8 页门禁）
 
@@ -81,17 +116,17 @@
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；App 内识别上传修复后真机 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
-| Gemini Vision 识别 + Zod + 降级（F5） | [~] 降级已测（替身）；真实 Gemini NOT RUN | 单元记录 |
-| 审核确认 UI（HITL）（F5） | [~] 页面完成；真机 NOT RUN | — |
+| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；真机拍照 → 识别 → 审核 → 保存通过（B1–B4 口头确认，B5 数据库核对）；相册入口真机 NOT RUN（与拍照共用代码） | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
+| Gemini Vision 识别 + Zod + 降级（F5） | [~] 2026-12-18 真实 Gemini + Supabase 跑 3 次（12/13、12/13、10/13）：流程、401/400/415、Storage、不写库存均通过；18 次调用 14 次可用（3 次 15 s 超时、1 次 503），可用答案 mean 5.6 s / p95 9.3 s，延迟目标有风险；发现失败时残留照片，已修复（`450c9bb`），第 4 次运行 13/14 验证修复通过（唯一失败为 Gemini 503） | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库，并按 Flow B 加可编辑保存天数/数量；真机 B1–B4 通过（测试者口头确认 + 服务器 AI 日志，4 次识别 2.9–7.2 s 均合法）；B5 保存后每项一条（数据库核对）、B6 相册真机 NOT RUN；每张照片只返回 1 个候选，照片里实际有几样未记录，需补查 | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)、[W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划逻辑 5/5；真机 NOT RUN | 移动端记录 |
-| 提前天数设置与全量重排（F4） | [~] 页面与 resync 完成；真机 NOT RUN | — |
-| 真机通知测试记录 | [ ] | — |
+| 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划 5/5 + 调度器 19/19（替身，含与系统日程对账、并发、首次询问权限，ADR-032）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 提前天数设置与全量重排（F4） | [~] 修复保存后用旧设置重排的缺陷；全量重排、新设备重建、退出清除已测（替身）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 真机通知测试记录 | [ ] 2026-12-18 你选择不手动做 C1–C8；调度逻辑单元测试 38/38 通过（替身），真机 NOT RUN（PoC-5 已证明真机能触发与取消） | [W8–10 真机结果](docs/test-records/notifications/2026-12-18-w8-10-phone-results.md) |
 
 ## WP7 食谱推荐（W10–W12，2027-02-02 — 2027-02-22）　验收：第 9 页 Track 2
 
@@ -107,17 +142,17 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | 后端单元/API 测试覆盖率 ≥ 80% | [~] 当前 98.25 % 行覆盖（需在最终代码上复测） | 单元记录 |
-| Postman 契约测试 100%（含 401/400） | [ ] | — |
+| Postman 契约测试 100%（含 401/400） | [~] 集合已建（34 请求，含识别 400/415/401），2026-12-18 本地内存 + 模拟 AI 通过 66/66，CI 每次运行；真实 Supabase + Gemini NOT RUN | [记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)、`postman/` |
 | 5 条 Maestro E2E 流程 100% 通过 | [ ] | — |
-| AI 识别基准（50–60 张照片） | [ ] | — |
+| AI 识别基准（50–60 张照片） | [ ] 评分工具与标注指南已备（ADR-033）；需要你拍摄并标注照片 | [指南](docs/test-records/ai-benchmark/README.md) |
 | AI 食谱基准（25–30 个场景） | [ ] | — |
 
 ## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）　验收：第 9 页 Track 4
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 后端部署到 Render | [ ] | — |
-| EAS 构建 Android APK | [ ] | — |
+| 后端部署到 Render | [ ] `render.yaml` 已加，生产构建本地启动通过；部署需你的 Render 账号，NOT RUN | `render.yaml` |
+| EAS 构建 Android APK | [ ] `apps/mobile/eas.json`（development / preview APK）已加；需你的 Expo 账号，NOT RUN | `apps/mobile/eas.json` |
 | 可用性测试（12–15 名用户，SUS + 4 项任务） | [ ] | — |
 | 修复可用性缺陷 | [ ] | — |
 
@@ -145,6 +180,8 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-18 | 第 8–10 周第二轮（按提案 docx）：确认页可编辑 USDA 天数/数量、识别基准评分工具（ADR-033）、Postman 契约入 CI、render.yaml、eas.json、技术栈对照表；SDD 0.8 |
+| 2026-12-18 | 第 8–10 周：F4/F5 审计修复 4 处缺陷、提醒对账（ADR-032，SDD 0.7）、`e2e:recognition` 脚本；自动测试 App 32/32、API 82/82 |
 | 2026-12-18 | 第 4–7 周：条码三级查询（ADR-029）、FoodKeeper v128 官方数据（ADR-030）、e2e:inventory 流程脚本；SRS 0.3、SDD 0.5 |
 | 2026-12-18 | 第 4–7 周真实 Supabase 实测 41/41 + 真机 3 项（1 项失败）；扫码两帧确认修复（ADR-031，SDD 0.6） |
 | 2026-12-18 | 创建 CLAUDE.md、docs/SRS.md、docs/SDD.md、PROJECT_PLAN.md |

@@ -244,5 +244,9 @@ export function supabasePhotoStore(cfg: SupabaseConfig): PhotoStore {
       }
       return path;
     },
+    async remove(path) {
+      const { error } = await userClient(cfg, currentUser().accessToken).storage.from(PHOTO_BUCKET).remove([path]);
+      if (error) console.warn(`Supabase Storage remove failed: ${error.message}`);
+    },
   };
 }

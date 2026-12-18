@@ -1,0 +1,10 @@
+mobile typecheck: clean
+
+ RUN  v5.1.2 /home/user/pantrymate/apps/mobile
+
+
+ Test Files  5 passed (5)
+      Tests  38 passed (38)
+   Start at  16:45:02
+   Duration  209ms (import 32%, tests 30%, transform 29%, worker 9%)
+

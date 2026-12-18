@@ -10,11 +10,11 @@ const SOURCE_NOTE: Record<string, string> = {
   cache: 'Filled from Open Food Facts. Check the name and category before saving.',
   openfoodfacts: 'Filled from Open Food Facts. Check the name and category before saving.',
 };
-import { syncItem } from '../../src/notifications/scheduler';
+import { remindersForNewItem } from '../../src/notifications/scheduler';
 
 export default function NewItem() {
   const p = useLocalSearchParams<{ name?: string; category?: string; brand?: string; barcode?: string; zone?: string; unit?: string; source?: string }>();
-  const { profile } = useProfile();
+  const { profile, refreshPermission } = useProfile();
   const category = CATEGORIES.includes(p.category as Category) ? (p.category as Category) : undefined;
   const zone = ZONES.includes(p.zone as Zone) ? (p.zone as Zone) : undefined;
   const note = p.source ? SOURCE_NOTE[p.source] : undefined;
@@ -26,7 +26,8 @@ export default function NewItem() {
         submitLabel="Confirm & save"
         onSubmit={async (v) => {
           const item = await api.createItem(v);
-          await syncItem(item, reminderSettings(profile)).catch(() => undefined);
+          await remindersForNewItem(item, reminderSettings(profile));
+          await refreshPermission();
           router.dismissTo('/(tabs)/inventory');
         }}
       />

@@ -1,0 +1,58 @@
+﻿node.exe : (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to bec
+ome the default in a future major version of Vite:
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((!) Your Vite c...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in
+ the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 C:/Users/zg177/Desktop/Expo Go/PantryMate/apps/mobile
+
+ ✓ src/lib/barcode.test.ts > isValidGtin > accepts real EAN-13 codes and the UPC-A misread seen on the phone 1ms
+ ✓ src/lib/barcode.test.ts > isValidGtin > rejects a wrong check digit or length 0ms
+ ✓ src/lib/barcode.test.ts > ScanConfirmer > does not accept a single-frame read (the 2026-12-18 misread) 0ms
+ ✓ src/lib/barcode.test.ts > ScanConfirmer > forgets reads outside the window 0ms
+ ✓ src/lib/barcode.test.ts > ScanConfirmer > ignores codes with a bad check digit and strips non-digits 0ms
+ ✓ src/lib/barcode.test.ts > ScanConfirmer > reset clears earlier reads 0ms
+ ✓ src/lib/authErrors.test.ts > friendlyAuthError > maps common Supabase Auth messages to short user text 2ms
+ ✓ src/lib/authErrors.test.ts > friendlyAuthError > passes unknown messages through 0ms
+ ✓ src/notifications/plan.test.ts > planReminders (F4) > plans lead-time and day-of reminders at the chosen local hour 3ms
+ ✓ src/notifications/plan.test.ts > planReminders (F4) > skips reminders whose time has passed 0ms
+ ✓ src/notifications/plan.test.ts > planReminders (F4) > respects settings and status 0ms
+ ✓ src/notifications/plan.test.ts > planReminders (F4) > crosses month/year boundaries 0ms
+ ✓ src/notifications/plan.test.ts > planReminders (F4) > signature changes when date or settings change 0ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > picks a sensible default zone from the category 1ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > applies an editable FoodKeeper duration and shows where it came from 3ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > a reference without a duration gives no date, only the note 0ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > typing a date makes it the user’s own date 0ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > changing name, category or zone drops a stale reference date 0ms
+ ✓ src/lib/reviewRows.test.ts > review rows (F5 confirm, Flow B step 4) > only named rows are saved, and each needs a date, quantity and unit 0ms
+ ✓ src/notifications/scheduler.test.ts > syncItem: schedule on add (FR-F4-02) > schedules a lead-time and an expiry-day reminder and remembers their IDs 3ms
+ ✓ src/notifications/scheduler.test.ts > syncItem: schedule on add (FR-F4-02) > is idempotent when nothing changed 0ms
+ ✓ src/notifications/scheduler.test.ts > syncItem: schedule on add (FR-F4-02) > schedules nothing without permission 0ms
+ ✓ src/notifications/scheduler.test.ts > syncItem: schedule on add (FR-F4-02) > skips times that have passed (FR-F4-06) 0ms
+ ✓ src/notifications/scheduler.test.ts > reschedule on date change (FR-F4-03) > cancels the old IDs and schedules for the new date 1ms
+ ✓ src/notifications/scheduler.test.ts > cancel on consume, discard or delete (FR-F4-04) > removes only that item’s reminders 0ms
+ ✓ src/notifications/scheduler.test.ts > cancel on consume, discard or delete (FR-F4-04) > also cancels reminders the map lost track of 0ms
+ ✓ src/notifications/scheduler.test.ts > settings change → reschedule all (FR-F4-05) > moves every active item to the new lead time 1ms
+ ✓ src/notifications/scheduler.test.ts > settings change → reschedule all (FR-F4-05) > turning the expiry-day reminder off leaves only lead reminders 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > new device / reinstall: builds reminders for all active items 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > cancels items that are no longer active on the server (e.g. consumed on another phone) 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > reschedules reminders the OS lost 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > does not reschedule a reminder that already fired 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > cancels PantryMate reminders unknown to the map, without duplicating 0ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > leaves non-item notifications (PoC test pings) alone 12ms
+ ✓ src/notifications/scheduler.test.ts > resync with the server inventory (FR-F4-07) > sign-out clears everything (FR-F4-07) 0ms
+ ✓ src/notifications/scheduler.test.ts > concurrency > a save during the start-up resync keeps both items’ IDs in the map 0ms
+ ✓ src/notifications/scheduler.test.ts > permission is asked once, when first needed (FR-F4-01) > asks on the first saved item only 0ms
+ ✓ src/notifications/scheduler.test.ts > permission is asked once, when first needed (FR-F4-01) > does not ask again after a refusal, and saving still works 0ms
+
+ Test Files  5 passed (5)
+      Tests  38 passed (38)
+   Start at  01:10:37
+   Duration  326ms (transform 51%, import 33%, tests 9%, worker 7%)
+

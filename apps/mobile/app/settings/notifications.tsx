@@ -30,7 +30,7 @@ export default function NotificationSettings() {
     await refreshPermission();
     if (p === 'granted') {
       const r = await resyncReminders();
-      setMsg(r ? `Reminders on. ${r.scheduled} reminder(s) scheduled.` : 'Reminders on.');
+      setMsg(r ? `Reminders on. ${r.scheduled} reminder(s) scheduled.` : 'Reminders on, but the inventory could not be loaded. Reminders will be set up next time the app starts.');
     } else if (p === 'denied') {
       setMsg('Notifications are blocked in system settings.');
     }
@@ -40,9 +40,11 @@ export default function NotificationSettings() {
     setBusy(true);
     setMsg(null);
     try {
-      await save({ notifyLeadDays: lead, notifyOnExpiryDay: dayOf, notifyHour: hour });
-      const r = await resyncReminders();
-      setMsg(r ? `Saved. ${r.scheduled} reminder(s) scheduled on this phone.` : 'Saved.');
+      // Resync with the profile the server just returned: the context value is still the old
+      // one inside this handler, and using it would reschedule with the previous lead time.
+      const saved = await save({ notifyLeadDays: lead, notifyOnExpiryDay: dayOf, notifyHour: hour });
+      const r = await resyncReminders(saved);
+      setMsg(r ? `Saved. ${r.scheduled} reminder(s) scheduled on this phone.` : 'Saved, but reminders could not be updated (inventory not loaded). They will be updated next time the app starts.');
     } catch (e) {
       setMsg((e as Error).message);
     } finally {
