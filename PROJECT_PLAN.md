@@ -1,7 +1,7 @@
 # PantryMate 项目计划与进度
 
 - 周期：2026-12-01 至 2027-03-22（16 周）
-- 最后更新：2026-12-18（第 3 周末，开始第 4–7 周任务）
+- 最后更新：2026-12-18（第 4–7 周已验证，开始第 8–10 周任务）
 - 状态标记：`[ ]` 未开始 · `[~]` 进行中 · `[x]` 已完成（必须附证据）· `[!]` 阻塞 · `[?]` 状态未知，需确认
 
 > 规则：只有附带真实证据（提交哈希或 `docs/test-records/` 中的记录）的任务才能标记为 `[x]`。
@@ -21,6 +21,12 @@
 - 门禁已通过：第 4 周起的功能可在真机与真实服务上逐项验证；此前基于替身编写的 `[~]` 项需各自补真实记录后才能标 `[x]`。
 
 ## 下一步（按顺序执行）
+
+**第 8–10 周（2026-12-18 起，分支 `claude/project-thread-tv06nx`，叠在 PR 3 上）**
+- 审计 F4/F5 对照 SRS，修复 4 处缺陷：设置页保存后用旧提前天数重排；通知权限只在设置页询问（FR-F4-01）；系统丢失的提醒不会补回；确认页未用 FoodKeeper 名称匹配、换存储区不清参考日期、部分失败后重试会重复入库（ADR-032）。
+- 自动测试通过：App 32/32（新增 19 项提醒调度测试）、API 82/82、Android 包可编译。[记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md)
+- 新增 `npm run e2e:recognition`（真实 Gemini + Supabase：照片 → Storage → 识别 → 确认入库）。
+- 剩余（NOT RUN）：在你电脑上跑 `e2e:recognition`；真机拍照识别确认流程；真机提醒检查。[步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md)
 
 **第 4–7 周（2026-12-18 起，分支 `claude/project-thread-w11kld`，叠在 PR 2 上）**
 - 已完成：条码三级查询（ADR-029）、FoodKeeper 官方数据（ADR-030）、业务流程脚本 `npm run e2e:inventory`（内存库 + 实时 OFF 41/41）。
@@ -81,17 +87,17 @@
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；App 内识别上传修复后真机 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md) |
-| Gemini Vision 识别 + Zod + 降级（F5） | [~] 降级已测（替身）；真实 Gemini NOT RUN | 单元记录 |
-| 审核确认 UI（HITL）（F5） | [~] 页面完成；真机 NOT RUN | — |
+| 拍照/相册、压缩、上传、Storage（F5） | [~] 压缩真机通过（PoC-3）；Storage 私有桶实测通过（PoC-2）；上传修复 `8392132` 已在分支；`e2e:recognition` 与真机流程 NOT RUN | [PoC-2 实测记录](docs/test-records/poc/2026-12-18-poc-2-supabase-real.md)、[W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
+| Gemini Vision 识别 + Zod + 降级（F5） | [~] PoC-4 真实调用通过（网络样图）；降级、不返回新鲜度字段、识别不写库存已测（替身，82/82）；经 Supabase 的完整流程 `e2e:recognition` NOT RUN | [PoC-4 记录](docs/test-records/poc/2026-12-18-poc-4-gemini.md)、[W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 审核确认 UI（HITL）（F5） | [~] 页面完成；2026-12-18 修复名称匹配参考、换区清日期、重试不重复入库；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
 
 ## WP6 到期通知（W9–W10，2027-01-26 — 2027-02-08）　验收：第 9 页 Track 3（通知 100 %）
 
 | 任务 | 状态 | 证据 |
 |---|---|---|
-| 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划逻辑 5/5；真机 NOT RUN | 移动端记录 |
-| 提前天数设置与全量重排（F4） | [~] 页面与 resync 完成；真机 NOT RUN | — |
-| 真机通知测试记录 | [ ] | — |
+| 调度 / 编辑时重排 / 食用时取消（F4） | [~] 规划 5/5 + 调度器 19/19（替身，含与系统日程对账、并发、首次询问权限，ADR-032）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 提前天数设置与全量重排（F4） | [~] 修复保存后用旧设置重排的缺陷；全量重排、新设备重建、退出清除已测（替身）；真机 NOT RUN | [W8–10 单元记录](docs/test-records/unit/2026-12-18-w8-10-unit-and-api.md) |
+| 真机通知测试记录 | [ ] 步骤已备好，NOT RUN | [W8–10 步骤](docs/test-records/notifications/2026-12-18-w8-10-phone-and-real-ai-plan.md) |
 
 ## WP7 食谱推荐（W10–W12，2027-02-02 — 2027-02-22）　验收：第 9 页 Track 2
 
@@ -145,6 +151,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-18 | 第 8–10 周：F4/F5 审计修复 4 处缺陷、提醒对账（ADR-032，SDD 0.7）、`e2e:recognition` 脚本；自动测试 App 32/32、API 82/82 |
 | 2026-12-18 | 第 4–7 周：条码三级查询（ADR-029）、FoodKeeper v128 官方数据（ADR-030）、e2e:inventory 流程脚本；SRS 0.3、SDD 0.5 |
 | 2026-12-18 | 第 4–7 周真实 Supabase 实测 41/41 + 真机 3 项（1 项失败）；扫码两帧确认修复（ADR-031，SDD 0.6） |
 | 2026-12-18 | 创建 CLAUDE.md、docs/SRS.md、docs/SDD.md、PROJECT_PLAN.md |
