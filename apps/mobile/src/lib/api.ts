@@ -1,3 +1,4 @@
+import { File } from 'expo-file-system';
 import { API_URL } from './config';
 import type {
   BarcodeProduct, Dashboard, Item, ItemInput, Profile, RecognitionResponse, Recipe, RecipeResponse, SavedRecipe, ShelfLifeReference,
@@ -31,7 +32,8 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, { ...init, headers, signal: controller.signal });
-  } catch {
+  } catch (e) {
+    console.warn(`[api] ${init.method ?? 'GET'} ${path} failed: ${(e as Error)?.message ?? String(e)}`);
     throw new ApiError(0, 'NETWORK', 'Cannot reach the PantryMate server. Check your connection and try again.');
   } finally {
     clearTimeout(timer);
@@ -69,8 +71,10 @@ export const api = {
 
   recognize: (photoUri: string) => {
     const fd = new FormData();
-    // React Native FormData file shape
-    fd.append('photo', { uri: photoUri, name: 'photo.jpg', type: 'image/jpeg' } as unknown as Blob);
+    // Expo's global fetch (expo/fetch) rejects React Native's { uri, name, type } file parts
+    // ("Unsupported FormDataPart"), seen on device 2026-12-18. expo-file-system's File
+    // implements Blob and is read into the multipart body.
+    fd.append('photo', new File(photoUri) as unknown as Blob, 'photo.jpg');
     return request<RecognitionResponse>('/api/v1/recognitions', { method: 'POST', body: fd, timeoutMs: 30_000 });
   },
   generateRecipes: (body: { itemIds?: string[]; confirmedIngredients?: { name: string; category?: string }[]; count?: number }) =>
