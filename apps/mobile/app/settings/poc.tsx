@@ -8,7 +8,7 @@ import { Button, Card, H2, Notice, P, Screen } from '../../src/components/ui';
 import { api } from '../../src/lib/api';
 import { API_URL } from '../../src/lib/config';
 import { compressPhoto, fileSize } from '../../src/lib/image';
-import { cancelById, listScheduled, requestPermission, scheduleTest } from '../../src/notifications/scheduler';
+import { cancelById, getChannelStatus, listScheduled, requestPermission, scheduleTest } from '../../src/notifications/scheduler';
 
 /**
  * Device checks for PoC-1/3/5. Shows raw values on screen so the tester can copy them
@@ -44,11 +44,23 @@ export default function PocScreen() {
     const r = source === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
     const a = r.canceled ? null : r.assets[0];
     if (!a) return log('Photo cancelled');
-    const before = await fileSize(a.uri);
+    const measured = await fileSize(a.uri);
+    const before = measured > 0 ? measured : a.fileSize ?? -1;
     const t0 = Date.now();
     const out = await compressPhoto(a.uri, a.width, a.height);
-    log(`Photo ${a.width}x${a.height} ${(before / 1024).toFixed(0)} KB → ${out.width}x${out.height} ${(out.bytes / 1024).toFixed(0)} KB in ${Date.now() - t0} ms · ${out.bytes > 0 && out.bytes < 1024 * 1024 ? 'PASS <1MB' : 'FAIL'}`);
+    const kb = (b: number) => (b > 0 ? `${(b / 1024).toFixed(0)} KB` : 'size unknown');
+    const verdict = out.bytes <= 0 ? 'UNKNOWN (size not readable)' : out.bytes < 1024 * 1024 ? 'PASS <1MB' : 'FAIL';
+    log(`Photo ${a.width}x${a.height} ${kb(before)} → ${out.width}x${out.height} ${kb(out.bytes)} (${out.bytes} B) in ${Date.now() - t0} ms · ${verdict}`);
   }
+
+  /** Run a check and write any error into the on-screen log instead of an uncaught rejection. */
+  const guard = (name: string, fn: () => Promise<unknown>) => async () => {
+    try {
+      await fn();
+    } catch (e) {
+      log(`${name} ERROR: ${(e as Error).message}`);
+    }
+  };
 
   async function notifTest(seconds: number) {
     const p = await requestPermission();
@@ -56,7 +68,7 @@ export default function PocScreen() {
     const id = await scheduleTest(seconds);
     const at = new Date(Date.now() + seconds * 1000).toLocaleTimeString();
     setPending((x) => [...x, { id, at, seconds }]);
-    log(`Scheduled test ${id.slice(0, 8)}… for ${at} (${seconds}s). Put the app in the background now.`);
+    log(`Scheduled test ${id.slice(0, 8)}… for ${at} (${seconds}s, channel: ${getChannelStatus() ?? 'n/a'}). Put the app in the background now.`);
   }
 
   async function cancelLast() {
@@ -73,30 +85,34 @@ export default function PocScreen() {
     log(`Scheduled on device: ${all.length} → ${all.map((n) => n.identifier.slice(0, 8)).join(', ') || 'none'}`);
   }
 
+  const logCard = (
+    <Card className="gap-1">
+      <H2>Log (newest first)</H2>
+      {lines.length === 0 ? <P muted>No results yet.</P> : lines.map((l, i) => <Text key={i} className="font-mono text-xs text-ink">{l}</Text>)}
+    </Card>
+  );
+
   return (
     <Screen>
       <Notice>Use these checks on a physical phone and copy the results into the PoC test record. Results are not saved automatically.</Notice>
       <Card className="gap-1">
         <H2>Environment (PoC-1)</H2>
         {env.map((e) => <Text key={e} className="font-mono text-xs text-ink">{e}</Text>)}
-        <Button title="Ping API" variant="secondary" onPress={ping} />
+        <Button title="Ping API" variant="secondary" onPress={guard('Ping', ping)} />
       </Card>
+      {logCard}
       <Card className="gap-2">
         <H2>Camera & compression (PoC-3)</H2>
-        <Button title="Take photo and compress" onPress={() => photoTest('camera')} />
-        <Button title="Pick photo and compress" variant="secondary" onPress={() => photoTest('library')} />
+        <Button title="Take photo and compress" onPress={guard('Photo', () => photoTest('camera'))} />
+        <Button title="Pick photo and compress" variant="secondary" onPress={guard('Photo', () => photoTest('library'))} />
         <Button title="Barcode decode test" variant="secondary" onPress={() => router.push('/scan/barcode?mode=poc')} />
       </Card>
       <Card className="gap-2">
         <H2>Local notifications (PoC-5)</H2>
-        <Button title="Schedule test in 15 s" onPress={() => notifTest(15)} />
-        <Button title="Schedule test in 60 s" variant="secondary" onPress={() => notifTest(60)} />
-        <Button title="Cancel last scheduled test" variant="secondary" onPress={cancelLast} />
-        <Button title="List scheduled notifications" variant="ghost" onPress={listAll} />
-      </Card>
-      <Card className="gap-1">
-        <H2>Log</H2>
-        {lines.length === 0 ? <P muted>No results yet.</P> : lines.map((l, i) => <Text key={i} className="font-mono text-xs text-ink">{l}</Text>)}
+        <Button title="Schedule test in 15 s" onPress={guard('Schedule', () => notifTest(15))} />
+        <Button title="Schedule test in 60 s" variant="secondary" onPress={guard('Schedule', () => notifTest(60))} />
+        <Button title="Cancel last scheduled test" variant="secondary" onPress={guard('Cancel', cancelLast)} />
+        <Button title="List scheduled notifications" variant="ghost" onPress={guard('List', listAll)} />
       </Card>
     </Screen>
   );

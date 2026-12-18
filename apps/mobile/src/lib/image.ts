@@ -1,3 +1,4 @@
+import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
 /**
@@ -14,10 +15,21 @@ export async function compressPhoto(uri: string, width: number, height: number):
   return { uri: out.uri, bytes: await fileSize(out.uri), width: out.width, height: out.height };
 }
 
+/**
+ * Size of a local file in bytes, or -1 if it cannot be read.
+ * fetch(file://).blob() reports 0 bytes on Android (seen on HONOR REA-AN00, Expo Go SDK 58,
+ * 2026-12-18), so read the size from the file system first.
+ */
 export async function fileSize(uri: string): Promise<number> {
   try {
-    const blob = await (await fetch(uri)).blob();
-    return blob.size;
+    const size = new File(uri).size;
+    if (size > 0) return size;
+  } catch {
+    // fall through
+  }
+  try {
+    const size = (await (await fetch(uri)).blob()).size;
+    return size > 0 ? size : -1;
   } catch {
     return -1;
   }

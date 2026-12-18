@@ -9,6 +9,7 @@ Only real runs are listed. NOT RUN means the check has not been executed yet.
 | 2026-12-18 | 594dbbe | Android JS bundle export | PASS (compile only) | [record](test-records/build/2026-12-18-android-bundle-export.md) |
 | 2026-12-18 | 594dbbe | Web-preview smoke of main flow (mock AI) | PASS 16/16 after 2 earlier failures, both fixed | [record](test-records/e2e/2026-12-18-web-preview-smoke.md) |
 | 2026-12-18 | 594dbbe | PoC-1…5 gate | NOT PASSED: 4 NOT RUN, 1 BLOCKED | [record](test-records/poc/2026-12-18-poc-status.md) |
+| 2026-12-18 | 1a52708 + fixes | PoC-1/3/5 on HONOR REA-AN00, Android 15, Expo Go SDK 58 | PASS (3 defects found and fixed); gate still NOT PASSED (PoC-2 BLOCKED, PoC-4 NOT RUN) | [record](test-records/poc/2026-12-18-poc-1-3-5-device.md) |
 | — | — | Postman contract suite | NOT RUN | — |
 | — | — | Maestro E2E (5 flows) | NOT RUN | — |
 | — | — | Real Gemini recognition / recipe benchmark | NOT RUN | — |

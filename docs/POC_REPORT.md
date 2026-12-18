@@ -1,8 +1,26 @@
 # PoC Report (weeks 1–3)
 
-Gate rule (proposal §3.5, defense deck slide 8): all five PoCs must pass on a **physical phone** before week-4 feature coding. Results are only recorded from real runs. Detailed record: [test-records/poc/2026-12-18-poc-status.md](test-records/poc/2026-12-18-poc-status.md).
+Gate rule (proposal §3.5, defense deck slide 8): all five PoCs must pass on a **physical phone** before week-4 feature coding. Results are only recorded from real runs.
 
-## Summary (2026-12-18, commit 594dbbe)
+## Summary (2026-12-18, device run on HONOR REA-AN00 / Android 15 / Expo Go SDK 58)
+
+Record: [test-records/poc/2026-12-18-poc-1-3-5-device.md](test-records/poc/2026-12-18-poc-1-3-5-device.md)
+
+| PoC | Status | Evidence | Open items |
+|---|---|---|---|
+| PoC-1 RN + Expo | **PASS** | Booted in Expo Go, dev account created, tabs and Device checks open, API ping ok | iOS not tested |
+| PoC-2 Supabase | BLOCKED | — | Security owner's Supabase Auth/JWT verifier, RLS policies, Storage bucket |
+| PoC-3 Camera & barcode | **PASS** | 3/3 photos 2.2–2.3 MB → 65–82 KB (260–302 ms); 6/6 EAN-13 food barcodes decoded, digits match | UPC-A not tested |
+| PoC-4 Gemini | NOT RUN (no key) | Fallback logic unit-tested with test doubles | `GEMINI_API_KEY`; 5–10 sample kitchen photos |
+| PoC-5 Local notifications | **PASS** | 2/2 alerts fired in background; cancel by ID 1/1 | Runs on Expo Go's default channel because creating the `expiry-reminders` channel crashes in Expo Go on this phone (handled by fallback); re-check in an EAS dev build |
+
+Three defects were found and fixed during the run (log placement, notification-channel crash, 0-byte file size); see the record.
+
+**Gate: not passed yet** — 3 of 5 PoCs pass on a physical phone; PoC-2 (blocked on security deliverable) and PoC-4 (needs Gemini key) remain.
+
+## Earlier status (2026-12-18, commit 594dbbe, before device run)
+
+Record: [test-records/poc/2026-12-18-poc-status.md](test-records/poc/2026-12-18-poc-status.md)
 
 | PoC | Status | What exists | What is missing |
 |---|---|---|---|

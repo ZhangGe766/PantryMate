@@ -36,13 +36,39 @@ export function configureNotifications() {
   });
 }
 
-async function ensureChannel() {
-  if (Platform.OS === 'android') {
+/**
+ * Channel id to put on triggers, or undefined to let expo-notifications use its default channel.
+ * On some devices (seen in Expo Go SDK 58 on HONOR REA-AN00 / Android 15, 2026-12-18)
+ * setNotificationChannelAsync rejects with a native NullPointerException. A failed channel
+ * must not block reminders, so we fall back to an existing channel or the default one.
+ */
+let channelStatus: 'ok' | 'fallback' | null = null;
+export function getChannelStatus() {
+  return channelStatus;
+}
+
+async function ensureChannel(): Promise<string | undefined> {
+  if (Platform.OS !== 'android') return undefined;
+  try {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: 'Expiry reminders',
       importance: Notifications.AndroidImportance.HIGH,
     });
+    channelStatus = 'ok';
+    return CHANNEL_ID;
+  } catch (e) {
+    console.warn(`[notifications] setNotificationChannelAsync failed: ${(e as Error).message}`);
   }
+  try {
+    if (await Notifications.getNotificationChannelAsync(CHANNEL_ID)) {
+      channelStatus = 'ok';
+      return CHANNEL_ID;
+    }
+  } catch {
+    // ignore: fall through to the default channel
+  }
+  channelStatus = 'fallback';
+  return undefined;
 }
 
 export type PermissionState = 'granted' | 'denied' | 'undetermined';
@@ -77,12 +103,12 @@ export async function syncItem(item: PlanItem, settings: ReminderSettings, now =
     await writeMap(map);
     return [];
   }
-  await ensureChannel();
+  const channelId = await ensureChannel();
   const ids: string[] = [];
   for (const r of planReminders(item, settings, now)) {
     const id = await Notifications.scheduleNotificationAsync({
       content: { title: r.title, body: r.body, data: { itemId: item.id, kind: r.kind } },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.fireAt, channelId: CHANNEL_ID },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.fireAt, channelId },
     });
     ids.push(id);
   }
@@ -133,10 +159,10 @@ export async function scheduledCount(): Promise<number> {
 
 /* ---------- PoC-5 helpers (diagnostics screen only) ---------- */
 export async function scheduleTest(seconds: number): Promise<string> {
-  await ensureChannel();
+  const channelId = await ensureChannel();
   return Notifications.scheduleNotificationAsync({
     content: { title: 'PantryMate test reminder', body: `Scheduled ${seconds}s earlier at ${new Date().toLocaleTimeString()}`, data: { test: true } },
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds, channelId: CHANNEL_ID },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds, channelId },
   });
 }
 export async function listScheduled() {

@@ -16,12 +16,12 @@
 
 - 代码：`apps/api`（Express 5 + Zod 4）与 `apps/mobile`（Expo SDK 58 + Expo Router + NativeWind）已实现 F1–F6 的业务代码，提交 `594dbbe`。
 - 自动测试：后端 55/55 通过，行覆盖率 98.25 %；移动端类型检查通过、提醒规划 5/5；Android JS 包可编译；Web 预览主流程 16/16（模拟 AI）。见 [docs/TEST_RECORD.md](docs/TEST_RECORD.md)。
-- **未在真机上验证任何功能。** PoC 门禁未通过（4 项 NOT RUN，1 项 BLOCKED），见 [docs/POC_REPORT.md](docs/POC_REPORT.md)。
+- **2026-12-18 真机（HONOR REA-AN00 / Android 15 / Expo Go SDK 58）：PoC-1、PoC-3、PoC-5 通过**；PoC-2 BLOCKED、PoC-4 NOT RUN，门禁仍未通过，见 [docs/POC_REPORT.md](docs/POC_REPORT.md)。
 - 因门禁未过，第 4 周以后的代码是基于接口与测试替身先行编写的，状态标为 `[~]`，待真机/真实服务验证后才能标 `[x]`。
 
 ## 下一步（按顺序执行）
 
-1. 你：用 Expo Go 在手机上运行 Profile → Device checks，完成 PoC-1、PoC-3、PoC-5（详细步骤见 [docs/SETUP_GUIDE_ZH.md](docs/SETUP_GUIDE_ZH.md)）。
+1. ~~你：用 Expo Go 在手机上完成 PoC-1、PoC-3、PoC-5~~ 已完成 2026-12-18，[真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md)。
 2. 你：提供 Gemini API key 与 5–10 张食材照片 → 运行 `scripts/poc-gemini.ts` 完成 PoC-4。
 3. 安全负责人交付 Supabase Auth/JWT/RLS/Storage → 接入 verifier 与 Supabase repository → PoC-2。
 4. 每项 PoC 写入 `docs/test-records/poc/`，更新本表与门禁结论。
@@ -33,11 +33,11 @@
 |---|---|---|
 | 学习 React Native / Expo、Supabase | [?] | 由你确认 |
 | 仓库骨架与 CI（GitHub Actions：类型检查、测试、Android 打包） | [x] | `594dbbe`，`.github/workflows/ci.yml`（首次 CI 结果见 PR） |
-| PoC-1 RN + Expo：真机启动、多 Tab 导航 | [~] 代码就绪，真机 NOT RUN | [build 记录](docs/test-records/build/2026-12-18-android-bundle-export.md) |
+| PoC-1 RN + Expo：真机启动、多 Tab 导航 | [x] 2026-12-18 真机通过（Android 15；iOS 未测） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
 | PoC-2 Supabase：JWT 401/放行、RLS CRUD、Storage 上传 JPEG | [!] 等待安全交付 | [PoC 状态](docs/test-records/poc/2026-12-18-poc-status.md) |
-| PoC-3 相机与条码：照片 < 1 MB、≥ 5 个真实条码 | [~] Device checks 就绪，真机 NOT RUN | 同上 |
+| PoC-3 相机与条码：照片 < 1 MB、≥ 5 个真实条码 | [x] 2026-12-18 真机通过：3/3 照片 65–82 KB，6/6 EAN-13 | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
 | PoC-4 Gemini：结构化 JSON < 10 s、畸形输出降级 | [~] 降级逻辑已测（替身），真实调用 NOT RUN（缺密钥） | [单元记录](docs/test-records/unit/2026-12-18-api-unit-and-api-tests.md) |
-| PoC-5 本地通知：后台触发、按 ID 取消 | [~] Device checks 就绪，真机 NOT RUN | [移动端记录](docs/test-records/unit/2026-12-18-mobile-typecheck-and-unit.md) |
+| PoC-5 本地通知：后台触发、按 ID 取消 | [x] 2026-12-18 真机通过：后台触发 2/2、取消 1/1（Expo Go 默认频道回退；专用频道待 EAS dev build 复核） | [真机记录](docs/test-records/poc/2026-12-18-poc-1-3-5-device.md) |
 | PoC 验证报告汇总 | [~] | [docs/POC_REPORT.md](docs/POC_REPORT.md) |
 
 ## WP2 需求与设计（W2–W4，2026-12-08 — 2026-12-28）
