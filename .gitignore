@@ -9,3 +9,6 @@ dist/
 *.docx
 *.pptx
 postman/real-supabase.postman_environment.json
+
+# Local-only project files (proposal, defense slides, old snapshots); never commit
+local-docs/

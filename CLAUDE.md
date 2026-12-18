@@ -97,8 +97,9 @@ PantryMate 是面向大学生和家庭厨师的跨平台移动应用（Android/i
 
 | 文档 | 路径 |
 |---|---|
-| 项目提案 v0.3.0（原始来源，含个人信息，不提交到公开仓库） | 项目文件 `PantryMate_Project_Proposal_v0.3.0.docx`（本地保存） |
-| 答辩幻灯片（第 9 页为验收标准，不提交） | 项目文件 `PantryMate_Proposal_Defense.pptx` |
+| 项目提案 v0.3.0（原始来源，含个人信息，不提交到公开仓库） | `local-docs/proposal/PantryMate_Project_Proposal_v0.3.0.docx`（`local-docs/` 已被 .gitignore 忽略） |
+| 答辩幻灯片（第 9 页为验收标准，不提交） | `local-docs/defense/PantryMate_Proposal_Defense.pptx`（v2 与答辩讲稿同目录） |
+| 旧文档快照与旧建表 SQL（仅存档，以仓库内 `docs/`、`supabase/migrations/` 为准） | `local-docs/archive/` |
 | 项目分析 | `docs/PROJECT_ANALYSIS.md` |
 | 软件需求规格 | `docs/SRS.md` |
 | 软件设计文档 | `docs/SDD.md` |
