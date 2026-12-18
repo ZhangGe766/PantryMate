@@ -87,6 +87,36 @@ describe('AI recognition (F5)', () => {
     expect(inv.body.items).toEqual([]);
   });
 
+  it('stores the photo and returns its path; a failed recognition deletes it (no orphans)', async () => {
+    const stored: string[] = [];
+    const removed: string[] = [];
+    const photos = {
+      put: async (userId: string) => {
+        const p = `${userId}/${stored.length + 1}.jpg`;
+        stored.push(p);
+        return p;
+      },
+      remove: async (p: string) => void removed.push(p),
+    };
+    const ok = makeApp({ ai: new FakeProvider(['{"items":[{"name":"egg","category":"eggs"}]}']), photos });
+    const r1 = await request(ok.app).post('/api/v1/recognitions').set(AUTH).attach('photo', await jpeg(), 'p.jpg');
+    expect(r1.body.photoPath).toBe(stored[0]);
+    expect(removed).toEqual([]);
+
+    const bad = makeApp({ ai: new FakeProvider([new Error('503 high demand')]), photos });
+    const r2 = await request(bad.app).post('/api/v1/recognitions').set(AUTH).attach('photo', await jpeg(), 'p.jpg');
+    expect(r2.status).toBe(502);
+    expect(removed).toEqual([stored[1]]);
+  });
+
+  it('a Storage failure does not block recognition', async () => {
+    const photos = { put: async () => Promise.reject(new Error('storage down')) };
+    const { app } = makeApp({ ai: new FakeProvider(['{"items":[{"name":"egg","category":"eggs"}]}']), photos });
+    const r = await request(app).post('/api/v1/recognitions').set(AUTH).attach('photo', await jpeg(), 'p.jpg');
+    expect(r.status).toBe(200);
+    expect(r.body.photoPath).toBeNull();
+  });
+
   it('rejects missing, non-image and corrupt uploads', async () => {
     const { app } = makeApp();
     expect((await request(app).post('/api/v1/recognitions').set(AUTH)).status).toBe(400);

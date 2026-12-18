@@ -126,6 +126,12 @@ async function main() {
   /* ---------- recognition per photo ---------- */
   const labels = readLabels();
   const itemsBefore = await countItems();
+  const listPhotos = async () => {
+    const { data, error: e } = await userDb.storage.from(PHOTO_BUCKET).list(userId, { limit: 1000 });
+    if (e) throw new Error(`Storage list failed: ${e.message}`);
+    return (data ?? []).length;
+  };
+  const photosBefore = await listPhotos();
   const per: { file: string; status: number; latencyMs?: number; strictValid?: boolean; imageBytes?: number; photoPath?: string | null; items?: { name: string; category: string; confidence?: number }[]; expected?: string[]; hits?: string[] }[] = [];
   for (const f of photos) {
     const buf = readFileSync(join(dir, f));
@@ -214,6 +220,11 @@ async function main() {
   await check('cleanup', 'test-data-removed', `0 ${TAG} items, ${stored.length} photo(s) removed`, async () => {
     const left = ((await api.get('/items?status=all')).body.items ?? []).filter((i: { name: string }) => i.name.startsWith(TAG));
     return { pass: left.length === 0 && removedPhotos === stored.length, actual: `${left.length} items left, ${removedPhotos}/${stored.length} photos removed` };
+  });
+
+  await check('cleanup', 'no-orphan-photos', `photo count back to ${photosBefore} (failed recognitions delete their photo)`, async () => {
+    const n = await listPhotos();
+    return { pass: n === photosBefore, actual: `${n}` };
   });
 
   /* ---------- summary ---------- */

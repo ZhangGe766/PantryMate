@@ -11,6 +11,8 @@ import { callAi } from './aiCall.js';
 /** Where uploaded photos are stored (Supabase Storage once provided; none in dev). */
 export interface PhotoStore {
   put(userId: string, jpeg: Buffer): Promise<string | null>;
+  /** Remove a photo stored by put(); used when recognition fails so no orphan is left. */
+  remove?(path: string): Promise<void>;
 }
 export const noPhotoStore: PhotoStore = { put: async () => null };
 
@@ -45,17 +47,30 @@ export class RecognitionService {
 
   async recognize(userId: string, upload: Buffer) {
     const jpeg = await normaliseImage(upload);
-    const photoPath = await this.photos.put(userId, jpeg);
-    const { value, strictValid, latencyMs } = await callAi({
-      kind: 'recognition',
-      provider: this.provider,
-      log: this.log,
-      timeoutMs: this.timeoutMs,
-      strict: RecognitionStrictSchema,
-      lenient: RecognitionLenientSchema,
-      countOf: (v) => v.items.length,
-      invoke: (signal) => this.provider.recognize(jpeg, 'image/jpeg', RECOGNITION_PROMPT, RESPONSE_SCHEMA, signal),
-    });
+    // Upload to Storage while the model runs instead of before it: the upload is not needed for
+    // recognition, and doing it first added its time to every request (e2e:recognition, 2026-12-18).
+    const stored = this.photos.put(userId, jpeg).catch(() => null);
+    let result;
+    try {
+      result = await callAi({
+        kind: 'recognition',
+        provider: this.provider,
+        log: this.log,
+        timeoutMs: this.timeoutMs,
+        strict: RecognitionStrictSchema,
+        lenient: RecognitionLenientSchema,
+        countOf: (v) => v.items.length,
+        invoke: (signal) => this.provider.recognize(jpeg, 'image/jpeg', RECOGNITION_PROMPT, RESPONSE_SCHEMA, signal),
+      });
+    } catch (e) {
+      // A failed recognition returns no photo path to the client, so nothing could ever clean the
+      // photo up later: delete it now (2026-12-18 real run left one orphan per timeout).
+      const path = await stored;
+      if (path && this.photos.remove) await this.photos.remove(path).catch(() => undefined);
+      throw e;
+    }
+    const photoPath = await stored;
+    const { value, strictValid, latencyMs } = result;
     // de-duplicate by name, keep highest confidence
     const byName = new Map<string, (typeof value.items)[number]>();
     for (const it of value.items) {

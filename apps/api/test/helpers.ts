@@ -1,3 +1,4 @@
+import type { PhotoStore } from '../src/services/recognition.js';
 import sharp from 'sharp';
 import { createApp } from '../src/app.js';
 import type { AiProvider } from '../src/ai/provider.js';
@@ -32,7 +33,7 @@ export class FakeProvider implements AiProvider {
   }
 }
 
-export function makeApp(opts: { ai?: AiProvider; fetchFn?: FetchLike; now?: Date; aiTimeoutMs?: number; rate?: number } = {}) {
+export function makeApp(opts: { ai?: AiProvider; fetchFn?: FetchLike; now?: Date; aiTimeoutMs?: number; rate?: number; photos?: PhotoStore } = {}) {
   const repo = new MemoryRepository();
   const logs: AiLogEntry[] = [];
   const ai = opts.ai ?? new FakeProvider(['{"items":[]}']);
@@ -47,6 +48,7 @@ export function makeApp(opts: { ai?: AiProvider; fetchFn?: FetchLike; now?: Date
     now: () => opts.now ?? new Date('2026-12-18T05:00:00Z'),
     aiTimeoutMs: opts.aiTimeoutMs ?? 2000,
     aiRateLimitPerMinute: opts.rate ?? 100,
+    photos: opts.photos,
   });
   return { app, repo, logs, ai };
 }
