@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-12-18T16:39:08.279Z",
+  "model": "gemini-3.5-flash-lite",
+  "supabaseProjectHost": "ismodamhrjyszglxblui.supabase.co",
+  "account": "z***@Gmail.com",
+  "photoDir": "../../docs/test-records/raw/2026-12-18/poc4/photos",
+  "node": "v22.16.0",
+  "passed": 10,
+  "total": 13,
+  "latency": {
+    "calls": 6,
+    "meanMs": 9377,
+    "p95Ms": 15010,
+    "maxMs": 15010
+  },
+  "checks": [
+    {
+      "id": "no-token-401",
+      "group": "contract",
+      "expect": "401",
+      "actual": "401",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "no-file-400",
+      "group": "contract",
+      "expect": "400",
+      "actual": "400",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "not-an-image-415",
+      "group": "contract",
+      "expect": "415",
+      "actual": "415",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "id": "p01.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "504 0 item(s) [] undefined ms NaN KB strict=undefined photo=NOT stored {\"code\":\"AI_TIMEOUT\",\"message\":\"The AI service took too long. Please retry or enter items manually.\"}",
+      "pass": false,
+      "ms": 16707
+    },
+    {
+      "id": "p02.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [carrot/vegetables] 6352 ms 204 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 7928
+    },
+    {
+      "id": "p03.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [apple/fruits] 992 ms 109 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 1949
+    },
+    {
+      "id": "p04.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "502 0 item(s) [] undefined ms NaN KB strict=undefined photo=NOT stored {\"code\":\"AI_UNAVAILABLE\",\"message\":\"The AI service returned an unusable answer. Please retry or enter items manually.\",\"details\":{\"reason\":\"provider_error: {\\\"error\\\":{\\\"code\\\":503,\\\"message\\\":\\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\\"status\\\":\\\"UNAVAILABLE\\\"}}\"}}",
+      "pass": false,
+      "ms": 10444
+    },
+    {
+      "id": "p05.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "504 0 item(s) [] undefined ms NaN KB strict=undefined photo=NOT stored {\"code\":\"AI_TIMEOUT\",\"message\":\"The AI service took too long. Please retry or enter items manually.\"}",
+      "pass": false,
+      "ms": 16530
+    },
+    {
+      "id": "p06.jpg",
+      "group": "recognition",
+      "expect": "200, Zod-valid candidates, < 10 s, ≤ 1 MB, photo in own Storage folder, no freshness fields",
+      "actual": "200 1 item(s) [garlic/vegetables] 9281 ms 82 KB strict=true photo=stored",
+      "pass": true,
+      "ms": 10267
+    },
+    {
+      "id": "recognition-writes-no-items",
+      "group": "hitl",
+      "expect": "item count unchanged (1)",
+      "actual": "1",
+      "pass": true,
+      "ms": 979
+    },
+    {
+      "id": "photo-readable-by-owner",
+      "group": "storage",
+      "expect": "download OK, JPEG, same size as reported",
+      "actual": "208621 bytes jpeg=true",
+      "pass": true,
+      "ms": 2015
+    },
+    {
+      "id": "confirmed-candidates-saved",
+      "group": "confirm",
+      "expect": "201 for each confirmed item, expiry from storage reference, on the dashboard",
+      "actual": "carrot:200/5d→201 onDashboard=true",
+      "pass": true,
+      "ms": 2215
+    },
+    {
+      "id": "test-data-removed",
+      "group": "cleanup",
+      "expect": "0 [E2E-AI] items, 3 photo(s) removed",
+      "actual": "0 items left, 3/3 photos removed",
+      "pass": true,
+      "ms": 510
+    }
+  ],
+  "photos": [
+    {
+      "file": "p01.jpg",
+      "status": 0,
+      "photoPath": null,
+      "items": [],
+      "expected": [
+        "egg",
+        "parsley",
+        "salt",
+        "black pepper"
+      ],
+      "hits": []
+    },
+    {
+      "file": "p02.jpg",
+      "status": 200,
+      "latencyMs": 6352,
+      "strictValid": true,
+      "imageBytes": 208621,
+      "photoPath": "<user>/d06431d7-461e-4414-b7f2-fd3e4059f6c9.jpg",
+      "items": [
+        {
+          "name": "carrot",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "carrot"
+      ],
+      "hits": [
+        "carrot"
+      ]
+    },
+    {
+      "file": "p03.jpg",
+      "status": 200,
+      "latencyMs": 992,
+      "strictValid": true,
+      "imageBytes": 111577,
+      "photoPath": "<user>/9ae8bba8-c0a5-4581-a8b8-5b5619e49645.jpg",
+      "items": [
+        {
+          "name": "apple",
+          "category": "fruits",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "apple"
+      ],
+      "hits": [
+        "apple"
+      ]
+    },
+    {
+      "file": "p04.jpg",
+      "status": 0,
+      "photoPath": null,
+      "items": [],
+      "expected": [
+        "milk",
+        "almond milk",
+        "egg",
+        "english muffin",
+        "spinach",
+        "soy sauce",
+        "hot sauce",
+        "ketchup",
+        "mustard",
+        "mayonnaise",
+        "salad dressing",
+        "pickle"
+      ],
+      "hits": []
+    },
+    {
+      "file": "p05.jpg",
+      "status": 0,
+      "photoPath": null,
+      "items": [],
+      "expected": [
+        "banana"
+      ],
+      "hits": []
+    },
+    {
+      "file": "p06.jpg",
+      "status": 200,
+      "latencyMs": 9281,
+      "strictValid": true,
+      "imageBytes": 83944,
+      "photoPath": "<user>/b4706ada-7452-4d92-8fc1-f522bf107954.jpg",
+      "items": [
+        {
+          "name": "garlic",
+          "category": "vegetables",
+          "confidence": 0.99
+        }
+      ],
+      "expected": [
+        "garlic"
+      ],
+      "hits": [
+        "garlic"
+      ]
+    }
+  ],
+  "aiLogs": [
+    {
+      "ts": "2026-12-18T16:39:26.673Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15006,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T16:39:34.604Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6352,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:39:36.554Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 992,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    },
+    {
+      "ts": "2026-12-18T16:39:46.998Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9621,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T16:40:03.529Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15010,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T16:40:13.796Z",
+      "kind": "recognition",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9281,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 1
+    }
+  ]
+}
