@@ -1,0 +1,139 @@
+# PantryMate 软件设计文档（SDD）
+
+- 版本：0.1（依据 Project Proposal v0.3.0 整理）
+- 日期：2026-12-18
+- 状态：草稿。第 3 节的决策来自提案（已定）；第 4–6 节的数据模型、API、目录结构为初稿（**Proposed**），需在 PoC 后确认。
+
+## 1. 架构概览
+
+三层解耦移动架构：
+
+```
+┌──────────────────────────────────────────────┐
+│ 1. 移动展示层  React Native + Expo + TS        │
+│    Expo Router / NativeWind                    │
+│    expo-camera / expo-image-picker（拍照、条码）│
+│    expo-notifications（本地到期提醒调度）       │
+└───────────────┬──────────────────────────────┘
+                │ HTTPS + Supabase JWT
+┌───────────────▼──────────────────────────────┐
+│ 2. 后端应用层  Node.js + Express + TS (Render) │
+│    JWT 中间件 / Zod 校验 / Multer + Sharp      │
+│    Gemini 客户端 / OFF 客户端 / 限流           │
+└───────┬─────────────────┬──────────────┬─────┘
+        │                 │              │
+┌───────▼──────┐  ┌───────▼──────┐  ┌────▼────────────┐
+│ Supabase     │  │ Gemini       │  │ Open Food Facts │
+│ PG+RLS/Auth/ │  │ Multimodal   │  │ API             │
+│ Storage      │  │ API          │  │                 │
+└──────────────┘  └──────────────┘  └─────────────────┘
+        3. 数据与外部云 API 层
+```
+
+已移出 MVP 架构：远程推送服务器（FCM/APNs）、后台 cron、Web 管理后台、多维膳食计划引擎。
+
+## 2. 核心数据流
+
+- **Flow A 条码扫描与到期登记**：扫码 → 后端查缓存/Open Food Facts → 用户确认到期日（或接受基准） → 保存到 PG → 客户端调度本地通知。
+- **Flow B AI 食材识别（HITL）**：拍照压缩 → 上传后端 → 存入 Storage 并调用 Gemini Vision → Zod 校验候选列表 → 用户审核并设置存储区和到期日 → 保存并调度通知。
+- **Flow C 临期优先食谱**：选择物品或照片 → 后端读取饮食档案与临期库存 → 结构化提示词 → Gemini → Zod 校验 + 饮食规则检查 → 展示 → 可收藏。
+
+## 3. 设计决策记录（ADR）
+
+格式：ID / 决策 / 理由 / 状态。新增决策追加在表末，不改写历史决策；被替代时标记 Superseded 并指向新 ADR。
+
+| ID | 决策 | 理由 | 状态 |
+|---|---|---|---|
+| ADR-001 | 使用 React Native + Expo（TS）构建单一代码库的 Android/iOS 应用 | 单人开发；Expo 提供相机、条码、通知原生模块 | Accepted（提案 v0.3.0） |
+| ADR-002 | 采用三层解耦架构，移动端只调用自建 Express API 与 Supabase Auth | 保护 AI 密钥，集中业务逻辑与限流 | Accepted |
+| ADR-003 | Gemini 只在后端调用 | 密钥安全，统一 Zod 校验与配额控制 | Accepted |
+| ADR-004 | 使用 Supabase（PG + RLS + Auth + Storage） | 免基础设施运维；关系完整性；行级安全 | Accepted |
+| ADR-005 | 到期提醒使用 expo-notifications 本地通知，不使用 FCM/APNs | 降低运维复杂度；导师建议（v0.2.2） | Accepted |
+| ADR-006 | 移除基于外观的食品安全/到期判断；AI 仅识别名称与类别，到期日由用户确认 | 视觉无法检测内部腐败与储存温度史；科学上不可靠 | Accepted |
+| ADR-007 | 所有 AI 识别结果必须经用户确认（HITL）才入库或用于食谱 | 识别误差不可避免；保持用户责任 | Accepted |
+| ADR-008 | 所有 API 输入与 AI 输出使用 Zod 校验；失败时优雅降级 | 保证 100% 结构化有效率，避免崩溃 | Accepted |
+| ADR-009 | 过敏/饮食约束为硬约束：提示词注入 + Zod 后的规则检查双重保障 | 合规目标 100%，不能只依赖模型 | Accepted |
+| ADR-010 | 条码查询先查 PG 缓存再查 Open Food Facts | 降低外部依赖与延迟 | Accepted |
+| ADR-011 | 到期日缺失时使用可编辑的 USDA FoodKeeper 基准天数 | 降低录入摩擦，同时保留用户确认 | Accepted |
+| ADR-012 | 紧急程度阈值：Expiring Soon = 距到期 ≤ 3 天 | 提案定义 | Accepted |
+| ADR-013 | 通知 ID 存储在设备本地（按 item id 映射），由客户端负责调度/重排/取消 | 本地通知只存在于设备上 | Proposed（PoC-5 后确认） |
+| ADR-014 | 紧急程度在后端计算并返回，同时客户端可按本地日期重算显示 | 一致的排序与测试；避免时区偏差 | Proposed |
+| ADR-015 | 仓库采用单仓库（monorepo）：`apps/mobile`、`apps/api`、`supabase/` | 单人开发便于同步类型与文档 | Proposed |
+| ADR-016 | 移动端与后端共享 Zod schema（`packages/shared`） | 端到端类型安全 | Proposed |
+
+## 4. 数据模型（Proposed）
+
+| 表 | 主要字段 | 说明 |
+|---|---|---|
+| `profiles` | `id`(=auth.users.id), `display_name`, `allergies text[]`, `diet_types text[]`, `notify_lead_days int default 3`, `created_at` | RLS：仅本人 |
+| `inventory_items` | `id`, `user_id`, `name`, `category`, `quantity numeric`, `unit`, `storage_zone enum(fridge,freezer,pantry)`, `expiry_date date`, `expiry_source enum(printed,baseline,manual)`, `status enum(active,consumed,discarded)`, `barcode`, `photo_path`, `created_at`, `updated_at` | RLS：仅本人 |
+| `barcode_cache` | `barcode pk`, `name`, `brand`, `category`, `raw jsonb`, `fetched_at` | 全局只读缓存，后端写入 |
+| `shelf_life_baselines` | `id`, `category`, `storage_zone`, `days int`, `source` | 来自 USDA FoodKeeper，只读 |
+| `saved_recipes` | `id`, `user_id`, `recipe jsonb`, `created_at` | RLS：仅本人 |
+| `ai_requests`（可选） | `id`, `user_id`, `kind`, `latency_ms`, `valid bool`, `created_at` | 用于限流与评估统计 |
+
+Storage bucket：`ingredient-photos/{user_id}/{uuid}.jpg`（私有）。
+
+## 5. REST API（Proposed）
+
+所有接口前缀 `/api/v1`，除 `/health` 外均需 `Authorization: Bearer <Supabase JWT>`。
+
+| 方法 | 路径 | 功能 | 需求 |
+|---|---|---|---|
+| GET | `/health` | 健康检查 | — |
+| GET/PUT | `/profile` | 读取/更新饮食档案与通知提前天数 | F1 |
+| GET | `/items?status=&zone=` | 列表（含 urgency，按到期排序） | F2, F3 |
+| POST | `/items` | 新建物品 | F2 |
+| PATCH | `/items/:id` | 编辑、调整数量、标记 consumed/discarded | F2 |
+| DELETE | `/items/:id` | 删除 | F2 |
+| GET | `/barcodes/:code` | 缓存 → Open Food Facts 查询 | F2 |
+| GET | `/baselines?category=&zone=` | 基准保质期建议 | F3 |
+| POST | `/recognitions` | multipart 照片 → 候选食材列表 | F5 |
+| POST | `/recipes/generate` | 物品 ID 或已确认食材 → 食谱列表 | F6 |
+| GET/POST/DELETE | `/recipes/saved[/:id]` | 收藏管理 | F6 |
+
+错误格式：`{ error: { code, message, details? } }`；400 校验失败，401 认证失败，404 不存在，429 限流，502 上游 AI/OFF 失败。
+
+## 6. AI 输出 Schema（Proposed）
+
+识别：
+```ts
+RecognitionResult = { items: { name: string; category: string; confidence?: number }[] }
+```
+食谱：
+```ts
+Recipe = {
+  title: string;
+  rationale: string;          // 如 "uses your expiring tomatoes"
+  usesInventory: string[];    // 库存食材名
+  usesExpiring: string[];     // 其中的临期食材
+  missingIngredients: string[];
+  substitutions: { ingredient: string; substitute: string }[];
+  steps: string[];
+  estimatedMinutes: number;
+}
+RecipeResponse = { recipes: Recipe[] }
+```
+降级：Zod 失败时最多重试 1 次；仍失败返回 502 与可读消息，移动端提供手动输入/重试。
+
+## 7. 目录结构（Proposed）
+
+```
+/
+├── CLAUDE.md
+├── PROJECT_PLAN.md
+├── docs/
+│   ├── SRS.md
+│   ├── SDD.md
+│   └── test-records/{poc,unit,api,e2e,notifications,ai-benchmark,usability}/
+├── apps/
+│   ├── mobile/      # Expo app
+│   └── api/         # Express API
+├── packages/shared/ # Zod schemas & types
+└── supabase/        # migrations, RLS policies, seed (USDA baselines)
+```
+
+## 8. 修订记录
+| 版本 | 日期 | 修改 |
+|---|---|---|
+| 0.1 | 2026-12-18 | 依据 Proposal v0.3.0 初次整理；ADR-001–012 已定，ADR-013–016 待确认 |
