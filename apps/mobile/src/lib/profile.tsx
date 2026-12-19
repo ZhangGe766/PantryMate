@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { getLocale } from '../i18n/core';
 import { resyncAll, type PermissionState, type ResyncResult, getPermission } from '../notifications/scheduler';
 import type { ReminderSettings } from '../notifications/plan';
 import { api } from './api';
@@ -10,7 +11,8 @@ const DEFAULT: Profile = {
   displayName: '', allergies: [], diets: [], timezone: deviceTimeZone(), notifyLeadDays: 3, notifyOnExpiryDay: true, notifyHour: 9,
 };
 
-export const reminderSettings = (p: Profile): ReminderSettings => ({ leadDays: p.notifyLeadDays, onExpiryDay: p.notifyOnExpiryDay, hour: p.notifyHour });
+/** Reminder settings from the profile; the text language is the UI language in use now. */
+export const reminderSettings = (p: Profile): ReminderSettings => ({ leadDays: p.notifyLeadDays, onExpiryDay: p.notifyOnExpiryDay, hour: p.notifyHour, locale: getLocale() });
 
 interface ProfileState {
   profile: Profile;

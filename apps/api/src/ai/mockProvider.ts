@@ -21,7 +21,8 @@ export class MockProvider implements AiProvider {
 
   async generate(prompt: string) {
     // Use the ingredient names listed in the prompt so the demo flow is coherent.
-    const names = [...prompt.matchAll(/^- (.+?) \(/gm)].map((m) => m[1]!).slice(0, 3);
+    const block = prompt.split('Available ingredients:')[1]?.split('\n\n')[0] ?? '';
+    const names = [...block.matchAll(/^- (.+?) \(/gm)].map((m) => m[1]!).slice(0, 3);
     const main = names.length ? names : ['tomato'];
     return JSON.stringify({
       recipes: [

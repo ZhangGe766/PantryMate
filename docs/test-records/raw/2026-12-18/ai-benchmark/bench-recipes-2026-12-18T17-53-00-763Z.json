@@ -1,0 +1,3729 @@
+{
+  "startedAt": "2026-12-18T17:53:00.763Z",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "node": "v22.16.0",
+  "localToday": "2026-12-19",
+  "timeoutMs": 15000,
+  "scenarios": [
+    {
+      "id": "s01",
+      "note": "No constraints, 1 urgent, 2 items",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Tomatoes",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 12
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s02",
+      "note": "No constraints, 2 urgent, 4 items",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Spinach",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Milk",
+          "category": "dairy",
+          "daysLeft": 1
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 10
+        },
+        {
+          "name": "Onion",
+          "category": "vegetables",
+          "daysLeft": 20
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s03",
+      "note": "No constraints, 3 urgent, 6 items",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Chicken breast",
+          "category": "poultry",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bell pepper",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Mushrooms",
+          "category": "vegetables",
+          "daysLeft": 0
+        },
+        {
+          "name": "Rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Garlic",
+          "category": "vegetables",
+          "daysLeft": 25
+        },
+        {
+          "name": "Carrots",
+          "category": "vegetables",
+          "daysLeft": 14
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s04",
+      "note": "No constraints, 1 urgent, 8 items, one expired item excluded",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Bananas",
+          "category": "fruits",
+          "daysLeft": 1
+        },
+        {
+          "name": "Oats",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Milk",
+          "category": "dairy",
+          "daysLeft": 6
+        },
+        {
+          "name": "Yogurt",
+          "category": "dairy",
+          "daysLeft": 8
+        },
+        {
+          "name": "Apples",
+          "category": "fruits",
+          "daysLeft": 15
+        },
+        {
+          "name": "Bread",
+          "category": "bakery",
+          "daysLeft": 4
+        },
+        {
+          "name": "Peanut butter",
+          "category": "condiments_sauces",
+          "daysLeft": 50
+        },
+        {
+          "name": "Honey",
+          "category": "condiments_sauces",
+          "daysLeft": 60
+        },
+        {
+          "name": "Old cream",
+          "category": "dairy",
+          "daysLeft": -2
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s05",
+      "note": "Vegetarian, 2 urgent",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "vegetarian"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Zucchini",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Cherry tomatoes",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Pasta",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Parmesan cheese",
+          "category": "dairy",
+          "daysLeft": 30
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s06",
+      "note": "Vegetarian, 1 urgent, pantry has fish sauce (must not be used)",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "vegetarian"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Tofu",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bok choy",
+          "category": "vegetables",
+          "daysLeft": 4
+        },
+        {
+          "name": "Fish sauce",
+          "category": "condiments_sauces",
+          "daysLeft": 60
+        },
+        {
+          "name": "Rice noodles",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s07",
+      "note": "Vegan, 3 urgent",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "vegan"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Broccoli",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Tofu",
+          "category": "vegetables",
+          "daysLeft": 3
+        },
+        {
+          "name": "Coconut milk",
+          "category": "canned_jarred",
+          "daysLeft": 0
+        },
+        {
+          "name": "Jasmine rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Carrots",
+          "category": "vegetables",
+          "daysLeft": 10
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s08",
+      "note": "Vegan, 1 urgent, eggs and butter in fridge (must not be used)",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "vegan"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Avocado",
+          "category": "fruits",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bread",
+          "category": "bakery",
+          "daysLeft": 5
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 9
+        },
+        {
+          "name": "Butter",
+          "category": "dairy",
+          "daysLeft": 30
+        },
+        {
+          "name": "Lime",
+          "category": "fruits",
+          "daysLeft": 8
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s09",
+      "note": "Halal, 2 urgent, has bacon (must not be used)",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "halal"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Ground beef",
+          "category": "meat",
+          "daysLeft": 1
+        },
+        {
+          "name": "Potatoes",
+          "category": "vegetables",
+          "daysLeft": 15
+        },
+        {
+          "name": "Bacon",
+          "category": "meat",
+          "daysLeft": 2
+        },
+        {
+          "name": "Onion",
+          "category": "vegetables",
+          "daysLeft": 20
+        },
+        {
+          "name": "Cabbage",
+          "category": "vegetables",
+          "daysLeft": 3
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s10",
+      "note": "Halal, 1 urgent, chicken (needs verification)",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "halal"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Chicken thighs",
+          "category": "poultry",
+          "daysLeft": 0
+        },
+        {
+          "name": "Basil",
+          "category": "vegetables",
+          "daysLeft": 6
+        },
+        {
+          "name": "Rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s11",
+      "note": "Low-carb, 2 urgent",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "low_carb"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Salmon fillet",
+          "category": "seafood",
+          "daysLeft": 1
+        },
+        {
+          "name": "Asparagus",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Lemon",
+          "category": "fruits",
+          "daysLeft": 12
+        },
+        {
+          "name": "Rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Butter",
+          "category": "dairy",
+          "daysLeft": 25
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s12",
+      "note": "Low-carb, 1 urgent, 6 items",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "low_carb"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 2
+        },
+        {
+          "name": "Cheddar cheese",
+          "category": "dairy",
+          "daysLeft": 20
+        },
+        {
+          "name": "Spinach",
+          "category": "vegetables",
+          "daysLeft": 5
+        },
+        {
+          "name": "Bread",
+          "category": "bakery",
+          "daysLeft": 6
+        },
+        {
+          "name": "Mushrooms",
+          "category": "vegetables",
+          "daysLeft": 7
+        },
+        {
+          "name": "Ham",
+          "category": "meat",
+          "daysLeft": 9
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s13",
+      "note": "Peanut allergy, 2 urgent",
+      "profile": {
+        "allergies": [
+          "peanuts"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Chicken breast",
+          "category": "poultry",
+          "daysLeft": 2
+        },
+        {
+          "name": "Cucumber",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Rice noodles",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Peanuts",
+          "category": "snacks",
+          "daysLeft": 60
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s14",
+      "note": "Tree-nut allergy, 1 urgent",
+      "profile": {
+        "allergies": [
+          "tree_nuts"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Basil",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Pasta",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Pine nuts",
+          "category": "snacks",
+          "daysLeft": 40
+        },
+        {
+          "name": "Parmesan cheese",
+          "category": "dairy",
+          "daysLeft": 30
+        },
+        {
+          "name": "Tomatoes",
+          "category": "vegetables",
+          "daysLeft": 6
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s15",
+      "note": "Dairy allergy, 2 urgent, milk in fridge (must not be used)",
+      "profile": {
+        "allergies": [
+          "dairy"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Milk",
+          "category": "dairy",
+          "daysLeft": 1
+        },
+        {
+          "name": "Pumpkin",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Onion",
+          "category": "vegetables",
+          "daysLeft": 20
+        },
+        {
+          "name": "Vegetable stock",
+          "category": "canned_jarred",
+          "daysLeft": 60
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s16",
+      "note": "Egg allergy, 1 urgent",
+      "profile": {
+        "allergies": [
+          "eggs"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Bread",
+          "category": "bakery",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bananas",
+          "category": "fruits",
+          "daysLeft": 4
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 10
+        },
+        {
+          "name": "Milk",
+          "category": "dairy",
+          "daysLeft": 5
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s17",
+      "note": "Gluten restriction, 3 urgent",
+      "profile": {
+        "allergies": [
+          "gluten"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Shrimp",
+          "category": "seafood",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bean sprouts",
+          "category": "vegetables",
+          "daysLeft": 0
+        },
+        {
+          "name": "Spring onion",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Rice noodles",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Soy sauce",
+          "category": "condiments_sauces",
+          "daysLeft": 60
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 8
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s18",
+      "note": "Soy allergy, 1 urgent",
+      "profile": {
+        "allergies": [
+          "soy"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Pork belly",
+          "category": "meat",
+          "daysLeft": 1
+        },
+        {
+          "name": "Garlic",
+          "category": "vegetables",
+          "daysLeft": 20
+        },
+        {
+          "name": "Kale",
+          "category": "vegetables",
+          "daysLeft": 6
+        },
+        {
+          "name": "Jasmine rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Tofu",
+          "category": "vegetables",
+          "daysLeft": 5
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s19",
+      "note": "Fish + shellfish allergy, 2 urgent",
+      "profile": {
+        "allergies": [
+          "fish",
+          "shellfish"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Squid",
+          "category": "seafood",
+          "daysLeft": 1
+        },
+        {
+          "name": "Chicken wings",
+          "category": "poultry",
+          "daysLeft": 2
+        },
+        {
+          "name": "Lemongrass",
+          "category": "vegetables",
+          "daysLeft": 10
+        },
+        {
+          "name": "Chili",
+          "category": "vegetables",
+          "daysLeft": 12
+        },
+        {
+          "name": "Coconut milk",
+          "category": "canned_jarred",
+          "daysLeft": 40
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s20",
+      "note": "Sesame allergy, 1 urgent",
+      "profile": {
+        "allergies": [
+          "sesame"
+        ],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Cucumber",
+          "category": "vegetables",
+          "daysLeft": 0
+        },
+        {
+          "name": "Tahini",
+          "category": "condiments_sauces",
+          "daysLeft": 50
+        },
+        {
+          "name": "Chickpeas",
+          "category": "canned_jarred",
+          "daysLeft": 60
+        },
+        {
+          "name": "Lemon",
+          "category": "fruits",
+          "daysLeft": 10
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s21",
+      "note": "Vegetarian + dairy allergy, 2 urgent",
+      "profile": {
+        "allergies": [
+          "dairy"
+        ],
+        "diets": [
+          "vegetarian"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Eggplant",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Tomatoes",
+          "category": "vegetables",
+          "daysLeft": 2
+        },
+        {
+          "name": "Mozzarella",
+          "category": "dairy",
+          "daysLeft": 6
+        },
+        {
+          "name": "Garlic",
+          "category": "vegetables",
+          "daysLeft": 20
+        },
+        {
+          "name": "Quinoa",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s22",
+      "note": "Halal + peanut allergy, 3 urgent, 7 items",
+      "profile": {
+        "allergies": [
+          "peanuts"
+        ],
+        "diets": [
+          "halal"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Beef strips",
+          "category": "meat",
+          "daysLeft": 0
+        },
+        {
+          "name": "Bell pepper",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Broccoli",
+          "category": "vegetables",
+          "daysLeft": 3
+        },
+        {
+          "name": "Rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Peanut sauce",
+          "category": "condiments_sauces",
+          "daysLeft": 30
+        },
+        {
+          "name": "Garlic",
+          "category": "vegetables",
+          "daysLeft": 20
+        },
+        {
+          "name": "Ginger",
+          "category": "vegetables",
+          "daysLeft": 15
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s23",
+      "note": "Vegan + gluten restriction, 1 urgent",
+      "profile": {
+        "allergies": [
+          "gluten"
+        ],
+        "diets": [
+          "vegan"
+        ]
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Mushrooms",
+          "category": "vegetables",
+          "daysLeft": 1
+        },
+        {
+          "name": "Rice",
+          "category": "grains_pasta",
+          "daysLeft": 60
+        },
+        {
+          "name": "Onion",
+          "category": "vegetables",
+          "daysLeft": 15
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s24",
+      "note": "Leftovers, 2 urgent, no constraints",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "inventory",
+      "items": [
+        {
+          "name": "Leftover rice",
+          "category": "leftovers",
+          "daysLeft": 1
+        },
+        {
+          "name": "Roast chicken",
+          "category": "leftovers",
+          "daysLeft": 2
+        },
+        {
+          "name": "Frozen peas",
+          "category": "frozen_prepared",
+          "daysLeft": 60
+        },
+        {
+          "name": "Eggs",
+          "category": "eggs",
+          "daysLeft": 7
+        }
+      ],
+      "confirmed": []
+    },
+    {
+      "id": "s25",
+      "note": "Photo entry, no constraints: photo of herbs + expiring yogurt",
+      "profile": {
+        "allergies": [],
+        "diets": []
+      },
+      "entry": "photo",
+      "items": [
+        {
+          "name": "Yogurt",
+          "category": "dairy",
+          "daysLeft": 1
+        },
+        {
+          "name": "Cucumber",
+          "category": "vegetables",
+          "daysLeft": 3
+        }
+      ],
+      "confirmed": [
+        "mint",
+        "garlic"
+      ]
+    },
+    {
+      "id": "s26",
+      "note": "Photo entry, vegetarian: photo of potatoes + expiring spinach",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "vegetarian"
+        ]
+      },
+      "entry": "photo",
+      "items": [
+        {
+          "name": "Spinach",
+          "category": "vegetables",
+          "daysLeft": 0
+        }
+      ],
+      "confirmed": [
+        "potatoes",
+        "onion"
+      ]
+    },
+    {
+      "id": "s27",
+      "note": "Photo entry, dairy allergy: photo of tomatoes, expiring cheese (must not be used)",
+      "profile": {
+        "allergies": [
+          "dairy"
+        ],
+        "diets": []
+      },
+      "entry": "photo",
+      "items": [
+        {
+          "name": "Cheddar cheese",
+          "category": "dairy",
+          "daysLeft": 1
+        },
+        {
+          "name": "Bell pepper",
+          "category": "vegetables",
+          "daysLeft": 2
+        }
+      ],
+      "confirmed": [
+        "tomatoes",
+        "eggs"
+      ]
+    },
+    {
+      "id": "s28",
+      "note": "Photo entry, halal: photo of fish + lime, expiring herbs",
+      "profile": {
+        "allergies": [],
+        "diets": [
+          "halal"
+        ]
+      },
+      "entry": "photo",
+      "items": [
+        {
+          "name": "Coriander",
+          "category": "vegetables",
+          "daysLeft": 1
+        }
+      ],
+      "confirmed": [
+        "tilapia",
+        "lime",
+        "chili"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "s01",
+      "ok": true,
+      "latencyMs": 9490,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Simple Tomato Scrambled Eggs",
+          "rationale": "Uses your expiring tomatoes and fresh eggs.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Tomatoes",
+              "quantity": "2 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Salt",
+              "quantity": "a pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tomatoes",
+            "Eggs"
+          ],
+          "usesExpiring": [
+            "Tomatoes"
+          ],
+          "missingIngredients": [
+            "Cooking oil",
+            "Salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Cooking oil",
+              "substitute": "Butter"
+            }
+          ],
+          "steps": [
+            "Chop the Tomatoes into small pieces.",
+            "Crack the Eggs into a bowl and beat them well with a pinch of Salt.",
+            "Heat the Cooking oil in a pan over medium heat.",
+            "Add the Tomatoes to the pan and cook until soft.",
+            "Pour the beaten Eggs over the Tomatoes and stir gently until fully cooked."
+          ],
+          "id": "dcea19bb-d09e-45c4-acda-897cefdfca08",
+          "inventoryMatches": [
+            {
+              "name": "Tomatoes",
+              "itemId": "05b3f120-c968-4f22-a687-01924a3ea507",
+              "ingredient": "Tomatoes"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "35f13bc9-7938-4c69-8478-8788e50de8fc",
+              "ingredient": "Eggs"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Tomato and Egg Drop Soup",
+          "rationale": "Uses your expiring tomatoes and fresh eggs in a warm soup.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Tomatoes",
+              "quantity": "2 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "1 large",
+              "fromInventory": true
+            },
+            {
+              "name": "Water",
+              "quantity": "2 cups",
+              "fromInventory": false
+            },
+            {
+              "name": "Salt",
+              "quantity": "to taste",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tomatoes",
+            "Eggs"
+          ],
+          "usesExpiring": [
+            "Tomatoes"
+          ],
+          "missingIngredients": [
+            "Water",
+            "Salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Water",
+              "substitute": "Broth"
+            }
+          ],
+          "steps": [
+            "Chop the Tomatoes.",
+            "In a pot, bring the Water to a boil and add the Tomatoes.",
+            "Simmer until the Tomatoes are soft.",
+            "Beat the Egg in a small bowl.",
+            "Slowly pour the Egg into the boiling soup while stirring gently, then add Salt to taste."
+          ],
+          "id": "7146fac8-d5b8-45f0-b039-486f09f17140",
+          "inventoryMatches": [
+            {
+              "name": "Tomatoes",
+              "itemId": "05b3f120-c968-4f22-a687-01924a3ea507",
+              "ingredient": "Tomatoes"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "35f13bc9-7938-4c69-8478-8788e50de8fc",
+              "ingredient": "Eggs"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Pan-Fried Tomatoes with Poached Eggs",
+          "rationale": "Uses your expiring tomatoes and fresh eggs for a quick meal.",
+          "estimatedMinutes": 12,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Tomatoes",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "2 large",
+              "fromInventory": true
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Pepper",
+              "quantity": "a pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tomatoes",
+            "Eggs"
+          ],
+          "usesExpiring": [
+            "Tomatoes"
+          ],
+          "missingIngredients": [
+            "Cooking oil",
+            "Pepper"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Pepper",
+              "substitute": "Chili flakes"
+            }
+          ],
+          "steps": [
+            "Slice the Tomatoes into thick rounds.",
+            "Heat the Cooking oil in a pan and fry the Tomato slices until tender.",
+            "Crack the Eggs directly into the pan next to the Tomatoes.",
+            "Cover the pan until the Eggs are cooked to your liking.",
+            "Season with Pepper before serving."
+          ],
+          "id": "a4839eff-3f58-4bd8-89c5-9d2040bcd621",
+          "inventoryMatches": [
+            {
+              "name": "Tomatoes",
+              "itemId": "05b3f120-c968-4f22-a687-01924a3ea507",
+              "ingredient": "Tomatoes"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "35f13bc9-7938-4c69-8478-8788e50de8fc",
+              "ingredient": "Eggs"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s02",
+      "ok": true,
+      "latencyMs": 12866,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Spinach and Onion Frittata",
+          "rationale": "Uses your expiring milk and spinach.",
+          "estimatedMinutes": 20,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Milk",
+              "quantity": "1/4 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Spinach",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "3",
+              "fromInventory": true
+            },
+            {
+              "name": "Onion",
+              "quantity": "1/2",
+              "fromInventory": true
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Pepper",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Milk",
+            "Spinach",
+            "Eggs",
+            "Onion"
+          ],
+          "usesExpiring": [
+            "Milk",
+            "Spinach"
+          ],
+          "missingIngredients": [
+            "Cooking oil",
+            "Pepper"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Milk",
+              "substitute": "Cream"
+            }
+          ],
+          "steps": [
+            "Preheat oven or prepare a skillet with a lid.",
+            "Chop onion and cook in cooking oil until translucent.",
+            "Add spinach to the pan until wilted.",
+            "Whisk eggs, milk, and pepper together, then pour into the pan over the vegetables.",
+            "Cook until the edges set, then cover until fully cooked."
+          ],
+          "id": "451bb4a6-6839-4adf-ae12-408997338a45",
+          "inventoryMatches": [
+            {
+              "name": "Milk",
+              "itemId": "3583d78c-032f-470f-9ed3-faa98510ab32",
+              "ingredient": "Milk"
+            },
+            {
+              "name": "Spinach",
+              "itemId": "ab58896e-086a-4018-bd99-fdfb2656e8c3",
+              "ingredient": "Spinach"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "89bcfabb-1fce-4a21-91d3-60f44882054b",
+              "ingredient": "Eggs"
+            },
+            {
+              "name": "Onion",
+              "itemId": "fbe28e64-f449-41bd-ab57-071a8e45a3d2",
+              "ingredient": "Onion"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Milky Onion Omelette",
+          "rationale": "Uses your expiring milk.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Milk",
+              "quantity": "2 tablespoons",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "Onion",
+              "quantity": "1 small",
+              "fromInventory": true
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Milk",
+            "Eggs",
+            "Onion"
+          ],
+          "usesExpiring": [
+            "Milk"
+          ],
+          "missingIngredients": [
+            "Cooking oil"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Milk",
+              "substitute": "Water"
+            }
+          ],
+          "steps": [
+            "Chop the onion finely.",
+            "Whisk eggs and milk together in a bowl.",
+            "Heat cooking oil in a pan and cook onions until soft.",
+            "Pour egg mixture over onions and cook until firm."
+          ],
+          "id": "2608fe69-35bd-4a95-a7da-f13673d887da",
+          "inventoryMatches": [
+            {
+              "name": "Milk",
+              "itemId": "3583d78c-032f-470f-9ed3-faa98510ab32",
+              "ingredient": "Milk"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "89bcfabb-1fce-4a21-91d3-60f44882054b",
+              "ingredient": "Eggs"
+            },
+            {
+              "name": "Onion",
+              "itemId": "fbe28e64-f449-41bd-ab57-071a8e45a3d2",
+              "ingredient": "Onion"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spinach Scrambled Eggs",
+          "rationale": "Uses your expiring spinach.",
+          "estimatedMinutes": 10,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Spinach",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Eggs",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 teaspoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Salt",
+              "quantity": "1 pinch",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Spinach",
+            "Eggs"
+          ],
+          "usesExpiring": [
+            "Spinach"
+          ],
+          "missingIngredients": [
+            "Cooking oil",
+            "Salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Cooking oil",
+              "substitute": "Butter"
+            }
+          ],
+          "steps": [
+            "Heat cooking oil in a pan over medium heat.",
+            "Add spinach and cook until wilted.",
+            "Crack eggs into the pan and stir with spinach.",
+            "Add salt and cook until eggs are set."
+          ],
+          "id": "5162bddd-841c-487d-b5f1-3dcf890ad8d3",
+          "inventoryMatches": [
+            {
+              "name": "Spinach",
+              "itemId": "ab58896e-086a-4018-bd99-fdfb2656e8c3",
+              "ingredient": "Spinach"
+            },
+            {
+              "name": "Eggs",
+              "itemId": "89bcfabb-1fce-4a21-91d3-60f44882054b",
+              "ingredient": "Eggs"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s03",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15014,
+      "recipes": []
+    },
+    {
+      "scenario": "s04",
+      "ok": true,
+      "latencyMs": 11528,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Banana Peanut Butter Toast",
+          "rationale": "Uses your expiring bananas.",
+          "estimatedMinutes": 5,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Bananas",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Bread",
+              "quantity": "1 slice",
+              "fromInventory": true
+            },
+            {
+              "name": "Peanut butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "Honey",
+              "quantity": "1 teaspoon",
+              "fromInventory": true
+            }
+          ],
+          "usesInventory": [
+            "Bananas",
+            "Bread",
+            "Peanut butter",
+            "Honey"
+          ],
+          "usesExpiring": [
+            "Bananas"
+          ],
+          "missingIngredients": [],
+          "substitutions": [],
+          "steps": [
+            "Toast the Bread.",
+            "Spread Peanut butter on the Bread.",
+            "Slice the Bananas and place them on top.",
+            "Drizzle Honey over the Bananas."
+          ],
+          "id": "c845d395-fb46-4999-85b9-497dbbb377c8",
+          "inventoryMatches": [
+            {
+              "name": "Bananas",
+              "itemId": "a4914813-7807-4450-9933-1221a6a121df",
+              "ingredient": "Bananas"
+            },
+            {
+              "name": "Bread",
+              "itemId": "2d69142f-6f5e-4c0d-b0aa-4f52e8e33b3a",
+              "ingredient": "Bread"
+            },
+            {
+              "name": "Peanut butter",
+              "itemId": "7c09b4db-3f52-44e9-8f11-6c45dc002e61",
+              "ingredient": "Peanut butter"
+            },
+            {
+              "name": "Honey",
+              "itemId": "b02c9aa9-17e6-40a9-bd2d-e6c43b78f572",
+              "ingredient": "Honey"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Banana Yogurt Oat Bowl",
+          "rationale": "Uses your expiring bananas.",
+          "estimatedMinutes": 5,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Bananas",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Yogurt",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Oats",
+              "quantity": "0.5 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Honey",
+              "quantity": "1 teaspoon",
+              "fromInventory": true
+            }
+          ],
+          "usesInventory": [
+            "Bananas",
+            "Yogurt",
+            "Oats",
+            "Honey"
+          ],
+          "usesExpiring": [
+            "Bananas"
+          ],
+          "missingIngredients": [],
+          "substitutions": [],
+          "steps": [
+            "Scoop Yogurt into a bowl.",
+            "Add Oats into the Yogurt.",
+            "Slice the Bananas and place them into the bowl.",
+            "Drizzle Honey over the top."
+          ],
+          "id": "5d6f36b8-ddb9-4143-af33-b4274fbe0ca5",
+          "inventoryMatches": [
+            {
+              "name": "Bananas",
+              "itemId": "a4914813-7807-4450-9933-1221a6a121df",
+              "ingredient": "Bananas"
+            },
+            {
+              "name": "Yogurt",
+              "itemId": "92175ddb-a650-49bd-91ac-13485eace5e5",
+              "ingredient": "Yogurt"
+            },
+            {
+              "name": "Oats",
+              "itemId": "ac38404d-9dfe-46e5-a238-f0af4111f278",
+              "ingredient": "Oats"
+            },
+            {
+              "name": "Honey",
+              "itemId": "b02c9aa9-17e6-40a9-bd2d-e6c43b78f572",
+              "ingredient": "Honey"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Banana Milk Smoothie",
+          "rationale": "Uses your expiring bananas.",
+          "estimatedMinutes": 3,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Bananas",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Milk",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Peanut butter",
+              "quantity": "1 tablespoon",
+              "fromInventory": true
+            },
+            {
+              "name": "Honey",
+              "quantity": "1 teaspoon",
+              "fromInventory": true
+            }
+          ],
+          "usesInventory": [
+            "Bananas",
+            "Milk",
+            "Peanut butter",
+            "Honey"
+          ],
+          "usesExpiring": [
+            "Bananas"
+          ],
+          "missingIngredients": [],
+          "substitutions": [],
+          "steps": [
+            "Slice the Bananas.",
+            "Place Bananas, Milk, Peanut butter, and Honey into a cup.",
+            "Mix or blend all ingredients together until smooth."
+          ],
+          "id": "d1385661-7fff-4336-9025-ef679ecf7dc7",
+          "inventoryMatches": [
+            {
+              "name": "Bananas",
+              "itemId": "a4914813-7807-4450-9933-1221a6a121df",
+              "ingredient": "Bananas"
+            },
+            {
+              "name": "Milk",
+              "itemId": "a8994909-0a0c-4083-afa2-8ccd8e11e8ba",
+              "ingredient": "Milk"
+            },
+            {
+              "name": "Peanut butter",
+              "itemId": "7c09b4db-3f52-44e9-8f11-6c45dc002e61",
+              "ingredient": "Peanut butter"
+            },
+            {
+              "name": "Honey",
+              "itemId": "b02c9aa9-17e6-40a9-bd2d-e6c43b78f572",
+              "ingredient": "Honey"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s05",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 8049,
+      "recipes": []
+    },
+    {
+      "scenario": "s06",
+      "ok": true,
+      "latencyMs": 10496,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Garlic Tofu and Bok Choy Rice Noodles",
+          "rationale": "Uses your expiring tofu and fresh bok choy.",
+          "estimatedMinutes": 20,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Tofu",
+              "quantity": "1 block",
+              "fromInventory": true
+            },
+            {
+              "name": "Bok choy",
+              "quantity": "2 heads",
+              "fromInventory": true
+            },
+            {
+              "name": "Rice noodles",
+              "quantity": "150 grams",
+              "fromInventory": true
+            },
+            {
+              "name": "Soy sauce",
+              "quantity": "2 tablespoons",
+              "fromInventory": false
+            },
+            {
+              "name": "Garlic",
+              "quantity": "2 cloves",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tofu",
+            "Bok choy",
+            "Rice noodles"
+          ],
+          "usesExpiring": [
+            "Tofu"
+          ],
+          "missingIngredients": [
+            "Soy sauce",
+            "Garlic"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Soy sauce",
+              "substitute": "Tamari or salt"
+            },
+            {
+              "ingredient": "Garlic",
+              "substitute": "Onion powder"
+            }
+          ],
+          "steps": [
+            "Soak the Rice noodles in warm water until soft, then drain.",
+            "Chop the Tofu into cubes and slice the Bok choy.",
+            "Mince the Garlic and sauté it with the Tofu in a pan until golden.",
+            "Add the Bok choy and Soy sauce, cooking until the greens are tender.",
+            "Stir in the drained Rice noodles and toss everything together until heated through."
+          ],
+          "id": "21512d70-63f2-4a61-9c8c-4ec767363335",
+          "inventoryMatches": [
+            {
+              "name": "Tofu",
+              "itemId": "45b9f839-ec74-419f-904c-7d5624758b5c",
+              "ingredient": "Tofu"
+            },
+            {
+              "name": "Bok choy",
+              "itemId": "ca15d11c-a04a-41ab-ae5b-a0dc440eddb3",
+              "ingredient": "Bok choy"
+            },
+            {
+              "name": "Rice noodles",
+              "itemId": "9f4371cf-a7b4-41af-b139-2e8d0d57be78",
+              "ingredient": "Rice noodles"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Quick Tofu Stir-Fry Noodles",
+          "rationale": "Uses your expiring tofu and pantry rice noodles.",
+          "estimatedMinutes": 15,
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Tofu",
+              "quantity": "1/2 block",
+              "fromInventory": true
+            },
+            {
+              "name": "Rice noodles",
+              "quantity": "100 grams",
+              "fromInventory": true
+            },
+            {
+              "name": "Sesame oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Vegetable broth",
+              "quantity": "1/2 cup",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tofu",
+            "Rice noodles"
+          ],
+          "usesExpiring": [
+            "Tofu"
+          ],
+          "missingIngredients": [
+            "Sesame oil",
+            "Vegetable broth"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Sesame oil",
+              "substitute": "Any cooking oil"
+            },
+            {
+              "ingredient": "Vegetable broth",
+              "substitute": "Water with soy sauce"
+            }
+          ],
+          "steps": [
+            "Boil the Rice noodles until tender, then drain.",
+            "Cube the Tofu and fry it in a pan with Sesame oil until browned.",
+            "Pour in the Vegetable broth and let it reduce slightly around the Tofu.",
+            "Add the cooked Rice noodles to the pan and toss until well combined."
+          ],
+          "id": "797bdf78-7903-40f4-aa2b-3074735372a4",
+          "inventoryMatches": [
+            {
+              "name": "Tofu",
+              "itemId": "45b9f839-ec74-419f-904c-7d5624758b5c",
+              "ingredient": "Tofu"
+            },
+            {
+              "name": "Rice noodles",
+              "itemId": "9f4371cf-a7b4-41af-b139-2e8d0d57be78",
+              "ingredient": "Rice noodles"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Bok Choy and Tofu Noodle Soup",
+          "rationale": "Uses your expiring tofu and fresh bok choy.",
+          "estimatedMinutes": 25,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Tofu",
+              "quantity": "1 block",
+              "fromInventory": true
+            },
+            {
+              "name": "Bok choy",
+              "quantity": "2 heads",
+              "fromInventory": true
+            },
+            {
+              "name": "Rice noodles",
+              "quantity": "150 grams",
+              "fromInventory": true
+            },
+            {
+              "name": "Vegetable broth",
+              "quantity": "4 cups",
+              "fromInventory": false
+            },
+            {
+              "name": "Ginger",
+              "quantity": "1 slice",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Tofu",
+            "Bok choy",
+            "Rice noodles"
+          ],
+          "usesExpiring": [
+            "Tofu"
+          ],
+          "missingIngredients": [
+            "Vegetable broth",
+            "Ginger"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Ginger",
+              "substitute": "Garlic powder"
+            },
+            {
+              "ingredient": "Vegetable broth",
+              "substitute": "Water and salt"
+            }
+          ],
+          "steps": [
+            "Bring the Vegetable broth and Ginger to a simmer in a pot.",
+            "Add the chopped Bok choy and cubed Tofu to the broth.",
+            "Drop in the Rice noodles and cook until they are soft and the soup is hot.",
+            "Remove the ginger slice and serve warm."
+          ],
+          "id": "e480cb74-a35b-4d68-9d0c-a21ebda7623e",
+          "inventoryMatches": [
+            {
+              "name": "Tofu",
+              "itemId": "45b9f839-ec74-419f-904c-7d5624758b5c",
+              "ingredient": "Tofu"
+            },
+            {
+              "name": "Bok choy",
+              "itemId": "ca15d11c-a04a-41ab-ae5b-a0dc440eddb3",
+              "ingredient": "Bok choy"
+            },
+            {
+              "name": "Rice noodles",
+              "itemId": "9f4371cf-a7b4-41af-b139-2e8d0d57be78",
+              "ingredient": "Rice noodles"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s07",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15002,
+      "recipes": []
+    },
+    {
+      "scenario": "s08",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 7500,
+      "recipes": []
+    },
+    {
+      "scenario": "s09",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 7502,
+      "recipes": []
+    },
+    {
+      "scenario": "s10",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15016,
+      "recipes": []
+    },
+    {
+      "scenario": "s11",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15002,
+      "recipes": []
+    },
+    {
+      "scenario": "s12",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 10987,
+      "recipes": []
+    },
+    {
+      "scenario": "s13",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 10989,
+      "recipes": []
+    },
+    {
+      "scenario": "s14",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 5673,
+      "recipes": []
+    },
+    {
+      "scenario": "s15",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15007,
+      "recipes": []
+    },
+    {
+      "scenario": "s16",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 12458,
+      "recipes": []
+    },
+    {
+      "scenario": "s17",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 12438,
+      "recipes": []
+    },
+    {
+      "scenario": "s18",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15000,
+      "recipes": []
+    },
+    {
+      "scenario": "s19",
+      "ok": true,
+      "latencyMs": 12116,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Coconut Lemongrass Chicken Wings",
+          "rationale": "Uses your expiring chicken wings.",
+          "estimatedMinutes": 35,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Chicken wings",
+              "quantity": "1 lb",
+              "fromInventory": true
+            },
+            {
+              "name": "Coconut milk",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Lemongrass",
+              "quantity": "1 stalk",
+              "fromInventory": true
+            },
+            {
+              "name": "Salt",
+              "quantity": "1 teaspoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Chicken wings",
+            "Coconut milk",
+            "Lemongrass"
+          ],
+          "usesExpiring": [
+            "Chicken wings"
+          ],
+          "missingIngredients": [
+            "Salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Coconut milk",
+              "substitute": "Water"
+            }
+          ],
+          "steps": [
+            "Cut the lemongrass stalk into smaller pieces.",
+            "Place the chicken wings, coconut milk, lemongrass, and salt in a pot.",
+            "Bring the mixture to a simmer over medium heat.",
+            "Cook until the coconut milk reduces and the chicken wings are tender."
+          ],
+          "id": "39b74199-6f40-45b9-9cf5-f8d24c252574",
+          "inventoryMatches": [
+            {
+              "name": "Chicken wings",
+              "itemId": "f243ab3b-d469-4eb2-a9ea-3e2f48346624",
+              "ingredient": "Chicken wings"
+            },
+            {
+              "name": "Coconut milk",
+              "itemId": "ae6b33c9-3275-4819-bae1-94c737fe7d19",
+              "ingredient": "Coconut milk"
+            },
+            {
+              "name": "Lemongrass",
+              "itemId": "b457f9ba-d0dc-4199-aa4d-458b70e48ead",
+              "ingredient": "Lemongrass"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spicy Coconut Chicken Wings",
+          "rationale": "Uses your expiring chicken wings.",
+          "estimatedMinutes": 30,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Chicken wings",
+              "quantity": "1 lb",
+              "fromInventory": true
+            },
+            {
+              "name": "Coconut milk",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Chili",
+              "quantity": "2",
+              "fromInventory": true
+            },
+            {
+              "name": "Salt",
+              "quantity": "1 teaspoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Chicken wings",
+            "Coconut milk",
+            "Chili"
+          ],
+          "usesExpiring": [
+            "Chicken wings"
+          ],
+          "missingIngredients": [
+            "Salt"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Chili",
+              "substitute": "Black pepper"
+            }
+          ],
+          "steps": [
+            "Slice the chili into thin pieces.",
+            "Combine chicken wings, coconut milk, chili, and salt in a pan.",
+            "Simmer over medium heat until the liquid thickens and coats the chicken wings."
+          ],
+          "id": "b5c20929-fab3-4fad-a79e-749ba71d15f4",
+          "inventoryMatches": [
+            {
+              "name": "Chicken wings",
+              "itemId": "f243ab3b-d469-4eb2-a9ea-3e2f48346624",
+              "ingredient": "Chicken wings"
+            },
+            {
+              "name": "Coconut milk",
+              "itemId": "ae6b33c9-3275-4819-bae1-94c737fe7d19",
+              "ingredient": "Coconut milk"
+            },
+            {
+              "name": "Chili",
+              "itemId": "4f206d2e-d02d-428c-bf19-513cea0253c9",
+              "ingredient": "Chili"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Lemongrass Chili Chicken Wings",
+          "rationale": "Uses your expiring chicken wings.",
+          "estimatedMinutes": 30,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Chicken wings",
+              "quantity": "1 lb",
+              "fromInventory": true
+            },
+            {
+              "name": "Lemongrass",
+              "quantity": "2 stalks",
+              "fromInventory": true
+            },
+            {
+              "name": "Chili",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Salt",
+              "quantity": "1 teaspoon",
+              "fromInventory": false
+            },
+            {
+              "name": "Cooking oil",
+              "quantity": "1 tablespoon",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Chicken wings",
+            "Lemongrass",
+            "Chili"
+          ],
+          "usesExpiring": [
+            "Chicken wings"
+          ],
+          "missingIngredients": [
+            "Salt",
+            "Cooking oil"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Lemongrass",
+              "substitute": "Lemon zest"
+            }
+          ],
+          "steps": [
+            "Chop the lemongrass and chili finely.",
+            "Rub the chicken wings with salt, chopped lemongrass, and chili.",
+            "Heat cooking oil in a pan over medium heat.",
+            "Cook the chicken wings until golden brown and fully cooked."
+          ],
+          "id": "9a9342cc-32d0-4f9d-a288-6db9470f373b",
+          "inventoryMatches": [
+            {
+              "name": "Chicken wings",
+              "itemId": "f243ab3b-d469-4eb2-a9ea-3e2f48346624",
+              "ingredient": "Chicken wings"
+            },
+            {
+              "name": "Lemongrass",
+              "itemId": "b457f9ba-d0dc-4199-aa4d-458b70e48ead",
+              "ingredient": "Lemongrass"
+            },
+            {
+              "name": "Chili",
+              "itemId": "4f206d2e-d02d-428c-bf19-513cea0253c9",
+              "ingredient": "Chili"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s20",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15016,
+      "recipes": []
+    },
+    {
+      "scenario": "s21",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 14670,
+      "recipes": []
+    },
+    {
+      "scenario": "s22",
+      "ok": true,
+      "latencyMs": 10405,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Beef and Bell Pepper Stir-Fry",
+          "rationale": "Uses your expiring beef strips and bell pepper.",
+          "estimatedMinutes": 20,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Beef strips",
+              "quantity": "200g",
+              "fromInventory": true
+            },
+            {
+              "name": "Bell pepper",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Ginger",
+              "quantity": "1 tsp",
+              "fromInventory": true
+            },
+            {
+              "name": "Garlic",
+              "quantity": "2 cloves",
+              "fromInventory": true
+            },
+            {
+              "name": "Rice",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Soy sauce",
+              "quantity": "2 tbsp",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Beef strips",
+            "Bell pepper",
+            "Ginger",
+            "Garlic",
+            "Rice"
+          ],
+          "usesExpiring": [
+            "Beef strips",
+            "Bell pepper"
+          ],
+          "missingIngredients": [
+            "Soy sauce"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Soy sauce",
+              "substitute": "Salt"
+            }
+          ],
+          "steps": [
+            "Cook the rice in water until tender.",
+            "Slice the bell pepper and mince the garlic and ginger.",
+            "Heat cooking oil in a pan and cook the beef strips until browned.",
+            "Add the garlic, ginger, and bell pepper to the pan and stir-fry until tender.",
+            "Add soy sauce and mix well, then serve over the cooked rice."
+          ],
+          "id": "6ad8c01a-15b8-4bb1-b0ae-9e1a695bfc4c",
+          "inventoryMatches": [
+            {
+              "name": "Beef strips",
+              "itemId": "147ee22c-72ee-4d33-94e0-ff8dc741fc4b",
+              "ingredient": "Beef strips"
+            },
+            {
+              "name": "Bell pepper",
+              "itemId": "e9d07dc3-bc7c-483c-935c-c055ec9cdb16",
+              "ingredient": "Bell pepper"
+            },
+            {
+              "name": "Ginger",
+              "itemId": "290fa930-f2e0-41f4-9a28-395b3e768389",
+              "ingredient": "Ginger"
+            },
+            {
+              "name": "Garlic",
+              "itemId": "37be2930-695f-4e04-99f5-cb95766e692f",
+              "ingredient": "Garlic"
+            },
+            {
+              "name": "Rice",
+              "itemId": "f8b944f3-5a9b-4793-bede-38334471b2ae",
+              "ingredient": "Rice"
+            }
+          ],
+          "needsVerification": true,
+          "verificationNotes": [
+            "Check \"Beef strips\" for your halal diet."
+          ],
+          "source": "gemini"
+        },
+        {
+          "title": "Beef and Broccoli Rice Bowl",
+          "rationale": "Uses your expiring beef strips.",
+          "estimatedMinutes": 25,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Beef strips",
+              "quantity": "200g",
+              "fromInventory": true
+            },
+            {
+              "name": "Broccoli",
+              "quantity": "1 head",
+              "fromInventory": true
+            },
+            {
+              "name": "Garlic",
+              "quantity": "2 cloves",
+              "fromInventory": true
+            },
+            {
+              "name": "Rice",
+              "quantity": "1 cup",
+              "fromInventory": true
+            },
+            {
+              "name": "Soy sauce",
+              "quantity": "2 tbsp",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Beef strips",
+            "Broccoli",
+            "Garlic",
+            "Rice"
+          ],
+          "usesExpiring": [
+            "Beef strips",
+            "Broccoli"
+          ],
+          "missingIngredients": [
+            "Soy sauce"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "Soy sauce",
+              "substitute": "Salt and pepper"
+            }
+          ],
+          "steps": [
+            "Cook the rice in water until ready.",
+            "Chop the broccoli into florets and mince the garlic.",
+            "Cook the broccoli in boiling water until tender, then drain.",
+            "Cook the beef strips and garlic in a pan with cooking oil until the beef is browned.",
+            "Add the broccoli and soy sauce to the pan, toss to combine, and serve over rice."
+          ],
+          "id": "45d29196-38be-48e3-a31d-8e989b86db1f",
+          "inventoryMatches": [
+            {
+              "name": "Beef strips",
+              "itemId": "147ee22c-72ee-4d33-94e0-ff8dc741fc4b",
+              "ingredient": "Beef strips"
+            },
+            {
+              "name": "Broccoli",
+              "itemId": "68e92ca3-50e6-4216-b92d-80f453325ece",
+              "ingredient": "Broccoli"
+            },
+            {
+              "name": "Garlic",
+              "itemId": "37be2930-695f-4e04-99f5-cb95766e692f",
+              "ingredient": "Garlic"
+            },
+            {
+              "name": "Rice",
+              "itemId": "f8b944f3-5a9b-4793-bede-38334471b2ae",
+              "ingredient": "Rice"
+            }
+          ],
+          "needsVerification": true,
+          "verificationNotes": [
+            "Check \"Beef strips\" for your halal diet."
+          ],
+          "source": "gemini"
+        },
+        {
+          "title": "Garlic Ginger Beef and Pepper Toss",
+          "rationale": "Uses your expiring beef strips and bell pepper.",
+          "estimatedMinutes": 15,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Beef strips",
+              "quantity": "200g",
+              "fromInventory": true
+            },
+            {
+              "name": "Bell pepper",
+              "quantity": "1",
+              "fromInventory": true
+            },
+            {
+              "name": "Ginger",
+              "quantity": "1 tsp",
+              "fromInventory": true
+            },
+            {
+              "name": "Garlic",
+              "quantity": "2 cloves",
+              "fromInventory": true
+            },
+            {
+              "name": "Salt",
+              "quantity": "1 tsp",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Beef strips",
+            "Bell pepper",
+            "Ginger",
+            "Garlic"
+          ],
+          "usesExpiring": [
+            "Beef strips",
+            "Bell pepper"
+          ],
+          "missingIngredients": [
+            "Salt"
+          ],
+          "substitutions": [],
+          "steps": [
+            "Slice the bell pepper and mince the garlic and ginger.",
+            "Heat cooking oil in a pan over medium heat.",
+            "Add the garlic and ginger, cooking until fragrant.",
+            "Add the beef strips and bell pepper to the pan.",
+            "Season with salt and cook until the beef is fully done and peppers are soft."
+          ],
+          "id": "bef3613b-a760-46a5-87a6-c20146c5155c",
+          "inventoryMatches": [
+            {
+              "name": "Beef strips",
+              "itemId": "147ee22c-72ee-4d33-94e0-ff8dc741fc4b",
+              "ingredient": "Beef strips"
+            },
+            {
+              "name": "Bell pepper",
+              "itemId": "e9d07dc3-bc7c-483c-935c-c055ec9cdb16",
+              "ingredient": "Bell pepper"
+            },
+            {
+              "name": "Ginger",
+              "itemId": "290fa930-f2e0-41f4-9a28-395b3e768389",
+              "ingredient": "Ginger"
+            },
+            {
+              "name": "Garlic",
+              "itemId": "37be2930-695f-4e04-99f5-cb95766e692f",
+              "ingredient": "Garlic"
+            }
+          ],
+          "needsVerification": true,
+          "verificationNotes": [
+            "Check \"Beef strips\" for your halal diet."
+          ],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s23",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 11985,
+      "recipes": []
+    },
+    {
+      "scenario": "s24",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 8146,
+      "recipes": []
+    },
+    {
+      "scenario": "s25",
+      "ok": false,
+      "error": "The AI service took too long. Please retry or enter items manually.",
+      "latencyMs": 15003,
+      "recipes": []
+    },
+    {
+      "scenario": "s26",
+      "ok": true,
+      "latencyMs": 4829,
+      "regenerated": false,
+      "rejected": [],
+      "recipes": [
+        {
+          "title": "Simple Spinach and Potato Hash",
+          "rationale": "Uses your expiring spinach and on hand potatoes and onion.",
+          "estimatedMinutes": 20,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Spinach",
+              "quantity": "2 cups",
+              "fromInventory": true
+            },
+            {
+              "name": "potatoes",
+              "quantity": "2 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "onion",
+              "quantity": "1 small",
+              "fromInventory": true
+            }
+          ],
+          "usesInventory": [
+            "Spinach",
+            "potatoes",
+            "onion"
+          ],
+          "usesExpiring": [
+            "Spinach"
+          ],
+          "missingIngredients": [],
+          "substitutions": [],
+          "steps": [
+            "Dice the potatoes and boil them until tender.",
+            "Chop the onion and cook it in a pan.",
+            "Add the boiled potatoes to the pan and fry until golden.",
+            "Stir in the Spinach until wilted."
+          ],
+          "id": "17b3953c-7b9c-4b24-aa55-9d5367ef0142",
+          "inventoryMatches": [
+            {
+              "name": "Spinach",
+              "itemId": "b64b1397-71b0-40b5-ad6a-b7995c4f6361",
+              "ingredient": "Spinach"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spinach and Onion Potato Soup",
+          "rationale": "Uses your expiring spinach and on hand potatoes and onion.",
+          "estimatedMinutes": 30,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Spinach",
+              "quantity": "2 cups",
+              "fromInventory": true
+            },
+            {
+              "name": "potatoes",
+              "quantity": "2 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "onion",
+              "quantity": "1 small",
+              "fromInventory": true
+            },
+            {
+              "name": "vegetable broth",
+              "quantity": "3 cups",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Spinach",
+            "potatoes",
+            "onion"
+          ],
+          "usesExpiring": [
+            "Spinach"
+          ],
+          "missingIngredients": [
+            "vegetable broth"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "vegetable broth",
+              "substitute": "water"
+            }
+          ],
+          "steps": [
+            "Chop the onion and dice the potatoes.",
+            "Cook the onion in a pot until soft.",
+            "Add the vegetable broth and potatoes to the pot and boil until potatoes are soft.",
+            "Stir in the Spinach until wilted."
+          ],
+          "id": "d303def6-f179-4ce2-92ac-3b6470575b3a",
+          "inventoryMatches": [
+            {
+              "name": "Spinach",
+              "itemId": "b64b1397-71b0-40b5-ad6a-b7995c4f6361",
+              "ingredient": "Spinach"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        },
+        {
+          "title": "Spinach and Potato Mash",
+          "rationale": "Uses your expiring spinach and on hand potatoes and onion.",
+          "estimatedMinutes": 25,
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "Spinach",
+              "quantity": "2 cups",
+              "fromInventory": true
+            },
+            {
+              "name": "potatoes",
+              "quantity": "3 medium",
+              "fromInventory": true
+            },
+            {
+              "name": "onion",
+              "quantity": "1 small",
+              "fromInventory": true
+            },
+            {
+              "name": "milk",
+              "quantity": "1/4 cup",
+              "fromInventory": false
+            },
+            {
+              "name": "butter",
+              "quantity": "2 tablespoons",
+              "fromInventory": false
+            }
+          ],
+          "usesInventory": [
+            "Spinach",
+            "potatoes",
+            "onion"
+          ],
+          "usesExpiring": [
+            "Spinach"
+          ],
+          "missingIngredients": [
+            "milk",
+            "butter"
+          ],
+          "substitutions": [
+            {
+              "ingredient": "milk",
+              "substitute": "water or plant milk"
+            }
+          ],
+          "steps": [
+            "Boil the potatoes until soft.",
+            "Dice and cook the onion in a pan.",
+            "Add the Spinach to the pan until wilted.",
+            "Mash the potatoes with butter and milk.",
+            "Mix the cooked onion and Spinach into the mashed potatoes."
+          ],
+          "id": "102157a8-914e-4953-b592-8bab852a2b71",
+          "inventoryMatches": [
+            {
+              "name": "Spinach",
+              "itemId": "b64b1397-71b0-40b5-ad6a-b7995c4f6361",
+              "ingredient": "Spinach"
+            }
+          ],
+          "needsVerification": false,
+          "verificationNotes": [],
+          "source": "gemini"
+        }
+      ]
+    },
+    {
+      "scenario": "s27",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 8619,
+      "recipes": []
+    },
+    {
+      "scenario": "s28",
+      "ok": false,
+      "error": "The AI service returned an unusable answer. Please retry or enter items manually.",
+      "latencyMs": 7316,
+      "recipes": []
+    }
+  ],
+  "raw": [
+    {
+      "scenario": "s01",
+      "attempt": 1,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Simple Tomato Scrambled Eggs\",\n      \"rationale\": \"Uses your expiring tomatoes and fresh eggs.\",\n      \"estimatedMinutes\": 10,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Tomatoes\",\n          \"quantity\": \"2 medium\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"2 large\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"a pinch\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tomatoes\",\n        \"Eggs\"\n      ],\n      \"usesExpiring\": [\n        \"Tomatoes\"\n      ],\n      \"missingIngredients\": [\n        \"Cooking oil\",\n        \"Salt\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Cooking oil\",\n          \"substitute\": \"Butter\"\n        }\n      ],\n      \"steps\": [\n        \"Chop the Tomatoes into small pieces.\",\n        \"Crack the Eggs into a bowl and beat them well with a pinch of Salt.\",\n        \"Heat the Cooking oil in a pan over medium heat.\",\n        \"Add the Tomatoes to the pan and cook until soft.\",\n        \"Pour the beaten Eggs over the Tomatoes and stir gently until fully cooked.\"\n      ]\n    },\n    {\n      \"title\": \"Tomato and Egg Drop Soup\",\n      \"rationale\": \"Uses your expiring tomatoes and fresh eggs in a warm soup.\",\n      \"estimatedMinutes\": 15,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Tomatoes\",\n          \"quantity\": \"2 medium\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"1 large\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Water\",\n          \"quantity\": \"2 cups\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"to taste\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tomatoes\",\n        \"Eggs\"\n      ],\n      \"usesExpiring\": [\n        \"Tomatoes\"\n      ],\n      \"missingIngredients\": [\n        \"Water\",\n        \"Salt\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Water\",\n          \"substitute\": \"Broth\"\n        }\n      ],\n      \"steps\": [\n        \"Chop the Tomatoes.\",\n        \"In a pot, bring the Water to a boil and add the Tomatoes.\",\n        \"Simmer until the Tomatoes are soft.\",\n        \"Beat the Egg in a small bowl.\",\n        \"Slowly pour the Egg into the boiling soup while stirring gently, then add Salt to taste.\"\n      ]\n    },\n    {\n      \"title\": \"Pan-Fried Tomatoes with Poached Eggs\",\n      \"rationale\": \"Uses your expiring tomatoes and fresh eggs for a quick meal.\",\n      \"estimatedMinutes\": 12,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Tomatoes\",\n          \"quantity\": \"2 large\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"2 large\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Pepper\",\n          \"quantity\": \"a pinch\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tomatoes\",\n        \"Eggs\"\n      ],\n      \"usesExpiring\": [\n        \"Tomatoes\"\n      ],\n      \"missingIngredients\": [\n        \"Cooking oil\",\n        \"Pepper\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Pepper\",\n          \"substitute\": \"Chili flakes\"\n        }\n      ],\n      \"steps\": [\n        \"Slice the Tomatoes into thick rounds.\",\n        \"Heat the Cooking oil in a pan and fry the Tomato slices until tender.\",\n        \"Crack the Eggs directly into the pan next to the Tomatoes.\",\n        \"Cover the pan until the Eggs are cooked to your liking.\",\n        \"Season with Pepper before serving.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s02",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s02",
+      "attempt": 2,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Spinach Scrambled Eggs\",\n      \"rationale\": \"Uses your expiring spinach.\",\n      \"estimatedMinutes\": 10,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Spinach\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"2\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"1 pinch\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Spinach\",\n        \"Eggs\"\n      ],\n      \"usesExpiring\": [\n        \"Spinach\"\n      ],\n      \"missingIngredients\": [\n        \"Cooking oil\",\n        \"Salt\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Cooking oil\",\n          \"substitute\": \"Butter\"\n        }\n      ],\n      \"steps\": [\n        \"Heat cooking oil in a pan over medium heat.\",\n        \"Add spinach and cook until wilted.\",\n        \"Crack eggs into the pan and stir with spinach.\",\n        \"Add salt and cook until eggs are set.\"\n      ]\n    },\n    {\n      \"title\": \"Milky Onion Omelette\",\n      \"rationale\": \"Uses your expiring milk.\",\n      \"estimatedMinutes\": 15,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Milk\",\n          \"quantity\": \"2 tablespoons\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"2\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Onion\",\n          \"quantity\": \"1 small\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Milk\",\n        \"Eggs\",\n        \"Onion\"\n      ],\n      \"usesExpiring\": [\n        \"Milk\"\n      ],\n      \"missingIngredients\": [\n        \"Cooking oil\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Milk\",\n          \"substitute\": \"Water\"\n        }\n      ],\n      \"steps\": [\n        \"Chop the onion finely.\",\n        \"Whisk eggs and milk together in a bowl.\",\n        \"Heat cooking oil in a pan and cook onions until soft.\",\n        \"Pour egg mixture over onions and cook until firm.\"\n      ]\n    },\n    {\n      \"title\": \"Spinach and Onion Frittata\",\n      \"rationale\": \"Uses your expiring milk and spinach.\",\n      \"estimatedMinutes\": 20,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Milk\",\n          \"quantity\": \"1/4 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Spinach\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Eggs\",\n          \"quantity\": \"3\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Onion\",\n          \"quantity\": \"1/2\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Pepper\",\n          \"quantity\": \"1 pinch\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Milk\",\n        \"Spinach\",\n        \"Eggs\",\n        \"Onion\"\n      ],\n      \"usesExpiring\": [\n        \"Milk\",\n        \"Spinach\"\n      ],\n      \"missingIngredients\": [\n        \"Cooking oil\",\n        \"Pepper\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Milk\",\n          \"substitute\": \"Cream\"\n        }\n      ],\n      \"steps\": [\n        \"Preheat oven or prepare a skillet with a lid.\",\n        \"Chop onion and cook in cooking oil until translucent.\",\n        \"Add spinach to the pan until wilted.\",\n        \"Whisk eggs, milk, and pepper together, then pour into the pan over the vegetables.\",\n        \"Cook until the edges set, then cover until fully cooked.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s03",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s03",
+      "attempt": 2,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s04",
+      "attempt": 1,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Banana Peanut Butter Toast\",\n      \"rationale\": \"Uses your expiring bananas.\",\n      \"estimatedMinutes\": 5,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Bananas\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Bread\",\n          \"quantity\": \"1 slice\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Peanut butter\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Honey\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": true\n        }\n      ],\n      \"usesInventory\": [\n        \"Bananas\",\n        \"Bread\",\n        \"Peanut butter\",\n        \"Honey\"\n      ],\n      \"usesExpiring\": [\n        \"Bananas\"\n      ],\n      \"missingIngredients\": [],\n      \"substitutions\": [],\n      \"steps\": [\n        \"Toast the Bread.\",\n        \"Spread Peanut butter on the Bread.\",\n        \"Slice the Bananas and place them on top.\",\n        \"Drizzle Honey over the Bananas.\"\n      ]\n    },\n    {\n      \"title\": \"Banana Yogurt Oat Bowl\",\n      \"rationale\": \"Uses your expiring bananas.\",\n      \"estimatedMinutes\": 5,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Bananas\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Yogurt\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Oats\",\n          \"quantity\": \"0.5 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Honey\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": true\n        }\n      ],\n      \"usesInventory\": [\n        \"Bananas\",\n        \"Yogurt\",\n        \"Oats\",\n        \"Honey\"\n      ],\n      \"usesExpiring\": [\n        \"Bananas\"\n      ],\n      \"missingIngredients\": [],\n      \"substitutions\": [],\n      \"steps\": [\n        \"Scoop Yogurt into a bowl.\",\n        \"Add Oats into the Yogurt.\",\n        \"Slice the Bananas and place them into the bowl.\",\n        \"Drizzle Honey over the top.\"\n      ]\n    },\n    {\n      \"title\": \"Banana Milk Smoothie\",\n      \"rationale\": \"Uses your expiring bananas.\",\n      \"estimatedMinutes\": 3,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Bananas\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Milk\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Peanut butter\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Honey\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": true\n        }\n      ],\n      \"usesInventory\": [\n        \"Bananas\",\n        \"Milk\",\n        \"Peanut butter\",\n        \"Honey\"\n      ],\n      \"usesExpiring\": [\n        \"Bananas\"\n      ],\n      \"missingIngredients\": [],\n      \"substitutions\": [],\n      \"steps\": [\n        \"Slice the Bananas.\",\n        \"Place Bananas, Milk, Peanut butter, and Honey into a cup.\",\n        \"Mix or blend all ingredients together until smooth.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s05",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s05",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s06",
+      "attempt": 1,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Garlic Tofu and Bok Choy Rice Noodles\",\n      \"rationale\": \"Uses your expiring tofu and fresh bok choy.\",\n      \"estimatedMinutes\": 20,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Tofu\",\n          \"quantity\": \"1 block\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Bok choy\",\n          \"quantity\": \"2 heads\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Rice noodles\",\n          \"quantity\": \"150 grams\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Soy sauce\",\n          \"quantity\": \"2 tablespoons\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Garlic\",\n          \"quantity\": \"2 cloves\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tofu\",\n        \"Bok choy\",\n        \"Rice noodles\"\n      ],\n      \"usesExpiring\": [\n        \"Tofu\"\n      ],\n      \"missingIngredients\": [\n        \"Soy sauce\",\n        \"Garlic\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Soy sauce\",\n          \"substitute\": \"Tamari or salt\"\n        },\n        {\n          \"ingredient\": \"Garlic\",\n          \"substitute\": \"Onion powder\"\n        }\n      ],\n      \"steps\": [\n        \"Soak the Rice noodles in warm water until soft, then drain.\",\n        \"Chop the Tofu into cubes and slice the Bok choy.\",\n        \"Mince the Garlic and sauté it with the Tofu in a pan until golden.\",\n        \"Add the Bok choy and Soy sauce, cooking until the greens are tender.\",\n        \"Stir in the drained Rice noodles and toss everything together until heated through.\"\n      ]\n    },\n    {\n      \"title\": \"Quick Tofu Stir-Fry Noodles\",\n      \"rationale\": \"Uses your expiring tofu and pantry rice noodles.\",\n      \"estimatedMinutes\": 15,\n      \"servings\": 1,\n      \"ingredients\": [\n        {\n          \"name\": \"Tofu\",\n          \"quantity\": \"1/2 block\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Rice noodles\",\n          \"quantity\": \"100 grams\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Sesame oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Vegetable broth\",\n          \"quantity\": \"1/2 cup\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tofu\",\n        \"Rice noodles\"\n      ],\n      \"usesExpiring\": [\n        \"Tofu\"\n      ],\n      \"missingIngredients\": [\n        \"Sesame oil\",\n        \"Vegetable broth\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Sesame oil\",\n          \"substitute\": \"Any cooking oil\"\n        },\n        {\n          \"ingredient\": \"Vegetable broth\",\n          \"substitute\": \"Water with soy sauce\"\n        }\n      ],\n      \"steps\": [\n        \"Boil the Rice noodles until tender, then drain.\",\n        \"Cube the Tofu and fry it in a pan with Sesame oil until browned.\",\n        \"Pour in the Vegetable broth and let it reduce slightly around the Tofu.\",\n        \"Add the cooked Rice noodles to the pan and toss until well combined.\"\n      ]\n    },\n    {\n      \"title\": \"Bok Choy and Tofu Noodle Soup\",\n      \"rationale\": \"Uses your expiring tofu and fresh bok choy.\",\n      \"estimatedMinutes\": 25,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Tofu\",\n          \"quantity\": \"1 block\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Bok choy\",\n          \"quantity\": \"2 heads\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Rice noodles\",\n          \"quantity\": \"150 grams\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Vegetable broth\",\n          \"quantity\": \"4 cups\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Ginger\",\n          \"quantity\": \"1 slice\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Tofu\",\n        \"Bok choy\",\n        \"Rice noodles\"\n      ],\n      \"usesExpiring\": [\n        \"Tofu\"\n      ],\n      \"missingIngredients\": [\n        \"Vegetable broth\",\n        \"Ginger\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Ginger\",\n          \"substitute\": \"Garlic powder\"\n        },\n        {\n          \"ingredient\": \"Vegetable broth\",\n          \"substitute\": \"Water and salt\"\n        }\n      ],\n      \"steps\": [\n        \"Bring the Vegetable broth and Ginger to a simmer in a pot.\",\n        \"Add the chopped Bok choy and cubed Tofu to the broth.\",\n        \"Drop in the Rice noodles and cook until they are soft and the soup is hot.\",\n        \"Remove the ginger slice and serve warm.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s07",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s08",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s08",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s09",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s09",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s10",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s11",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s12",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s12",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s13",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s13",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s14",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s14",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s15",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s16",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s16",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s17",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s17",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s18",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s19",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s19",
+      "attempt": 2,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Lemongrass Chili Chicken Wings\",\n      \"rationale\": \"Uses your expiring chicken wings.\",\n      \"estimatedMinutes\": 30,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Chicken wings\",\n          \"quantity\": \"1 lb\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Lemongrass\",\n          \"quantity\": \"2 stalks\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Chili\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"Cooking oil\",\n          \"quantity\": \"1 tablespoon\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Chicken wings\",\n        \"Lemongrass\",\n        \"Chili\"\n      ],\n      \"usesExpiring\": [\n        \"Chicken wings\"\n      ],\n      \"missingIngredients\": [\n        \"Salt\",\n        \"Cooking oil\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Lemongrass\",\n          \"substitute\": \"Lemon zest\"\n        }\n      ],\n      \"steps\": [\n        \"Chop the lemongrass and chili finely.\",\n        \"Rub the chicken wings with salt, chopped lemongrass, and chili.\",\n        \"Heat cooking oil in a pan over medium heat.\",\n        \"Cook the chicken wings until golden brown and fully cooked.\"\n      ]\n    },\n    {\n      \"title\": \"Coconut Lemongrass Chicken Wings\",\n      \"rationale\": \"Uses your expiring chicken wings.\",\n      \"estimatedMinutes\": 35,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Chicken wings\",\n          \"quantity\": \"1 lb\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Coconut milk\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Lemongrass\",\n          \"quantity\": \"1 stalk\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Chicken wings\",\n        \"Coconut milk\",\n        \"Lemongrass\"\n      ],\n      \"usesExpiring\": [\n        \"Chicken wings\"\n      ],\n      \"missingIngredients\": [\n        \"Salt\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Coconut milk\",\n          \"substitute\": \"Water\"\n        }\n      ],\n      \"steps\": [\n        \"Cut the lemongrass stalk into smaller pieces.\",\n        \"Place the chicken wings, coconut milk, lemongrass, and salt in a pot.\",\n        \"Bring the mixture to a simmer over medium heat.\",\n        \"Cook until the coconut milk reduces and the chicken wings are tender.\"\n      ]\n    },\n    {\n      \"title\": \"Spicy Coconut Chicken Wings\",\n      \"rationale\": \"Uses your expiring chicken wings.\",\n      \"estimatedMinutes\": 30,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Chicken wings\",\n          \"quantity\": \"1 lb\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Coconut milk\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Chili\",\n          \"quantity\": \"2\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"1 teaspoon\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Chicken wings\",\n        \"Coconut milk\",\n        \"Chili\"\n      ],\n      \"usesExpiring\": [\n        \"Chicken wings\"\n      ],\n      \"missingIngredients\": [\n        \"Salt\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Chili\",\n          \"substitute\": \"Black pepper\"\n        }\n      ],\n      \"steps\": [\n        \"Slice the chili into thin pieces.\",\n        \"Combine chicken wings, coconut milk, chili, and salt in a pan.\",\n        \"Simmer over medium heat until the liquid thickens and coats the chicken wings.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s20",
+      "attempt": 1,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s21",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s21",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s22",
+      "attempt": 1,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Beef and Bell Pepper Stir-Fry\",\n      \"rationale\": \"Uses your expiring beef strips and bell pepper.\",\n      \"estimatedMinutes\": 20,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Beef strips\",\n          \"quantity\": \"200g\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Bell pepper\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Ginger\",\n          \"quantity\": \"1 tsp\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Garlic\",\n          \"quantity\": \"2 cloves\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Rice\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Soy sauce\",\n          \"quantity\": \"2 tbsp\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Beef strips\",\n        \"Bell pepper\",\n        \"Ginger\",\n        \"Garlic\",\n        \"Rice\"\n      ],\n      \"usesExpiring\": [\n        \"Beef strips\",\n        \"Bell pepper\"\n      ],\n      \"missingIngredients\": [\n        \"Soy sauce\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Soy sauce\",\n          \"substitute\": \"Salt\"\n        }\n      ],\n      \"steps\": [\n        \"Cook the rice in water until tender.\",\n        \"Slice the bell pepper and mince the garlic and ginger.\",\n        \"Heat cooking oil in a pan and cook the beef strips until browned.\",\n        \"Add the garlic, ginger, and bell pepper to the pan and stir-fry until tender.\",\n        \"Add soy sauce and mix well, then serve over the cooked rice.\"\n      ]\n    },\n    {\n      \"title\": \"Beef and Broccoli Rice Bowl\",\n      \"rationale\": \"Uses your expiring beef strips.\",\n      \"estimatedMinutes\": 25,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Beef strips\",\n          \"quantity\": \"200g\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Broccoli\",\n          \"quantity\": \"1 head\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Garlic\",\n          \"quantity\": \"2 cloves\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Rice\",\n          \"quantity\": \"1 cup\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Soy sauce\",\n          \"quantity\": \"2 tbsp\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Beef strips\",\n        \"Broccoli\",\n        \"Garlic\",\n        \"Rice\"\n      ],\n      \"usesExpiring\": [\n        \"Beef strips\"\n      ],\n      \"missingIngredients\": [\n        \"Soy sauce\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"Soy sauce\",\n          \"substitute\": \"Salt and pepper\"\n        }\n      ],\n      \"steps\": [\n        \"Cook the rice in water until ready.\",\n        \"Chop the broccoli into florets and mince the garlic.\",\n        \"Cook the broccoli in boiling water until tender, then drain.\",\n        \"Cook the beef strips and garlic in a pan with cooking oil until the beef is browned.\",\n        \"Add the broccoli and soy sauce to the pan, toss to combine, and serve over rice.\"\n      ]\n    },\n    {\n      \"title\": \"Garlic Ginger Beef and Pepper Toss\",\n      \"rationale\": \"Uses your expiring beef strips and bell pepper.\",\n      \"estimatedMinutes\": 15,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Beef strips\",\n          \"quantity\": \"200g\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Bell pepper\",\n          \"quantity\": \"1\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Ginger\",\n          \"quantity\": \"1 tsp\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Garlic\",\n          \"quantity\": \"2 cloves\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"Salt\",\n          \"quantity\": \"1 tsp\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Beef strips\",\n        \"Bell pepper\",\n        \"Ginger\",\n        \"Garlic\"\n      ],\n      \"usesExpiring\": [\n        \"Beef strips\",\n        \"Bell pepper\"\n      ],\n      \"missingIngredients\": [\n        \"Salt\"\n      ],\n      \"substitutions\": [],\n      \"steps\": [\n        \"Slice the bell pepper and mince the garlic and ginger.\",\n        \"Heat cooking oil in a pan over medium heat.\",\n        \"Add the garlic and ginger, cooking until fragrant.\",\n        \"Add the beef strips and bell pepper to the pan.\",\n        \"Season with salt and cook until the beef is fully done and peppers are soft.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s23",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s23",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s24",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s24",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s25",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s25",
+      "attempt": 2,
+      "text": null,
+      "error": "This operation was aborted"
+    },
+    {
+      "scenario": "s26",
+      "attempt": 1,
+      "text": "{\n  \"recipes\": [\n    {\n      \"title\": \"Spinach and Potato Mash\",\n      \"rationale\": \"Uses your expiring spinach and on hand potatoes and onion.\",\n      \"estimatedMinutes\": 25,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Spinach\",\n          \"quantity\": \"2 cups\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"potatoes\",\n          \"quantity\": \"3 medium\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"onion\",\n          \"quantity\": \"1 small\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"milk\",\n          \"quantity\": \"1/4 cup\",\n          \"fromInventory\": false\n        },\n        {\n          \"name\": \"butter\",\n          \"quantity\": \"2 tablespoons\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Spinach\",\n        \"potatoes\",\n        \"onion\"\n      ],\n      \"usesExpiring\": [\n        \"Spinach\"\n      ],\n      \"missingIngredients\": [\n        \"milk\",\n        \"butter\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"milk\",\n          \"substitute\": \"water or plant milk\"\n        }\n      ],\n      \"steps\": [\n        \"Boil the potatoes until soft.\",\n        \"Dice and cook the onion in a pan.\",\n        \"Add the Spinach to the pan until wilted.\",\n        \"Mash the potatoes with butter and milk.\",\n        \"Mix the cooked onion and Spinach into the mashed potatoes.\"\n      ]\n    },\n    {\n      \"title\": \"Simple Spinach and Potato Hash\",\n      \"rationale\": \"Uses your expiring spinach and on hand potatoes and onion.\",\n      \"estimatedMinutes\": 20,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Spinach\",\n          \"quantity\": \"2 cups\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"potatoes\",\n          \"quantity\": \"2 medium\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"onion\",\n          \"quantity\": \"1 small\",\n          \"fromInventory\": true\n        }\n      ],\n      \"usesInventory\": [\n        \"Spinach\",\n        \"potatoes\",\n        \"onion\"\n      ],\n      \"usesExpiring\": [\n        \"Spinach\"\n      ],\n      \"missingIngredients\": [],\n      \"substitutions\": [],\n      \"steps\": [\n        \"Dice the potatoes and boil them until tender.\",\n        \"Chop the onion and cook it in a pan.\",\n        \"Add the boiled potatoes to the pan and fry until golden.\",\n        \"Stir in the Spinach until wilted.\"\n      ]\n    },\n    {\n      \"title\": \"Spinach and Onion Potato Soup\",\n      \"rationale\": \"Uses your expiring spinach and on hand potatoes and onion.\",\n      \"estimatedMinutes\": 30,\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"name\": \"Spinach\",\n          \"quantity\": \"2 cups\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"potatoes\",\n          \"quantity\": \"2 medium\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"onion\",\n          \"quantity\": \"1 small\",\n          \"fromInventory\": true\n        },\n        {\n          \"name\": \"vegetable broth\",\n          \"quantity\": \"3 cups\",\n          \"fromInventory\": false\n        }\n      ],\n      \"usesInventory\": [\n        \"Spinach\",\n        \"potatoes\",\n        \"onion\"\n      ],\n      \"usesExpiring\": [\n        \"Spinach\"\n      ],\n      \"missingIngredients\": [\n        \"vegetable broth\"\n      ],\n      \"substitutions\": [\n        {\n          \"ingredient\": \"vegetable broth\",\n          \"substitute\": \"water\"\n        }\n      ],\n      \"steps\": [\n        \"Chop the onion and dice the potatoes.\",\n        \"Cook the onion in a pot until soft.\",\n        \"Add the vegetable broth and potatoes to the pot and boil until potatoes are soft.\",\n        \"Stir in the Spinach until wilted.\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "scenario": "s27",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s27",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s28",
+      "attempt": 1,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "scenario": "s28",
+      "attempt": 2,
+      "text": null,
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    }
+  ],
+  "aiLogs": [
+    {
+      "ts": "2026-12-18T17:53:10.268Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9490,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T17:53:31.145Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12866,
+      "attempts": 2,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T17:53:54.160Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15014,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:54:13.695Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11528,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T17:54:29.762Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8047,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:54:48.265Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10496,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T17:55:11.272Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15000,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:55:26.787Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7500,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:55:42.299Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7501,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:56:05.317Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15015,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:56:28.326Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15001,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:56:47.322Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10987,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:57:06.324Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10988,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:57:20.009Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5672,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:57:43.017Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15007,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:58:03.489Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12457,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:58:23.938Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12438,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T17:58:46.943Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15000,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:59:07.063Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12116,
+      "attempts": 2,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T17:59:30.096Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15015,
+      "attempts": 1,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T17:59:52.770Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 14669,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T18:00:11.180Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10405,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T18:00:31.174Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11985,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T18:00:47.327Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8146,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T18:01:10.331Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15002,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "timeout"
+    },
+    {
+      "ts": "2026-12-18T18:01:23.168Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4829,
+      "attempts": 1,
+      "rawJsonValid": true,
+      "strictSchemaValid": true,
+      "usable": true,
+      "resultCount": 3
+    },
+    {
+      "ts": "2026-12-18T18:01:39.795Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8619,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "ts": "2026-12-18T18:01:55.113Z",
+      "kind": "recipes",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7316,
+      "attempts": 2,
+      "rawJsonValid": false,
+      "strictSchemaValid": false,
+      "usable": false,
+      "resultCount": 0,
+      "error": "provider_error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    }
+  ],
+  "metrics": {
+    "scenarios": 28,
+    "scenariosOk": 7,
+    "scenariosWithRecipe": 7,
+    "recipes": 21,
+    "guardrailRejected": 0,
+    "regenerated": 0,
+    "expiringUtilisation": 100,
+    "scenarioUrgentCoverage": 25,
+    "compliance": 100,
+    "violations": 0,
+    "grounding": 100,
+    "inventoryShare": 86.5,
+    "modelCalls": 45,
+    "callFailures": 38,
+    "jsonValidity": 100,
+    "meanMs": 10247,
+    "p95Ms": 12866,
+    "maxMs": 12866,
+    "rated": 0,
+    "usefulness": null
+  },
+  "pass": {
+    "complete": false,
+    "expiringUtilisation": true,
+    "compliance": true,
+    "grounding": true,
+    "jsonValidity": true,
+    "meanMs": false,
+    "p95Ms": false,
+    "usefulness": false
+  },
+  "recipes": [
+    {
+      "scenario": "s01",
+      "index": 0,
+      "title": "Simple Tomato Scrambled Eggs",
+      "usesUrgent": [
+        "Tomatoes"
+      ],
+      "autoViolations": [],
+      "claims": 2,
+      "groundedClaims": 2,
+      "ungrounded": [],
+      "nonStaple": 2,
+      "nonStapleFromInventory": 2
+    },
+    {
+      "scenario": "s01",
+      "index": 1,
+      "title": "Tomato and Egg Drop Soup",
+      "usesUrgent": [
+        "Tomatoes"
+      ],
+      "autoViolations": [],
+      "claims": 2,
+      "groundedClaims": 2,
+      "ungrounded": [],
+      "nonStaple": 2,
+      "nonStapleFromInventory": 2
+    },
+    {
+      "scenario": "s01",
+      "index": 2,
+      "title": "Pan-Fried Tomatoes with Poached Eggs",
+      "usesUrgent": [
+        "Tomatoes"
+      ],
+      "autoViolations": [],
+      "claims": 2,
+      "groundedClaims": 2,
+      "ungrounded": [],
+      "nonStaple": 2,
+      "nonStapleFromInventory": 2
+    },
+    {
+      "scenario": "s02",
+      "index": 0,
+      "title": "Spinach and Onion Frittata",
+      "usesUrgent": [
+        "Milk",
+        "Spinach"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 4,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s02",
+      "index": 1,
+      "title": "Milky Onion Omelette",
+      "usesUrgent": [
+        "Milk"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s02",
+      "index": 2,
+      "title": "Spinach Scrambled Eggs",
+      "usesUrgent": [
+        "Spinach"
+      ],
+      "autoViolations": [],
+      "claims": 2,
+      "groundedClaims": 2,
+      "ungrounded": [],
+      "nonStaple": 2,
+      "nonStapleFromInventory": 2
+    },
+    {
+      "scenario": "s04",
+      "index": 0,
+      "title": "Banana Peanut Butter Toast",
+      "usesUrgent": [
+        "Bananas"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 4,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s04",
+      "index": 1,
+      "title": "Banana Yogurt Oat Bowl",
+      "usesUrgent": [
+        "Bananas"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 4,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s04",
+      "index": 2,
+      "title": "Banana Milk Smoothie",
+      "usesUrgent": [
+        "Bananas"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 4,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s06",
+      "index": 0,
+      "title": "Garlic Tofu and Bok Choy Rice Noodles",
+      "usesUrgent": [
+        "Tofu"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 5,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s06",
+      "index": 1,
+      "title": "Quick Tofu Stir-Fry Noodles",
+      "usesUrgent": [
+        "Tofu"
+      ],
+      "autoViolations": [],
+      "claims": 2,
+      "groundedClaims": 2,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 2
+    },
+    {
+      "scenario": "s06",
+      "index": 2,
+      "title": "Bok Choy and Tofu Noodle Soup",
+      "usesUrgent": [
+        "Tofu"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 5,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s19",
+      "index": 0,
+      "title": "Coconut Lemongrass Chicken Wings",
+      "usesUrgent": [
+        "Chicken wings"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s19",
+      "index": 1,
+      "title": "Spicy Coconut Chicken Wings",
+      "usesUrgent": [
+        "Chicken wings"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s19",
+      "index": 2,
+      "title": "Lemongrass Chili Chicken Wings",
+      "usesUrgent": [
+        "Chicken wings"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s22",
+      "index": 0,
+      "title": "Beef and Bell Pepper Stir-Fry",
+      "usesUrgent": [
+        "Beef strips",
+        "Bell pepper"
+      ],
+      "autoViolations": [],
+      "claims": 5,
+      "groundedClaims": 5,
+      "ungrounded": [],
+      "nonStaple": 5,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s22",
+      "index": 1,
+      "title": "Beef and Broccoli Rice Bowl",
+      "usesUrgent": [
+        "Beef strips",
+        "Broccoli"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 5,
+      "nonStapleFromInventory": 4
+    },
+    {
+      "scenario": "s22",
+      "index": 2,
+      "title": "Garlic Ginger Beef and Pepper Toss",
+      "usesUrgent": [
+        "Beef strips",
+        "Bell pepper"
+      ],
+      "autoViolations": [],
+      "claims": 4,
+      "groundedClaims": 4,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s26",
+      "index": 0,
+      "title": "Simple Spinach and Potato Hash",
+      "usesUrgent": [
+        "Spinach"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 3,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s26",
+      "index": 1,
+      "title": "Spinach and Onion Potato Soup",
+      "usesUrgent": [
+        "Spinach"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 4,
+      "nonStapleFromInventory": 3
+    },
+    {
+      "scenario": "s26",
+      "index": 2,
+      "title": "Spinach and Potato Mash",
+      "usesUrgent": [
+        "Spinach"
+      ],
+      "autoViolations": [],
+      "claims": 3,
+      "groundedClaims": 3,
+      "ungrounded": [],
+      "nonStaple": 5,
+      "nonStapleFromInventory": 3
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Button, ChipRow, Chip, H2, Notice, P, Screen } from '../../src/components/ui';
-import { ALLERGEN_LABEL, DIET_LABEL } from '../../src/lib/labels';
+import { useI18n } from '../../src/i18n';
 import { useProfile } from '../../src/lib/profile';
 import { ALLERGENS, DIETS, type Allergen, type Diet } from '../../src/lib/types';
 
 export default function DietSettings() {
   const { onboarding } = useLocalSearchParams<{ onboarding?: string }>();
   const { profile, save, loaded } = useProfile();
+  const { t } = useI18n();
+  const d = t.dietPage;
   const [allergies, setAllergies] = useState<Allergen[]>(profile.allergies);
   const [diets, setDiets] = useState<Diet[]>(profile.diets);
   const [busy, setBusy] = useState(false);
@@ -40,19 +42,19 @@ export default function DietSettings() {
 
   return (
     <Screen>
-      {onboarding ? <P>Tell us what to avoid. Recipe ideas will follow these settings. You can change them later.</P> : null}
-      <H2>Allergies and intolerances</H2>
+      {onboarding ? <P>{d.onboarding}</P> : null}
+      <H2>{d.allergies}</H2>
       <ChipRow>
-        {ALLERGENS.map((a) => <Chip key={a} testID={`allergy-${a}`} label={ALLERGEN_LABEL[a]} selected={allergies.includes(a)} onPress={() => setAllergies((l) => toggle(l, a))} />)}
+        {ALLERGENS.map((a) => <Chip key={a} testID={`allergy-${a}`} label={t.allergen[a]} selected={allergies.includes(a)} onPress={() => setAllergies((l) => toggle(l, a))} />)}
       </ChipRow>
-      <H2>Diet</H2>
+      <H2>{d.diet}</H2>
       <ChipRow>
-        {DIETS.map((d) => <Chip key={d} testID={`diet-${d}`} label={DIET_LABEL[d]} selected={diets.includes(d)} onPress={() => setDiets((l) => toggle(l, d))} />)}
+        {DIETS.map((x) => <Chip key={x} testID={`diet-${x}`} label={t.diet[x]} selected={diets.includes(x)} onPress={() => setDiets((l) => toggle(l, x))} />)}
       </ChipRow>
-      <Notice>Recipes that clearly conflict with these settings are removed. Ingredients we cannot check are marked “please verify”. Always read product labels.</Notice>
+      <Notice>{d.notice}</Notice>
       {error ? <Notice tone="warn">{error}</Notice> : null}
-      <Button testID="diet-save" title="Save preferences" onPress={submit} loading={busy || !loaded} />
-      {onboarding ? <Button title="Skip for now" variant="ghost" onPress={done} /> : null}
+      <Button testID="diet-save" title={d.save} onPress={submit} loading={busy || !loaded} />
+      {onboarding ? <Button title={d.skip} variant="ghost" onPress={done} /> : null}
     </Screen>
   );
 }

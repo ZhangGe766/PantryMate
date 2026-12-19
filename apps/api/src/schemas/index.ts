@@ -144,6 +144,8 @@ export const RecipeRequestSchema = z
     /** Entry 2: ingredients confirmed by the user after photo recognition. */
     confirmedIngredients: z.array(ConfirmedIngredientSchema).max(20).default([]),
     count: z.number().int().min(1).max(5).default(3),
+    /** Photo entry (Flow C): also use the user's Expiring Soon inventory items. */
+    includeExpiringInventory: z.boolean().default(false),
   })
   .strict()
   .refine((v) => v.itemIds.length + v.confirmedIngredients.length > 0, 'Select at least one ingredient');
@@ -152,7 +154,8 @@ export type RecipeRequest = z.infer<typeof RecipeRequestSchema>;
 /** A recipe as returned to the app (AI output + server-side checks). */
 export const RecipeSchema = AiRecipeSchema.extend({
   id: z.string(),
-  inventoryMatches: z.array(z.object({ name: z.string(), itemId: z.string() })),
+  /** Server-side grounding (ADR-035): recipe ingredient → the user's inventory item. */
+  inventoryMatches: z.array(z.object({ name: z.string(), itemId: z.string(), ingredient: z.string().optional() })),
   needsVerification: z.boolean(),
   verificationNotes: z.array(z.string()),
   source: z.enum(['gemini', 'mock']),

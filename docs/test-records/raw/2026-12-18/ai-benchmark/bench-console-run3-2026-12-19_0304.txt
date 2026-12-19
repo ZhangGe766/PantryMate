@@ -1,0 +1,49 @@
+Started 2026/12/19 ����  3:04:31.65 
+
+> pantrymate-api@0.1.0 bench:recipes
+> tsx scripts/bench-recipes.ts
+
+Track 2 recipe benchmark: 28 scenario(s), provider gemini/gemini-3.5-flash-lite, timeout 15000 ms, 2026-12-18T19:04:32.987Z
+  s01: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s02: 7937 ms, 3 recipe(s) — Spinach Scrambled Eggs | Creamy Milk and Onion Soup Base | Simple Onion and Spinach Omelet
+  s03: 6382 ms, 3 recipe(s) — Vegetable Chicken Stir Fry | Garlic Chicken and Mushroom Rice | Sautéed Mushrooms and Bell Pepper with Rice
+  s04: 7185 ms, 3 recipe(s) — Banana Peanut Butter Toast | Quick Banana Oat Yogurt Bowl | Banana Milk Smoothie
+  s05: 3260 ms, 3 recipe(s) — Tomato and Zucchini Pasta | Zucchini Parmesan Pasta | Simple Tomato Pasta
+  s06: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s07: 2403 ms, 3 recipe(s) — Coconut Tofu and Broccoli Curry | Broccoli and Tofu Stir Fry | Creamy Coconut Carrot Soup
+  s08: 2247 ms, 3 recipe(s) — Simple Avocado Toast | Zesty Avocado Mash | Avocado Lime Bread Bites
+  s09: FAILED The AI service took too long. Please retry or enter items manually.
+  s10: 3104 ms, 3 recipe(s) — Basil Chicken Rice Bowl | Pan-Seared Chicken with Rice and Basil | Simple Chicken and Rice
+  s11: 2936 ms, 3 recipe(s) — Lemon Butter Salmon and Asparagus | Pan-Seared Salmon with Asparagus | Lemon Asparagus Stir-Fry
+  s12: 10572 ms, 3 recipe(s) — Spinach and Mushroom Omelette | Ham and Cheese Crustless Quiche | Spinach and Ham Egg Scramble
+  s13: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s14: 9977 ms, 3 recipe(s) — Simple Tomato Basil Pasta | Cheesy Basil Pasta Bowl | Tomato Basil Salad
+  s15: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s16: 5850 ms, 3 recipe(s) — Banana Milkshake | Warm Milk Bread Bowl | Cinnamon Banana Toast
+  s17: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s18: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s19: 3241 ms, 3 recipe(s) — Coconut Lemongrass Chicken Stew | Lemongrass Chili Chicken Wings | Spicy Coconut Chicken Wings
+  s20: FAILED The AI service took too long. Please retry or enter items manually.
+  s21: 13172 ms, 3 recipe(s) — Eggplant Tomato Quinoa Bowl | Garlic Tomato Quinoa | Garlic Roasted Eggplant with Quinoa
+  s22: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s23: FAILED The AI service took too long. Please retry or enter items manually.
+  s24: FAILED The AI service took too long. Please retry or enter items manually.
+  s25: FAILED The AI service returned an unusable answer. Please retry or enter items manually.
+  s26: 6765 ms, 3 recipe(s) — Spinach Potato Hash | Spinach and Potato Mash | Spinach Potato Soup
+  s27: FAILED The AI service took too long. Please retry or enter items manually.
+  s28: 2274 ms, 3 recipe(s) — Chili Lime Tilapia Salad | Quick Pan-Seared Tilapia with Coriander | Coriander Lime Tilapia
+
+Scenarios 28 (answered 15, with ≥1 recipe 15), recipes shown 45, removed by guardrail 0, regenerated 0
+  Scenarios answered       15/28    target all       FAIL
+  Expiring utilisation %   100      target >= 85     PASS
+  Compliance %             100      target 100       PASS
+  Grounding %              100      target >= 85     PASS
+  JSON validity %          100      target 100       PASS
+  Latency mean ms          5820     target <= 8000   PASS
+  Latency p95 ms           13172    target <= 12000  FAIL
+  Usefulness (1–5)         NOT RUN  target >= 4      
+  (violations 0; scenarios using an urgent item 53.6 %; inventory share of non-staple ingredients 95.9 %; model calls 41, failed 26; max 13172 ms; rated 0/45)
+
+Saved data/bench-recipes-2026-12-18T19-04-32-987Z.json
+Rating sheet data/bench-recipes-2026-12-18T19-04-32-987Z-ratings.csv (fill usefulness 1–5 and violation y/n, then --rescore data/bench-recipes-2026-12-18T19-04-32-987Z.json --ratings <sheet>)
+Exit code 0 at 2026/12/19 ����  3:09:48.40 

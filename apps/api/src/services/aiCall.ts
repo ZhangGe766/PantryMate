@@ -45,6 +45,12 @@ export async function callAi<TStrict, TLenient>(o: AiCallOptions<TStrict, TLenie
       const isTimeout = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
       lastError = isTimeout ? 'timeout' : `provider_error: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300);
       if (isTimeout) break;
+      // Overload (HTTP 503 "high demand", 429): wait briefly before the retry instead of
+      // retrying at once. 2026-12-18 recipe benchmark run 1: 28/44 calls failed with 503.
+      if (attempts < maxAttempts && /\b(503|429)\b|UNAVAILABLE|RESOURCE_EXHAUSTED/.test(lastError)) {
+        const wait = Math.min(1000, (o.timeoutMs - (performance.now() - started)) / 4);
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      }
       continue;
     }
     let json: unknown;

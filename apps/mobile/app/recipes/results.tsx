@@ -2,17 +2,20 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Button, Card, DemoAiBanner, Empty, ErrorBox, Loading, Notice, P, Screen } from '../../src/components/ui';
+import { useI18n } from '../../src/i18n';
 import { api } from '../../src/lib/api';
 import { drafts } from '../../src/lib/drafts';
 import type { RecipeResponse } from '../../src/lib/types';
 
 export default function Results() {
+  const { t, list } = useI18n();
+  const rt = t.recipes;
   const [data, setData] = useState<RecipeResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const run = useCallback(async () => {
-    if (!drafts.recipeRequest) return setError('Choose ingredients first.');
+    if (!drafts.recipeRequest) return setError(rt.chooseFirst);
     setLoading(true);
     setError(null);
     try {
@@ -32,14 +35,16 @@ export default function Results() {
 
   return (
     <Screen>
-      {loading ? <Loading label="Asking the recipe assistant… this can take a few seconds" /> : null}
+      {loading ? <Loading label={rt.asking} /> : null}
       {error ? <ErrorBox message={error} onRetry={run} /> : null}
       {data ? (
         <>
           <DemoAiBanner source={data.source} />
-          {data.excludedExpired.length ? <Notice tone="warn">Not used because expired: {data.excludedExpired.join(', ')}</Notice> : null}
+          {data.addedExpiring?.length ? <Notice>{rt.addedExpiring(list(data.addedExpiring))}</Notice> : null}
+          {data.excludedExpired.length ? <Notice tone="warn">{rt.excludedExpired(list(data.excludedExpired))}</Notice> : null}
+          {data.excludedConflicts?.length ? <Notice tone="warn">{rt.excludedConflicts(list(data.excludedConflicts))}</Notice> : null}
           {data.recipes.length === 0 ? (
-            <Empty title="No suitable recipes this time" body={data.rejectedCount ? 'Some ideas were removed because they did not fit your dietary settings.' : 'Try selecting different ingredients.'} action={<Button title="Try again" onPress={run} />} />
+            <Empty title={rt.noneTitle} body={data.rejectedCount ? rt.noneRejected : rt.noneTry} action={<Button title={t.common.tryAgain} onPress={run} />} />
           ) : null}
           {data.recipes.map((r) => (
             <Card
@@ -53,15 +58,15 @@ export default function Results() {
             >
               <Text className="text-lg font-semibold text-ink">{r.title}</Text>
               <Text className="text-brand-dark">{r.rationale}</Text>
-              <Text className="text-sm text-ink-muted">{r.estimatedMinutes} min · {r.ingredients.length} ingredients · {r.missingIngredients.length} to buy</Text>
-              {r.usesExpiring.length ? <Text className="text-sm text-soon">Uses expiring: {r.usesExpiring.join(', ')}</Text> : null}
-              {r.needsVerification ? <Text className="text-sm font-semibold text-soon">Please verify ingredients for your diet</Text> : null}
+              <Text className="text-sm text-ink-muted">{rt.cardMeta(r.estimatedMinutes, r.ingredients.length, r.missingIngredients.length)}</Text>
+              {r.usesExpiring.length ? <Text className="text-sm text-soon">{rt.usesExpiring(list(r.usesExpiring))}</Text> : null}
+              {r.needsVerification ? <Text className="text-sm font-semibold text-soon">{rt.verifyDiet}</Text> : null}
             </Card>
           ))}
-          {data.rejectedCount > 0 && data.recipes.length > 0 ? <P muted className="text-sm">{data.rejectedCount} idea(s) were hidden because they conflicted with your allergies or diet.</P> : null}
-          <P muted className="text-sm">{data.disclaimer}</P>
+          {data.rejectedCount > 0 && data.recipes.length > 0 ? <P muted className="text-sm">{rt.hidden(data.rejectedCount)}</P> : null}
+          <P muted className="text-sm">{t.safety.recipeDisclaimer}</P>
           <View className="h-2" />
-          <Button title="Generate different ideas" variant="secondary" onPress={run} />
+          <Button title={rt.different} variant="secondary" onPress={run} />
         </>
       ) : null}
     </Screen>

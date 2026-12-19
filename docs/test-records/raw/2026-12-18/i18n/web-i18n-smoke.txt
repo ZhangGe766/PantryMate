@@ -1,0 +1,39 @@
+OK   zh welcome follows browser language
+OK   zh register
+OK   zh diet
+OK   zh home-empty
+OK   zh add with storage reference
+OK   zh home
+OK   zh inventory
+OK   zh detail
+OK   zh recipes
+OK   zh add hub, reminders, confirm-empty
+OK   zh profile
+OK   zh switch to th and back
+     zh page errors: 0
+OK   th welcome follows browser language
+OK   th register
+OK   th diet
+OK   th home-empty
+OK   th add with storage reference
+OK   th home
+OK   th inventory
+OK   th detail
+OK   th recipes
+OK   th add hub, reminders, confirm-empty
+OK   th profile
+OK   th switch to en and back
+     th page errors: 0
+OK   en welcome follows browser language
+OK   en register
+OK   en diet
+OK   en home-empty
+OK   en add with storage reference
+OK   en home
+OK   en inventory
+OK   en detail
+OK   en recipes
+OK   en add hub, reminders, confirm-empty
+OK   en profile
+OK   en switch to zh and back
+     en page errors: 0

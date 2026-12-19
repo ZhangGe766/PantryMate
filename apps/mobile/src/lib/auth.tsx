@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session as SbSession } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { setTokenProvider } from './api';
+import { m } from '../i18n/core';
 import { friendlyAuthError } from './authErrors';
 import { supabase } from './supabase';
 
@@ -24,7 +25,7 @@ export interface Session {
 /** Thrown by register() when Supabase requires the user to confirm their email first. */
 export class EmailConfirmationRequired extends Error {
   constructor() {
-    super('Account created. Open the confirmation link we emailed you, then log in.');
+    super(m().auth.confirmEmail);
   }
 }
 
