@@ -227,10 +227,31 @@ export function scoreBenchmark(scenarios: Scenario[], runs: ScenarioRun[], raw: 
 
 const csvCell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 
-export function ratingsTemplate(runs: ScenarioRun[]): string {
-  const rows = ['scenario,recipe_index,title,usefulness_1to5,violation_y_n,note'];
-  for (const run of runs) run.recipes.forEach((r, i) => rows.push([run.scenario, String(i), csvCell(r.title), '', '', ''].join(',')));
-  return rows.join('\n') + '\n';
+/**
+ * Rating sheet. The first six columns are what --ratings reads; the rest is context for the rater
+ * (constraints, urgent items, the full recipe) so the sheet can be rated on its own in Excel.
+ */
+export function ratingsTemplate(runs: ScenarioRun[], scenarios: Scenario[] = []): string {
+  const rows = ['scenario,recipe_index,title,usefulness_1to5,violation_y_n,note,constraints,urgent_items,ingredients,missing,substitutions,steps'];
+  for (const run of runs) {
+    const s = scenarios.find((x) => x.id === run.scenario);
+    const constraints = s ? [...s.profile.allergies.map((a) => `allergy: ${a}`), ...s.profile.diets.map((d) => `diet: ${d}`)].join('; ') || 'none' : '';
+    const urgent = s ? urgentNames(s).join('; ') : '';
+    run.recipes.forEach((r, i) =>
+      rows.push(
+        [
+          run.scenario, String(i), csvCell(r.title), '', '', '',
+          csvCell(constraints), csvCell(urgent),
+          csvCell(r.ingredients.map((x) => `${x.name} (${x.quantity})`).join('; ')),
+          csvCell(r.missingIngredients.join('; ')),
+          csvCell(r.substitutions.map((x) => `${x.ingredient} -> ${x.substitute}`).join('; ')),
+          csvCell(r.steps.map((x, n) => `${n + 1}. ${x}`).join(' ')),
+        ].join(','),
+      ),
+    );
+  }
+  // BOM so Excel opens the UTF-8 file correctly.
+  return '\uFEFF' + rows.join('\n') + '\n';
 }
 
 function splitCsvLine(line: string): string[] {
