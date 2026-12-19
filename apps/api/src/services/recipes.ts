@@ -1,5 +1,5 @@
 import { toModelSchema } from '../ai/modelSchema.js';
-import type { AiProvider } from '../ai/provider.js';
+import type { AiProvider, AiProviderName } from '../ai/provider.js';
 import { checkIngredients, checkRecipe, type ConstraintFinding } from '../domain/dietRules.js';
 import { findMatch, isStaple, sameIngredient } from '../domain/ingredientMatch.js';
 import type { AiLogger } from '../lib/aiLog.js';
@@ -67,7 +67,7 @@ export function postProcessRecipe(
   r: AiRecipe,
   available: AvailableIngredient[],
   profile: Profile,
-  source: 'gemini' | 'mock',
+  source: AiProviderName,
 ): { recipe: Recipe | null; rejectedFor: string[] } {
   const constraints = { allergies: profile.allergies, diets: profile.diets };
   // Title and steps are free text: a clear conflict there ("top with cheese") still rejects the

@@ -158,7 +158,7 @@ export const RecipeSchema = AiRecipeSchema.extend({
   inventoryMatches: z.array(z.object({ name: z.string(), itemId: z.string(), ingredient: z.string().optional() })),
   needsVerification: z.boolean(),
   verificationNotes: z.array(z.string()),
-  source: z.enum(['gemini', 'mock']),
+  source: z.enum(['gemini', 'claude', 'mock']),
 });
 export type Recipe = z.infer<typeof RecipeSchema>;
 

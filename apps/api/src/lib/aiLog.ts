@@ -1,3 +1,4 @@
+import type { AiProviderName } from '../ai/provider.js';
 import { appendFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
@@ -8,7 +9,7 @@ import { dirname } from 'node:path';
 export interface AiLogEntry {
   ts: string;
   kind: 'recognition' | 'recipes';
-  provider: 'gemini' | 'mock';
+  provider: AiProviderName;
   model: string;
   latencyMs: number;
   attempts: number;

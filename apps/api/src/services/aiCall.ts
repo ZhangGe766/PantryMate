@@ -16,6 +16,11 @@ export interface AiCallOptions<TStrict, TLenient> {
   countOf: (v: TLenient) => number;
 }
 
+/** Provider overload / rate-limit errors (Gemini 503 UNAVAILABLE, 429 RESOURCE_EXHAUSTED; Claude 529 overloaded, 429). */
+export function isOverload(message: string): boolean {
+  return /\b(503|429|529)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|overloaded/.test(message);
+}
+
 /** Strip ```json fences that some models add despite JSON mode. */
 export function extractJson(text: string): unknown {
   const trimmed = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -47,7 +52,8 @@ export async function callAi<TStrict, TLenient>(o: AiCallOptions<TStrict, TLenie
       if (isTimeout) break;
       // Overload (HTTP 503 "high demand", 429): wait briefly before the retry instead of
       // retrying at once. 2026-12-18 recipe benchmark run 1: 28/44 calls failed with 503.
-      if (attempts < maxAttempts && /\b(503|429)\b|UNAVAILABLE|RESOURCE_EXHAUSTED/.test(lastError)) {
+      // Claude reports overload as HTTP 529 "overloaded_error" (ADR-036).
+      if (attempts < maxAttempts && isOverload(lastError)) {
         const wait = Math.min(1000, (o.timeoutMs - (performance.now() - started)) / 4);
         if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       }

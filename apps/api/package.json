@@ -17,6 +17,7 @@
     "e2e:recognition": "tsx scripts/e2e-recognition.ts",
     "bench:recognition": "tsx scripts/bench-recognition.ts",
     "bench:recipes": "tsx scripts/bench-recipes.ts",
+    "smoke:ai": "tsx scripts/smoke-ai.ts",
     "token": "tsx scripts/print-token.ts",
     "contract": "npx --yes newman@6 run ../../postman/PantryMate.postman_collection.json --working-dir ../../postman"
   },
@@ -24,6 +25,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@google/genai": "^3.11.1",
     "@supabase/supabase-js": "^2.120.1",
     "cors": "^2.8.6",

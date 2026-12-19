@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { CLAUDE_EFFORTS } from './ai/claudeProvider.js';
+import { DEFAULT_CLAUDE_EFFORT, DEFAULT_CLAUDE_MODEL, DEFAULT_GEMINI_MODEL } from './ai/factory.js';
 
 const EnvSchema = z.object({
   NODE_ENV: z.string().default('development'),
@@ -8,9 +10,12 @@ const EnvSchema = z.object({
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_PUBLISHABLE_KEY: z.string().optional(),
   SUPABASE_SECRET_KEY: z.string().optional(),
-  AI_PROVIDER: z.enum(['gemini', 'mock']).default('mock'),
+  AI_PROVIDER: z.enum(['gemini', 'claude', 'mock']).default('mock'),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
+  GEMINI_MODEL: z.string().default(DEFAULT_GEMINI_MODEL),
+  ANTHROPIC_API_KEY: z.string().optional(),
+  CLAUDE_MODEL: z.string().default(DEFAULT_CLAUDE_MODEL),
+  CLAUDE_EFFORT: z.enum([...CLAUDE_EFFORTS, 'default']).default(DEFAULT_CLAUDE_EFFORT),
   AI_TIMEOUT_MS: z.coerce.number().int().min(1000).default(15000),
   DATA_FILE: z.string().optional(),
   AI_LOG_FILE: z.string().optional(),
@@ -24,6 +29,9 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const env = EnvSchema.parse(source);
   if (env.AI_PROVIDER === 'gemini' && !env.GEMINI_API_KEY) {
     throw new Error('AI_PROVIDER=gemini requires GEMINI_API_KEY');
+  }
+  if (env.AI_PROVIDER === 'claude' && !env.ANTHROPIC_API_KEY) {
+    throw new Error('AI_PROVIDER=claude requires ANTHROPIC_API_KEY');
   }
   const needsSupabase = env.AUTH_MODE === 'supabase' || env.DATA_BACKEND === 'supabase';
   if (needsSupabase && !env.SUPABASE_URL) throw new Error('AUTH_MODE/DATA_BACKEND=supabase requires SUPABASE_URL');
