@@ -35,7 +35,8 @@
 **第 10–12 周（2026-12-18 起，分支 `claude/project-thread-29nwwr`，PR 5，叠在 PR 4 上，已合并三语分支）**
 - 对照 docx F6 / Flow C 补齐 6 处缺口（照片入口合并临期库存、服务端落地判定、标题/步骤规则检查、全部违规重问一次、冲突食材排除、App 超时 40 s）；ADR-035、SRS 0.5。
 - 食谱基准 `npm run bench:recipes`（28 个场景，指标运行前固定）。真实 Gemini 两次运行均因 503 过载未完成（15/28、7/28），记录已写；第 1 次暴露的步骤误判已修复。
-- 剩余：低峰重跑 28 个场景 → 人工 1–5 分评分 → 正式记录；真机食谱流程与收藏 NOT RUN。
+- 2026-12-19 第 3 次真实运行：28/28 答出，六项自动指标全部达标（[记录](docs/test-records/ai-benchmark/2026-12-19-recipes-run3.md)）。
+- 剩余：你对 82 个食谱做 1–5 分人工评分与违规检查（评分表含完整食谱）；真机食谱流程与收藏 NOT RUN；W13–14 在最终代码上正式重跑。
 
 **第 8–10 周（2026-12-18 起，分支 `claude/project-thread-tv06nx`，叠在 PR 3 上）**
 - 审计 F4/F5 对照 SRS，修复 4 处缺陷：设置页保存后用旧提前天数重排；通知权限只在设置页询问（FR-F4-01）；系统丢失的提醒不会补回；确认页未用 FoodKeeper 名称匹配、换存储区不清参考日期、部分失败后重试会重复入库（ADR-032）。
@@ -160,7 +161,7 @@
 | Postman 契约测试 100%（含 401/400） | [~] 集合已建（34 请求，含识别 400/415/401），2026-12-18 本地内存 + 模拟 AI 通过 66/66，CI 每次运行；真实 Supabase + Gemini NOT RUN | [记录](docs/test-records/unit/2026-12-18-w8-10-round2-proposal-alignment.md)、`postman/` |
 | 5 条 Maestro E2E 流程 100% 通过 | [ ] | — |
 | AI 识别基准（50–60 张照片） | [ ] 评分工具与标注指南已备（ADR-033）；需要你拍摄并标注照片 | [指南](docs/test-records/ai-benchmark/README.md) |
-| AI 食谱基准（25–30 个场景） | [~] 工具、28 个场景、指标定义（ADR-035）与评分表已固定；2026-12-18 真实运行 2 次均 FAIL（只答出 15/28、7/28，Gemini 503 过载与超时）；需在低峰重跑，再做人工评分 | [指南](docs/test-records/ai-benchmark/RECIPES.md)、[第 1 次](docs/test-records/ai-benchmark/2026-12-18-recipes-run1.md)、[第 2 次](docs/test-records/ai-benchmark/2026-12-18-recipes-run2.md) |
+| AI 食谱基准（25–30 个场景） | [~] 2026-12-19 第 3 次真实运行自动指标全部通过（28/28 答出，利用率 100 %，自动检查 0 违规，落地 100 %，JSON 100 %，mean 2.6 s / p95 3.2 s）；人工实用性评分与人工违规检查 NOT RUN；12-18 三次运行因 Gemini 503/超时未完成（可用性风险） | [指南](docs/test-records/ai-benchmark/RECIPES.md)、[第 1 次](docs/test-records/ai-benchmark/2026-12-18-recipes-run1.md)、[第 2 次](docs/test-records/ai-benchmark/2026-12-18-recipes-run2.md)、[第 3 次](docs/test-records/ai-benchmark/2026-12-19-recipes-run3.md) |
 
 ## WP9 可用性与部署（W14–W15，2027-03-02 — 2027-03-15）　验收：第 9 页 Track 4
 
@@ -195,6 +196,7 @@
 
 | 日期 | 变更 |
 |---|---|
+| 2026-12-19 | 食谱基准第 3 次真实运行：自动指标全部达标；评分表加入完整食谱文本（`--sheet`）；人工评分待做 |
 | 2026-12-18 | 第 10–12 周：F6 补齐（ADR-035，SRS 0.5，SDD 0.10）、食谱基准工具与 28 个场景；真实运行 2 次 FAIL（Gemini 503），修复步骤误判与 503 退避 |
 | 2026-12-18 | 用户批准的范围变更：界面英文/简体中文/泰文（ADR-034，SRS 0.4，SDD 0.9）；App 45/45，网页预览三语 36/36；真机与文案审阅待完成 |
 | 2026-12-18 | 第 8–10 周第二轮（按提案 docx）：确认页可编辑 USDA 天数/数量、识别基准评分工具（ADR-033）、Postman 契约入 CI、render.yaml、eas.json、技术栈对照表；SDD 0.8 |

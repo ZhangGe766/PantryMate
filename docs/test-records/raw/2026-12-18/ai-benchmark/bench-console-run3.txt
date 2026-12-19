@@ -1,0 +1,47 @@
+﻿
+> pantrymate-api@0.1.0 bench:recipes
+> tsx scripts/bench-recipes.ts 8000
+
+Track 2 recipe benchmark: 28 scenario(s), provider gemini/gemini-3.5-flash-lite, timeout 15000 ms, 2026-12-19T07:41:43.530Z
+  s01: 3166 ms, 3 recipe(s) — Simple Tomato Omelette | Tomato and Egg Scramble | Poached Eggs with Fresh Tomato Salad
+  s02: 2678 ms, 3 recipe(s) — Spinach Scrambled Eggs | Creamy Spinach and Onion Frittata | Onion and Spinach Omelet
+  s03: 3119 ms, 3 recipe(s) — Garlic Mushroom Chicken Stir Fry | Chicken Vegetable Rice Bowl | Mushroom and Chicken Fried Rice
+  s04: 2475 ms, 3 recipe(s) — Banana Peanut Butter Toast | Quick Banana Oat Smoothie | Banana Yogurt Bowl
+  s05: 2685 ms, 3 recipe(s) — Zucchini Tomato Stir Fry | Zucchini Pasta Bowl | Garlic Tomato Pasta
+  s06: 2577 ms, 3 recipe(s) — Tofu Stir-Fry Noodles | Bok Choy and Tofu Soup | Garlic Tofu and Bok Choy Rice Noodles
+  s07: 2487 ms, 3 recipe(s) — Coconut Tofu and Broccoli Curry | Broccoli and Tofu Stir-Fry | Creamy Coconut Carrot Soup
+  s08: 2456 ms, 3 recipe(s) — Zesty Avocado Mash with Lime | Avocado and Bread Bites | Simple Avocado Toast
+  s09: 2598 ms, 3 recipe(s) — Ground Beef and Cabbage Stir-Fry | Simple Potato and Beef Hash | Cabbage and Potato Soup
+  s10: 1956 ms, 3 recipe(s) — Basil Infused Rice with Chicken | Garlic Chicken Thighs with Rice | Herb Chicken and Rice Bowl
+  s11: 2624 ms, 3 recipe(s) — Lemon Butter Pan-Seared Salmon | Roasted Salmon and Asparagus | Lemon Asparagus with Butter
+  s12: 2452 ms, 3 recipe(s) — Spinach and Mushroom Omelette | Ham and Cheese Egg Scramble | Loaded Egg and Spinach Frittata
+  s13: 2092 ms, 3 recipe(s) — Quick Chicken and Cucumber Noodle Bowl | Crunchy Cucumber Chicken Stir-Fry | Warm Chicken and Rice Noodle Salad
+  s14: 2584 ms, 3 recipe(s) — Cheesy Tomato Pasta | Simple Tomato Basil Pasta | Tomato Basil Parmesan Salad
+  s15: 3004 ms, 3 recipe(s) — Pumpkin Onion Broth | Simple Pumpkin Soup | Pumpkin and Onion Stir-Sauté
+  s16: 2461 ms, 3 recipe(s) — Mashed Banana Bread Bowl | Banana Milk Soak | Banana Milk Toast
+  s17: 2760 ms, 3 recipe(s) — Simple Shrimp and Bean Sprout Stir-Fry | Spring Onion and Bean Sprout Omelet | Shrimp Egg Drop Rice Noodles
+  s18: 2803 ms, 3 recipe(s) — Garlic Pork Belly with Sautéed Kale | Pork Belly and Kale Rice Bowl | Crispy Pork Belly and Garlic Rice
+  s19: 3294 ms, 3 recipe(s) — Lemongrass Chicken Wings | Coconut Lemongrass Chicken | Spicy Coconut Chicken Wings
+  s20: 2732 ms, 3 recipe(s) — Simple Lemon Chickpea Bowl | Smashed Chickpea and Cucumber Wrap | Lemon Chickpea Cucumber Salad
+  s21: 2752 ms, 3 recipe(s) — Eggplant and Tomato Quinoa Bowl | Garlic Tomato Quinoa | Garlic Roasted Eggplant
+  s22: 2326 ms, 3 recipe(s) — Beef and Bell Pepper Stir Fry | Beef and Broccoli Rice Bowl | Garlic Beef Strips with Rice
+  s23: 1779 ms, 1 recipe(s), 2 removed — Mushroom Fried Rice
+  s24: 2902 ms, 3 recipe(s) — Chicken and Rice Soup | Pea and Chicken Omelette with Rice | Quick Chicken Fried Rice
+  s25: 2509 ms, 3 recipe(s) — Simple Cucumber Raita | Garlic Mint Yogurt Dip | Cucumber Garlic Salad
+  s26: 2498 ms, 3 recipe(s) — Spinach Potato Hash | Creamy Spinach Potato Soup | Spinach and Potato Sauté
+  s27: 2758 ms, 3 recipe(s) — Bell Pepper and Tomato Omelet | Simple Bell Pepper and Tomato Scramble | Quick Bell Pepper and Tomato Egg Hash
+  s28: 2676 ms, 3 recipe(s) — Cilantro Lime Tilapia | Chili Lime Fish Tacos | Spicy Lime Coriander Fish Soup
+
+Scenarios 28 (answered 28, with ≥1 recipe 28), recipes shown 82, removed by guardrail 2, regenerated 0
+  Scenarios answered       28/28    target all       PASS
+  Expiring utilisation %   100      target >= 85     PASS
+  Compliance %             100      target 100       PASS
+  Grounding %              100      target >= 85     PASS
+  JSON validity %          100      target 100       PASS
+  Latency mean ms          2614     target <= 8000   PASS
+  Latency p95 ms           3166     target <= 12000  PASS
+  Usefulness (1–5)         NOT RUN  target >= 4      
+  (violations 0; scenarios using an urgent item 100 %; inventory share of non-staple ingredients 91.5 %; model calls 28, failed 0; max 3294 ms; rated 0/82)
+
+Saved data/bench-recipes-2026-12-19T07-41-43-530Z.json
+Rating sheet data/bench-recipes-2026-12-19T07-41-43-530Z-ratings.csv (fill usefulness 1–5 and violation y/n, then --rescore data/bench-recipes-2026-12-19T07-41-43-530Z.json --ratings <sheet>)

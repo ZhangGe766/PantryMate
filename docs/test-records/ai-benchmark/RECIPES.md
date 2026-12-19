@@ -32,7 +32,7 @@ Each scenario runs through the production `RecipeService` (profile, expired-item
 Gemini, Zod, diet/allergy post-check, regeneration, server-side grounding) on an in-memory inventory
 dated relative to today. Output: `data/bench-recipes-<timestamp>.json` (scenarios, every raw model
 answer, recipes as the app would show them, AI log lines, metrics) and
-`data/bench-recipes-<timestamp>-ratings.csv` (rating sheet).
+`data/bench-recipes-<timestamp>-ratings.csv` (rating sheet with the full recipe text; for older runs make one with `npm run bench:recipes -- --sheet <result.json>`).
 
 ## Human practicality rating
 

@@ -8,6 +8,7 @@
  *   npm run bench:recipes -- --only s01,s02                 # a subset (not a benchmark result)
  *   npm run bench:recipes -- --mock                         # dry run of the pipeline, NOT evidence
  *   npm run bench:recipes -- --rescore <result.json> [--ratings <ratings.csv>]
+ *   npm run bench:recipes -- --sheet <result.json>          # rating sheet with the full recipe text
  *
  * Every scenario (bench/recipe-scenarios.json) goes through the production RecipeService
  * (profile constraints, expired-item exclusion, prompt, Gemini or Claude, Zod, diet/allergy post-check,
@@ -67,6 +68,13 @@ function printSummary(r: ReturnType<typeof scoreBenchmark>, mock: boolean) {
     ].filter(Boolean);
     if (flags.length) console.log(`  ${x.scenario}#${x.index} ${x.title}: ${flags.join(' · ')}`);
   }
+}
+
+function sheet(file: string) {
+  const saved = JSON.parse(readFileSync(file, 'utf8')) as { scenarios: Scenario[]; runs: ScenarioRun[] };
+  const out = file.replace(/\.json$/, '-rating-sheet.csv');
+  writeFileSync(out, ratingsTemplate(saved.runs, saved.scenarios));
+  console.log(`Wrote ${out}`);
 }
 
 function rescore(file: string, ratingsFile?: string) {
@@ -164,13 +172,14 @@ async function run() {
     JSON.stringify({ startedAt, provider: base.name, model: base.model, effort: 'effort' in base ? (base.effort ?? 'model default') : undefined, usage: base.usage, node: process.version, localToday: localDate(new Date(), 'Asia/Bangkok'), timeoutMs, scenarios, runs, raw, aiLogs: logs, ...result }, null, 2),
   );
   const ratingsOut = out.replace(/\.json$/, '-ratings.csv');
-  writeFileSync(ratingsOut, ratingsTemplate(runs));
+  writeFileSync(ratingsOut, ratingsTemplate(runs, scenarios));
   console.log(`\nSaved ${out}\nRating sheet ${ratingsOut} (fill usefulness 1–5 and violation y/n, then --rescore ${out} --ratings <sheet>)`);
 }
 
 const rescoreFile = arg('--rescore');
 try {
-  if (rescoreFile) rescore(rescoreFile, arg('--ratings'));
+  if (arg('--sheet')) sheet(arg('--sheet')!);
+  else if (rescoreFile) rescore(rescoreFile, arg('--ratings'));
   else await run();
 } catch (e) {
   console.error('ABORTED:', (e as Error).message);

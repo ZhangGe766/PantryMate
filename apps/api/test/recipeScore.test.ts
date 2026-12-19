@@ -114,8 +114,9 @@ describe('recipe benchmark scoring (ADR-035)', () => {
 
   it('merges the human rating sheet: usefulness mean and human-spotted violations', () => {
     const runs: ScenarioRun[] = [{ scenario: 's01', ok: true, latencyMs: 1000, recipes: [recipe(), recipe({ title: 'Salad, "fresh"' })] }];
-    const sheet = ratingsTemplate(runs);
-    expect(sheet.split('\n')[2]).toBe('s01,1,"Salad, ""fresh""",,,');
+    const sheet = ratingsTemplate(runs, [scenario()]);
+    expect(sheet.startsWith('\uFEFF')).toBe(true);
+    expect(sheet.split('\n')[2]).toBe('s01,1,"Salad, ""fresh""",,,,none,Tomatoes,tomato (1); eggs (2); salt (pinch),,,1. Beat eggs 2. Cook with tomato');
     const filled = sheet.replace('s01,0,Tomato omelette,,,', 's01,0,Tomato omelette,5,n,good').replace('s01,1,"Salad, ""fresh""",,,', 's01,1,"Salad, ""fresh""",4,y,"has ham, really"');
     const { ratings, problems } = parseRatings(filled);
     expect(problems).toEqual([]);
